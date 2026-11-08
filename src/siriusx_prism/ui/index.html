@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SiriusX Prism</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" aria-label="Main">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 43 39H5Z" class="mark-glass"/><path d="M2 26h15" class="mark-in"/><path d="M31 22 46 15M32 25l14 2M31 28l14 10" class="mark-out"/></svg>
+      <span class="brand-name">SiriusX Prism</span>
+    </div>
+    <button class="nav-item is-active" data-view="compose" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Compose</button>
+    <button class="nav-item" data-view="history"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3v4h4"/></svg>History</button>
+    <button class="nav-item" data-view="savings"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Spend &amp; savings</button>
+    <button class="nav-item" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Settings</button>
+    <div class="rail-foot">
+      <div class="budget" id="rail-budget" aria-live="polite">
+        <div class="budget-row"><span>Today</span><b id="spend-today">$0.00</b></div>
+        <div class="meter" aria-hidden="true"><i id="meter-today"></i></div>
+        <div class="budget-row"><span>This month</span><b id="spend-month">$0.00</b></div>
+        <div class="meter" aria-hidden="true"><i id="meter-month"></i></div>
+      </div>
+      <p class="rail-version" id="version"></p>
+    </div>
+  </nav>
+
+  <main class="stage">
+    <!-- Compose -->
+    <section class="view is-active" id="view-compose" aria-labelledby="compose-title">
+      <header class="aurora">
+        <h1 id="compose-title">Ask with less waste</h1>
+        <p>Prism sends your request with your own key. When attached documents repeat exactly, it removes the copies — but only if the provider's own token count proves the saving.</p>
+      </header>
+      <div class="compose-grid">
+        <form class="composer" id="composer" autocomplete="off">
+          <div class="route">
+            <label class="field-inline"><span>Provider</span>
+              <select id="provider"></select></label>
+            <label class="field-inline"><span>Model</span>
+              <select id="model"></select></label>
+          </div>
+          <p class="model-note" id="model-note"></p>
+          <label class="sr-only" for="prompt">Your prompt</label>
+          <textarea id="prompt" rows="7" placeholder="What would you like to ask?"></textarea>
+          <div class="docs" id="docs" aria-label="Attached documents">
+            <div class="docs-head">
+              <span id="docs-count">No documents attached</span>
+              <div class="docs-actions">
+                <button type="button" class="ghost" id="add-files">Attach files</button>
+                <button type="button" class="ghost" id="add-text">Paste text</button>
+              </div>
+            </div>
+            <ul class="doc-list" id="doc-list"></ul>
+            <p class="drop-hint" id="drop-hint">Drop .txt, .md, .pdf or .docx files here. They're read on this PC and sent only with your request.</p>
+          </div>
+          <div class="send-row">
+            <p class="hold" id="hold-hint">Spending limit per request: <b id="per-request-limit">$0.05</b></p>
+            <button type="button" class="ghost" id="stop" hidden>Stop</button>
+            <button type="submit" class="primary" id="send">Send</button>
+          </div>
+        </form>
+
+        <article class="answer" id="answer" aria-live="polite">
+          <div class="answer-empty" id="answer-empty">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M60 8 102 72H18Z" class="mark-glass"/><path d="M0 46h40" class="mark-in"/><path d="M78 38 120 22M80 44l40 4M78 50l42 22" class="mark-out"/></svg>
+            <p>Your answer appears here, with what Prism changed and what it cost.</p>
+          </div>
+          <div class="answer-body" id="answer-body" hidden>
+            <div class="beam" id="beam" aria-label="Token usage"></div>
+            <dl class="facts" id="facts"></dl>
+            <div class="answer-text" id="answer-text"></div>
+            <div class="answer-actions">
+              <button type="button" class="ghost" id="copy-answer">Copy answer</button>
+            </div>
+          </div>
+          <div class="answer-error" id="answer-error" hidden role="alert"></div>
+          <div class="working" id="working" hidden><span class="spinner" aria-hidden="true"></span><span id="working-text">Counting tokens…</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="view" id="view-history" aria-labelledby="history-title" hidden>
+      <header class="view-head">
+        <h1 id="history-title">History</h1>
+        <div class="head-actions">
+          <button class="ghost" id="export-csv">Export CSV</button>
+        </div>
+      </header>
+      <p class="lede" id="history-note"></p>
+      <div class="table-wrap">
+        <table class="history">
+          <thead><tr><th scope="col">When</th><th scope="col">Request</th><th scope="col">Model</th><th scope="col">Result</th><th scope="col" class="num">Tokens in</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Saved</th></tr></thead>
+          <tbody id="history-rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="history-empty" hidden>No requests yet. Your first one will show up here.</p>
+    </section>
+
+    <!-- Savings -->
+    <section class="view" id="view-savings" aria-labelledby="savings-title" hidden>
+      <header class="view-head"><h1 id="savings-title">Spend &amp; savings</h1></header>
+      <p class="lede">Costs are estimates from the provider's token counts at the prices in Settings. They aren't invoices — check your provider dashboard for billing.</p>
+      <div class="tally" id="tally"></div>
+      <figure class="chart-card">
+        <figcaption>Last 30 days</figcaption>
+        <div class="legend"><span class="key key-spend"></span>Spend <span class="key key-saved"></span>Saved by removing duplicates</div>
+        <svg id="chart" class="chart" viewBox="0 0 720 220" role="img" aria-label="Daily spend and savings for the last 30 days"></svg>
+      </figure>
+    </section>
+
+    <!-- Settings -->
+    <section class="view" id="view-settings" aria-labelledby="settings-title" hidden>
+      <header class="view-head"><h1 id="settings-title">Settings</h1></header>
+      <div class="settings">
+        <section class="panel" aria-labelledby="s-keys">
+          <h2 id="s-keys">API keys</h2>
+          <p class="hint">Keys go only to their own provider. With “Remember on this PC” they're kept in Windows Credential Manager, never in Prism's files.</p>
+          <div id="key-rows"></div>
+        </section>
+        <section class="panel" aria-labelledby="s-limits">
+          <h2 id="s-limits">Spending limits</h2>
+          <p class="hint">Before each request Prism sets aside the most it could cost. If that would cross a limit, nothing is sent.</p>
+          <div class="limits">
+            <label>Per request <span class="money"><span>$</span><input id="lim-request" inputmode="decimal"></span></label>
+            <label>Per day <span class="money"><span>$</span><input id="lim-day" inputmode="decimal"></span></label>
+            <label>Per month <span class="money"><span>$</span><input id="lim-month" inputmode="decimal"></span></label>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="s-requests">
+          <h2 id="s-requests">Requests</h2>
+          <label class="toggle"><input type="checkbox" id="opt-optimize"><span>Remove exact duplicate documents when the saving is verified</span></label>
+          <div class="pairs">
+            <label>Longest answer (tokens) <input id="opt-max-output" inputmode="numeric"></label>
+            <label>Temperature <input id="opt-temperature" inputmode="decimal"></label>
+          </div>
+          <label class="stack">Instructions sent with every request (optional)
+            <textarea id="opt-system" rows="3" placeholder="For example: Answer concisely."></textarea></label>
+          <div id="paused-models"></div>
+        </section>
+        <section class="panel" aria-labelledby="s-privacy">
+          <h2 id="s-privacy">Privacy and data</h2>
+          <label class="toggle"><input type="checkbox" id="opt-transcripts"><span>Save prompts and answers on this PC so I can reread them</span></label>
+          <p class="hint">When this is off, Prism keeps only counts and costs — no text.</p>
+          <div class="button-row">
+            <button class="ghost" id="open-folder">Open data folder</button>
+            <button class="ghost" id="delete-text">Delete saved prompts and answers</button>
+            <button class="danger" id="delete-all">Delete all history</button>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="s-prices">
+          <h2 id="s-prices">Prices</h2>
+          <p class="hint" id="price-hint"></p>
+          <div id="price-rows"></div>
+        </section>
+        <section class="panel" aria-labelledby="s-about">
+          <h2 id="s-about">About</h2>
+          <p id="about-version"></p>
+          <label class="toggle" id="updates-toggle"><input type="checkbox" id="opt-updates"><span>Check for new versions when Prism starts</span></label>
+          <div class="button-row"><button class="ghost" id="check-updates">Check for updates</button><span id="update-status" aria-live="polite"></span></div>
+        </section>
+        <div class="save-bar" id="save-bar" hidden>
+          <span>You have unsaved changes.</span>
+          <button class="ghost" id="discard">Discard</button>
+          <button class="primary" id="save-settings">Save changes</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Onboarding: a real sequence, so its steps are numbered -->
+<dialog id="welcome" aria-labelledby="welcome-title">
+  <form method="dialog" class="welcome">
+    <div class="welcome-art" aria-hidden="true">
+      <svg viewBox="0 0 220 140"><path d="M110 14 182 126H38Z" class="mark-glass"/><path d="M0 82h74" class="mark-in"/><path d="M146 70 220 40M150 80l70 6M146 90l74 40" class="mark-out"/></svg>
+    </div>
+    <h2 id="welcome-title">Welcome to SiriusX Prism</h2>
+    <ol class="steps" id="welcome-steps">
+      <li class="is-current"><b>Choose a provider</b>
+        <div class="choice" role="radiogroup" aria-label="Provider">
+          <label><input type="radio" name="w-provider" value="GEMINI" checked><span><b>Google Gemini</b><small>Duplicate removal available on Gemini 3.8 Flash.</small></span></label>
+          <label><input type="radio" name="w-provider" value="INCEPTION"><span><b>Inception Mercury</b><small>Fast diffusion models, sent as-is.</small></span></label>
+        </div>
+      </li>
+      <li><b>Add your API key</b>
+        <p class="hint">Prism never shares it. <a href="#" id="w-key-link">Get a key</a></p>
+        <input type="password" id="w-key" placeholder="Paste your API key" autocomplete="off" spellcheck="false">
+        <label class="toggle"><input type="checkbox" id="w-remember" checked><span>Remember on this PC</span></label>
+        <p class="w-error" id="w-error" role="alert"></p>
+      </li>
+      <li><b>Set a daily limit</b>
+        <span class="money"><span>$</span><input id="w-daily" value="1.00" inputmode="decimal"></span>
+        <p class="hint">You can change all limits later in Settings.</p>
+      </li>
+    </ol>
+    <div class="welcome-actions">
+      <button type="button" class="ghost" id="w-back" hidden>Back</button>
+      <button type="button" class="primary" id="w-next">Continue</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="paste-dialog" aria-labelledby="paste-title">
+  <form method="dialog" class="paste">
+    <h2 id="paste-title">Paste a document</h2>
+    <label>Name <input id="paste-name" value="Pasted text"></label>
+    <label>Text <textarea id="paste-text" rows="10"></textarea></label>
+    <div class="welcome-actions">
+      <button value="cancel" class="ghost">Cancel</button>
+      <button value="add" class="primary" id="paste-add">Attach</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="transcript-dialog" aria-labelledby="transcript-title">
+  <form method="dialog" class="transcript">
+    <h2 id="transcript-title">Saved request</h2>
+    <div id="transcript-body"></div>
+    <div class="welcome-actions"><button class="primary">Close</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="markdown.js"></script>
+<script src="mock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
