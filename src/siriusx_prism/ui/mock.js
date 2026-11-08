@@ -1,7 +1,7 @@
 // Demo bridge used only when the page is opened outside the desktop app (e.g. for design review).
 (function () {
   // Never active inside the app: it needs ?demo in the address and no WebView2 host.
-  if (!new URLSearchParams(location.search).has("demo") || (window.chrome && window.chrome.webview) || window.pywebview) return;
+  if (!(new URLSearchParams(location.search).has("demo") || window.PRISM_DEMO === true) || (window.chrome && window.chrome.webview) || window.pywebview) return;
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const g = "Google Gemini API pricing (aistudio.google.com/docs/pricing)", ic = "Inception list price (docs.inceptionlabs.ai/get-started/models)";
   const catalog = [
