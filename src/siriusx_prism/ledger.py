@@ -60,6 +60,12 @@ CREATE TABLE IF NOT EXISTS transcripts (
   response TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS legacy_rows (
+  request TEXT NOT NULL, amount TEXT NOT NULL, hour INTEGER NOT NULL, day INTEGER NOT NULL,
+  n INTEGER NOT NULL, PRIMARY KEY (request, amount, hour, day, n)
+);
+CREATE TABLE IF NOT EXISTS legacy_sources (sha256 TEXT PRIMARY KEY, imported_utc TEXT NOT NULL,
+  baseline_usd TEXT NOT NULL, rows INTEGER NOT NULL);
 """
 
 SCHEMA_VERSION = "1"
@@ -102,14 +108,29 @@ class Ledger:
             total += Decimal(value)
         return total
 
+    @staticmethod
+    def _carried(db):
+        """Spending carried over from SiriusX Prism beta ledgers (see import_legacy)."""
+        baseline = ZERO
+        for (value,) in db.execute("SELECT baseline_usd FROM legacy_sources"):
+            baseline = max(baseline, Decimal(value))
+        rows = ZERO
+        for (value,) in db.execute("SELECT amount FROM legacy_rows"):
+            rows += Decimal(value)
+        return baseline + rows
+
+    def _total(self, db):
+        return self._carried(db) + self._sum(db, "1=1", ())
+
     def committed(self):
         day, month = self._local(self._clock())
         with self._lock, self._connect() as db:
             return {"today_usd": self._sum(db, "local_day=?", (day,)),
-                    "month_usd": self._sum(db, "local_month=?", (month,))}
+                    "month_usd": self._sum(db, "local_month=?", (month,)),
+                    "total_usd": self._total(db), "carried_usd": self._carried(db)}
 
     def reserve(self, *, provider, model, hold: Decimal, per_request: Decimal,
-                daily: Decimal, monthly: Decimal, title: str = "") -> str:
+                daily: Decimal, monthly: Decimal, lifetime: Decimal | None = None, title: str = "") -> str:
         if hold > per_request:
             raise PrismError(Code.BUDGET_REQUEST)
         moment = self._clock()
@@ -122,6 +143,8 @@ class Ledger:
                     raise PrismError(Code.BUDGET_DAILY)
                 if self._sum(db, "local_month=?", (month,)) + hold > monthly:
                     raise PrismError(Code.BUDGET_MONTHLY)
+                if lifetime is not None and self._total(db) + hold > lifetime:
+                    raise PrismError(Code.BUDGET_TOTAL)
                 recent = db.execute("SELECT COUNT(*) FROM requests WHERE created_utc>=?",
                     ((moment - timedelta(seconds=60)).isoformat(),)).fetchone()[0]
                 if recent >= 12:
@@ -169,6 +192,30 @@ class Ledger:
         with self._lock, self._connect() as db:
             db.execute("UPDATE requests SET status='INTERRUPTED', error_code='INTERRUPTED'"
                        " WHERE status='PENDING'")
+
+    # ----- earlier beta spending -------------------------------------------
+    def import_legacy(self, rows, *, baseline: Decimal, sha256: str) -> dict:
+        """Merge beta dispatch rows. Rows are a multiset union across files, so
+        importing a snapshot and the ledger it grew into never counts twice."""
+        with self._lock, self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                before = self._carried(db)
+                for request, amount, hour, day, n in rows:
+                    db.execute("INSERT OR IGNORE INTO legacy_rows VALUES (?,?,?,?,?)",
+                               (request, amount, hour, day, n))
+                db.execute("INSERT OR IGNORE INTO legacy_sources VALUES (?,?,?,?)",
+                           (sha256, self._clock().isoformat(), str(baseline), len(rows)))
+                after = self._carried(db)
+                db.execute("COMMIT")
+            except BaseException:
+                db.execute("ROLLBACK")
+                raise
+        return {"added_usd": after - before, "carried_usd": after}
+
+    def legacy_imported(self, sha256: str) -> bool:
+        with self._lock, self._connect() as db:
+            return db.execute("SELECT 1 FROM legacy_sources WHERE sha256=?", (sha256,)).fetchone() is not None
 
     # ----- transcripts ----------------------------------------------------
     def save_transcript(self, request_id, *, system, prompt, documents, response):

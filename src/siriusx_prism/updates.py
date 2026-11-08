@@ -1,5 +1,5 @@
-"""Optional update check against the project's GitHub releases.
-Sends no user data: one anonymous GET to api.github.com when asked."""
+"""Optional update check. One anonymous GET for a small JSON manifest on
+siriusxai.com; no user data, keys, prompts or identifiers are sent."""
 import json
 import re
 from pathlib import Path
@@ -7,6 +7,8 @@ from pathlib import Path
 from . import __version__, http
 from .errors import PrismError
 from .paths import bundle_root
+
+DOWNLOAD_PREFIX = "https://siriusxai.com/"
 
 
 def release_config() -> dict:
@@ -20,6 +22,16 @@ def release_config() -> dict:
             except ValueError:
                 pass
     return {}
+
+
+def configured(config: dict | None = None) -> bool:
+    url = (config if config is not None else release_config()).get("update_manifest", "")
+    return type(url) is str and url.startswith(DOWNLOAD_PREFIX)
+
+
+def is_download_link(url: str) -> bool:
+    return (type(url) is str and url.startswith(DOWNLOAD_PREFIX) and len(url) < 300
+            and re.fullmatch(r"https://siriusxai\.com/[A-Za-z0-9/._~%-]*", url) is not None)
 
 
 def _parse(version: str):
@@ -37,16 +49,17 @@ def newer(latest: str, current: str = __version__) -> bool:
 
 
 def check(session) -> dict:
-    repository = release_config().get("repository", "")
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository or ""):
+    config = release_config()
+    if not configured(config):
         return {"configured": False}
     try:
-        value = http.get_json(session, f"https://api.github.com/repos/{repository}/releases/latest",
-                              {"accept": "application/vnd.github+json"})
+        value = http.get_json(session, config["update_manifest"], {"accept": "application/json"})
     except PrismError as error:
         return {"configured": True, "error": error.to_dict()}
-    tag = value.get("tag_name", "") if type(value) is dict else ""
-    url = value.get("html_url", "") if type(value) is dict else ""
-    if not url.startswith(f"https://github.com/{repository}/"):
-        url = f"https://github.com/{repository}/releases"
-    return {"configured": True, "latest": tag, "current": __version__, "update": newer(tag), "url": url}
+    latest = value.get("version", "") if type(value) is dict else ""
+    url = value.get("download", "") if type(value) is dict else ""
+    if type(latest) is not str or _parse(latest) is None:
+        return {"configured": True, "error": {"code": "RESPONSE_INVALID", "message": "Update information was unreadable."}}
+    if not is_download_link(url):
+        url = config.get("homepage", DOWNLOAD_PREFIX + "prism")
+    return {"configured": True, "latest": latest, "current": __version__, "update": newer(latest), "url": url}

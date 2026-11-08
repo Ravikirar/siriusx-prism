@@ -19,7 +19,7 @@ def run():
 def launch():
     import webview
 
-    from . import APP_NAME, DISPLAY_VERSION
+    from . import APP_NAME
     from .api import Api
     from .engine import Engine
     from .keys import KeyStore

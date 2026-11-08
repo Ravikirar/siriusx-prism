@@ -10,6 +10,9 @@ class Code(StrEnum):
     BUDGET_REQUEST = "BUDGET_REQUEST"
     BUDGET_DAILY = "BUDGET_DAILY"
     BUDGET_MONTHLY = "BUDGET_MONTHLY"
+    BUDGET_TOTAL = "BUDGET_TOTAL"
+    BUSY = "BUSY"
+    IMPORT_INVALID = "IMPORT_INVALID"
     RATE_LIMITED = "RATE_LIMITED"
     PROVIDER_PAUSED = "PROVIDER_PAUSED"
     PROVIDER_ERROR = "PROVIDER_ERROR"
@@ -33,6 +36,9 @@ MESSAGES = {
     Code.BUDGET_REQUEST: "This request could cost more than your per-request limit. Raise the limit in Settings or shorten the request.",
     Code.BUDGET_DAILY: "This request would go over today's spending limit. Raise it in Settings or try again tomorrow.",
     Code.BUDGET_MONTHLY: "This request would go over this month's spending limit. Raise it in Settings.",
+    Code.BUDGET_TOTAL: "This request would go over your total spending limit. Raise or remove it in Settings.",
+    Code.BUSY: "Prism is still working on your previous request. Wait for it to finish or press Stop.",
+    Code.IMPORT_INVALID: "That file isn't a SiriusX Prism beta spending ledger, so nothing was imported.",
     Code.RATE_LIMITED: "You're sending requests very quickly. Wait a few seconds and try again.",
     Code.PROVIDER_PAUSED: "This provider failed several times in a row, so Prism paused it for a few minutes to protect your budget.",
     Code.PROVIDER_ERROR: "The provider returned an error. Nothing was retried automatically.",

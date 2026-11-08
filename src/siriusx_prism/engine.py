@@ -145,7 +145,7 @@ class Engine:
     # ------------------------------------------------------------------
     def send(self, payload, cancelled: threading.Event | None = None) -> dict:
         if not self._busy.acquire(blocking=False):
-            raise PrismError(Code.RATE_LIMITED)
+            raise PrismError(Code.BUSY)
         try:
             settings = self.settings_store.load()
             profile, request = self.validate(payload, settings)
@@ -165,7 +165,7 @@ class Engine:
 
     def _limits(self, settings):
         return dict(per_request=settings.money("per_request_usd"), daily=settings.money("daily_usd"),
-                    monthly=settings.money("monthly_usd"))
+                    monthly=settings.money("monthly_usd"), lifetime=settings.lifetime())
 
     # ------------------------------------------------------------------
     def _send_gemini(self, profile, price, request, key, settings, cancelled):
@@ -214,10 +214,11 @@ class Engine:
                              original_tokens=before, forwarded_tokens=forwarded)
             raise PrismError(Code.INTERNAL) from None
         warning = None
-        if usage.prompt != forwarded or (strategy == "DEDUPLICATE" and usage.cached not in (None, 0)):
+        # Optimized requests must match the provider's own count exactly (as on the
+        # qualified live pairs). Pass-through requests are billed from usage either way.
+        if strategy == "DEDUPLICATE" and (usage.prompt != forwarded or usage.cached not in (None, 0)):
             warning = Code.ACCOUNTING.value
-            if strategy == "DEDUPLICATE":
-                self._pause_optimization(profile)
+            self._pause_optimization(profile)
         cached = usage.cached or 0
         output = usage.output + (usage.thoughts or 0)
         cost = ((Decimal(usage.prompt - cached) * price.input_per_million
@@ -337,9 +338,9 @@ class Engine:
             cost, prompt_tokens, output_tokens = hold, None, None
             warning = "USAGE_MISSING"
         else:
-            output = usage.output
-            cost = (Decimal(usage.prompt) * price.input_per_million
-                    + Decimal(output) * price.output_per_million) / MILLION
+            cost = (Decimal(usage.prompt - usage.cached) * price.input_per_million
+                    + Decimal(usage.cached) * price.cached_input_per_million
+                    + Decimal(usage.output) * price.output_per_million) / MILLION
             prompt_tokens, output_tokens = usage.prompt, usage.output
         self.ledger.settle(request_id, cost=cost, strategy="NO_OP", reason=reason,
                            original_tokens=prompt_tokens, forwarded_tokens=prompt_tokens,
@@ -372,13 +373,14 @@ class Engine:
             self.gemini.count(body, profile, key)
             return {"ok": True, "cost_usd": "0"}
         price = profile.price_on(self.today())
-        hold = (Decimal(64) * price.input_per_million + Decimal(16) * price.output_per_million) / MILLION
+        hold = (Decimal(64) * price.input_per_million + Decimal(32) * price.output_per_million) / MILLION
         request_id = self.ledger.reserve(provider=provider, model=profile.model_id, hold=hold,
                                          title="API key check", **self._limits(settings))
         try:
             value, _ = http_mod.post_json(self.session, inception.ENDPOINT,
                 {"model": profile.model_id, "messages": [{"role": "user", "content": "Reply OK."}],
-                 "max_completion_tokens": 8, "stream": False}, {"authorization": "Bearer " + key},
+                 "max_completion_tokens": 16, "stream": False,
+                 **({"reasoning_effort": "instant"} if profile.reasoning_effort else {})}, {"authorization": "Bearer " + key},
                 timeout=30.0)
         except PrismError as error:
             self.ledger.fail(request_id, code=error.code.value,

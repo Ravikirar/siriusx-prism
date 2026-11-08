@@ -60,7 +60,7 @@ def test_optimization_off_in_settings(make_engine):
 
 
 def test_unqualified_model_is_passthrough(make_engine, fake):
-    result = send(make_engine(), model="gemini-3.1-flash-lite")
+    result = send(make_engine(), model="gemini-3.5-flash-lite")
     assert result["strategy"] == "NO_OP" and result["reason"] == "NOT_QUALIFIED"
     generated = [b for u, b, _ in fake.calls if u.endswith(":generateContent")][0]
     assert "thinkingConfig" not in generated["generationConfig"] and "store" not in generated
@@ -105,10 +105,12 @@ def test_inconsistent_usage_on_optimized_request_fails_closed(make_engine, fake)
     assert "GEMINI/gemini-3.8-flash" in engine.settings_store.load().optimization_paused_models
 
 
-def test_noop_count_mismatch_is_warned_not_fatal(make_engine, fake):
+def test_noop_count_mismatch_is_billed_from_usage_without_warning(make_engine, fake):
+    engine = make_engine()
     fake.prompt_offset = 2
-    result = make_engine().send({"provider": "GEMINI", "prompt": "Hello"})
-    assert result["warning"] == "ACCOUNTING" and result["strategy"] == "NO_OP"
+    result = engine.send({"provider": "GEMINI", "prompt": "Hello"})
+    assert result["warning"] is None and result["strategy"] == "NO_OP"
+    assert engine.settings_store.load().optimization_paused_models == []
 
 
 def test_budget_limits_refuse_before_any_generation(make_engine, fake):
@@ -174,7 +176,7 @@ def test_inception_passthrough_and_cost(make_engine, fake):
 
 
 def test_inception_null_content_fails_closed(make_engine, fake):
-    fake.inception_payload = {"model": "mercury-2.5", "choices": [{"index": 0, "finish_reason": "stop",
+    fake.inception_payload = {"model": "mercury-3", "choices": [{"index": 0, "finish_reason": "stop",
         "message": {"role": "assistant", "content": None}}],
         "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}
     with pytest.raises(PrismError) as error:

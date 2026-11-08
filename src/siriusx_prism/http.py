@@ -10,7 +10,7 @@ from .errors import Code, PrismError
 
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 ALLOWED_HOSTS = frozenset({"generativelanguage.googleapis.com", "api.inceptionlabs.ai",
-                           "api.github.com"})
+                           "siriusxai.com"})
 
 for _name in ("httpx", "httpcore"):
     logging.getLogger(_name).setLevel(logging.CRITICAL + 1)
@@ -94,7 +94,7 @@ def get_json(session: httpx.Client, url: str, headers: dict | None = None, timeo
     if host not in ALLOWED_HOSTS:
         raise PrismError(Code.INTERNAL)
     try:
-        response = session.get(url, headers=headers or {}, timeout=timeout)
+        response = session.get(url, headers=headers or {}, timeout=timeout, follow_redirects=False)
     except httpx.TimeoutException:
         raise PrismError(Code.TIMEOUT) from None
     except httpx.HTTPError:

@@ -10,7 +10,7 @@ from datetime import date
 from functools import wraps
 from pathlib import Path
 
-from . import DISPLAY_VERSION, __version__, documents, models, updates
+from . import DISPLAY_VERSION, __version__, documents, legacy, models, updates
 from .errors import Code, PrismError
 
 KEY_PATTERN = re.compile(r"[\x21-\x7e]{16,256}")
@@ -19,7 +19,8 @@ SAFE_LINKS = {
     "gemini_pricing": "https://ai.google.dev/gemini-api/docs/pricing",
     "inception_keys": "https://platform.inceptionlabs.ai/",
     "inception_docs": "https://docs.inceptionlabs.ai/",
-    "homepage": "https://siriusxai.com",
+    "homepage": "https://siriusxai.com/prism",
+    "privacy": "https://siriusxai.com/prism/privacy",
 }
 
 
@@ -75,7 +76,7 @@ class Api:
             "worker": dict(self._worker_state),
             "breakers": {p: b.seconds_left for p, b in self._engine.breakers.items()},
             "data_folder": str(self._data_root),
-            "updates_configured": bool(config.get("repository")),
+            "updates_configured": updates.configured(config),
             "platform": sys.platform,
         }
 
@@ -203,6 +204,42 @@ class Api:
         self._engine.ledger.delete_everything()
         return {"ok": True}
 
+    # ----- earlier beta spending -------------------------------------------
+    def _legacy_summary(self, path):
+        info = legacy.read(path)
+        return info, {"path": str(path), "total_usd": str(info["total"]), "dispatches": info["dispatches"],
+                      "imported": self._engine.ledger.legacy_imported(info["sha256"])}
+
+    @safe
+    def legacy_status(self):
+        found = legacy.default_location()
+        result = {"found": None, "carried_usd": str(self._engine.ledger.committed()["carried_usd"])}
+        if found is not None:
+            try:
+                result["found"] = self._legacy_summary(found)[1]
+            except PrismError:
+                result["found"] = None
+        return result
+
+    @safe
+    def import_legacy(self, use_found=True):
+        if use_found:
+            path = legacy.default_location()
+        elif self._window is None:
+            path = None
+        else:
+            import webview  # noqa: PLC0415
+            chosen = self._window.create_file_dialog(webview.FileDialog.OPEN, allow_multiple=False,
+                file_types=("SiriusX Prism beta ledger (spend.sqlite3)", "All files (*.*)"))
+            path = (chosen[0] if isinstance(chosen, (list, tuple)) else chosen) if chosen else None
+        if not path:
+            return {"imported": False}
+        info, summary = self._legacy_summary(path)
+        added = self._engine.ledger.import_legacy(info["rows"], baseline=info["baseline"], sha256=info["sha256"])
+        return {"imported": True, "file": summary, "added_usd": str(added["added_usd"]),
+                "carried_usd": str(added["carried_usd"]),
+                "spend": {k: str(v) for k, v in self._engine.ledger.committed().items()}}
+
     # ----- misc ----------------------------------------------------------
     @safe
     def check_updates(self):
@@ -211,10 +248,8 @@ class Api:
     @safe
     def open_link(self, name):
         url = SAFE_LINKS.get(name)
-        if url is None and type(name) is str:
-            repository = updates.release_config().get("repository", "")
-            if repository and name.startswith(f"https://github.com/{repository}/"):
-                url = name
+        if url is None and type(name) is str and updates.is_download_link(name):
+            url = name
         if url is None:
             raise PrismError(Code.INVALID_REQUEST)
         webbrowser.open(url)

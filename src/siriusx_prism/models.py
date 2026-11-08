@@ -5,7 +5,7 @@ estimates. They are not invoices. Users can override any price in Settings.
 Where a provider announced a future price change, the schedule switches on
 that date so budget holds stay conservative.
 """
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
 
@@ -34,6 +34,7 @@ class ModelProfile:
     optimization_qualified: bool = False
     cache_minimum_tokens: int | None = None
     thinking_level: str | None = None
+    reasoning_effort: str | None = None
     note: str = ""
     experimental: bool = False
 
@@ -47,35 +48,49 @@ class ModelProfile:
         return current
 
 
-GOOGLE_PRICING = "Google Gemini API pricing page"
-THIRD_PARTY = "Announced change reported by third-party price trackers (verify)"
-INCEPTION_EST = "Third-party price trackers; check your Inception dashboard"
+GOOGLE_PRICING = "Google Gemini API pricing (aistudio.google.com/docs/pricing)"
+INCEPTION_LIST = "Inception list price (docs.inceptionlabs.ai/get-started/models)"
+
+
+def _gemini_flash_schedule():
+    return (Price(date(2026, 1, 1), Decimal("0.75"), Decimal("0.075"), Decimal("3.75"), GOOGLE_PRICING),
+            Price(date(2027, 1, 1), Decimal("1.50"), Decimal("0.15"), Decimal("7.50"), GOOGLE_PRICING))
+
 
 CATALOG: tuple[ModelProfile, ...] = (
     ModelProfile(
         provider="GEMINI", model_id="gemini-3.8-flash", label="Gemini 3.8 Flash",
-        prices=(
-            Price(date(2026, 1, 1), Decimal("0.75"), Decimal("0.075"), Decimal("3.75"), GOOGLE_PRICING),
-            Price(date(2027, 1, 1), Decimal("1.50"), Decimal("0.15"), Decimal("7.50"), THIRD_PARTY),
-        ),
+        prices=_gemini_flash_schedule(),
         context_window=1_048_576, max_output_tokens=65_536,
         optimization_qualified=True, cache_minimum_tokens=4096, thinking_level="low",
-        note="Optimization qualified on live matched pairs (exact duplicate removal)."),
+        note="Duplicate removal qualified on live matched pairs."),
     ModelProfile(
-        provider="GEMINI", model_id="gemini-3.1-flash-lite", label="Gemini 3.1 Flash-Lite",
-        prices=(Price(date(2026, 1, 1), Decimal("0.25"), Decimal("0.025"), Decimal("1.50"), GOOGLE_PRICING),),
+        provider="GEMINI", model_id="gemini-4-argon", label="Gemini 4 Argon",
+        prices=(Price(date(2026, 9, 30), Decimal("2.00"), Decimal("0.10"), Decimal("10.00"), GOOGLE_PRICING),
+                Price(date(2026, 12, 1), Decimal("4.00"), Decimal("0.20"), Decimal("20.00"), GOOGLE_PRICING)),
         context_window=1_048_576, max_output_tokens=65_536,
-        note="Pass-through only. Not yet live-tested with Prism.", experimental=True),
+        note="Google's flagship reasoning model. Sent as-is. Paid tier only.", experimental=True),
     ModelProfile(
-        provider="INCEPTION", model_id="mercury-2.5", label="Mercury 2.5",
-        prices=(Price(date(2026, 1, 1), Decimal("0.25"), Decimal("0.25"), Decimal("0.75"), INCEPTION_EST),),
-        context_window=128_000, max_output_tokens=16_384,
-        note="Pass-through only. Inception cache accounting isn't verified, so Prism never optimizes it."),
+        provider="GEMINI", model_id="gemini-3.6-flash", label="Gemini 3.6 Flash",
+        prices=_gemini_flash_schedule(),
+        context_window=1_048_576, max_output_tokens=65_536,
+        note="Previous-generation Flash. Sent as-is."),
+    ModelProfile(
+        provider="GEMINI", model_id="gemini-3.5-flash-lite", label="Gemini 3.5 Flash-Lite",
+        prices=(Price(date(2026, 1, 1), Decimal("0.30"), Decimal("0.03"), Decimal("2.50"), GOOGLE_PRICING),),
+        context_window=1_048_576, max_output_tokens=65_536,
+        note="Low-cost model. Sent as-is."),
     ModelProfile(
         provider="INCEPTION", model_id="mercury-3", label="Mercury 3",
-        prices=(Price(date(2026, 10, 19), Decimal("0.20"), Decimal("0.20"), Decimal("0.70"), INCEPTION_EST),),
-        context_window=1_000_000, max_output_tokens=131_072,
-        note="Pass-through only. Released Oct 2026; not yet live-tested with Prism.", experimental=True),
+        prices=(Price(date(2026, 10, 16), Decimal("0.20"), Decimal("0.02"), Decimal("0.70"), INCEPTION_LIST),),
+        context_window=1_000_000, max_output_tokens=131_072, reasoning_effort="low",
+        note="Inception's newest diffusion model. Sent as-is. Prices shown are list prices; "
+             "Inception's launch discount may make your bill lower."),
+    ModelProfile(
+        provider="INCEPTION", model_id="mercury-2.5", label="Mercury 2.5",
+        prices=(Price(date(2026, 1, 1), Decimal("0.20"), Decimal("0.02"), Decimal("0.75"), INCEPTION_LIST),),
+        context_window=260_000, max_output_tokens=65_536,
+        note="Sent as-is. Inception may retire this model; Mercury 3 replaces it."),
 )
 
 PROVIDERS = {"GEMINI": "Google Gemini", "INCEPTION": "Inception"}

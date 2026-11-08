@@ -10,6 +10,7 @@ from . import models
 
 LIMIT_CEILINGS = {"per_request_usd": Decimal("5"), "daily_usd": Decimal("100"),
                   "monthly_usd": Decimal("1000")}
+LIFETIME_CEILING = Decimal("100000")
 
 
 @dataclass
@@ -17,10 +18,11 @@ class Settings:
     onboarded: bool = False
     default_provider: str = "GEMINI"
     models: dict = field(default_factory=lambda: {"GEMINI": "gemini-3.8-flash",
-                                                  "INCEPTION": "mercury-2.5"})
+                                                  "INCEPTION": "mercury-3"})
     per_request_usd: str = "0.05"
     daily_usd: str = "1.00"
     monthly_usd: str = "10.00"
+    lifetime_usd: str = ""          # optional total limit; "" means no total limit
     optimize: bool = True
     optimization_paused_models: list = field(default_factory=list)
     save_transcripts: bool = False
@@ -33,6 +35,9 @@ class Settings:
 
     def money(self, name) -> Decimal:
         return Decimal(getattr(self, name))
+
+    def lifetime(self) -> Decimal | None:
+        return Decimal(self.lifetime_usd) if self.lifetime_usd else None
 
 
 def _valid_money(value, ceiling):
@@ -65,6 +70,13 @@ def clean(raw: dict, base: Settings | None = None) -> Settings:
             value = _valid_money(raw[name], ceiling)
             if value is not None:
                 setattr(result, name, value)
+    if "lifetime_usd" in raw:
+        if raw["lifetime_usd"] in ("", None):
+            result.lifetime_usd = ""
+        else:
+            value = _valid_money(raw["lifetime_usd"], LIFETIME_CEILING)
+            if value is not None:
+                result.lifetime_usd = value
     for name in ("optimize", "save_transcripts", "check_updates", "remember_keys"):
         if type(raw.get(name)) is bool:
             setattr(result, name, raw[name])

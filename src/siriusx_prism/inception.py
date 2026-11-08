@@ -9,6 +9,7 @@ from .errors import Code, PrismError
 from .models import ModelProfile
 
 ENDPOINT = "https://api.inceptionlabs.ai/v1/chat/completions"
+TEMPERATURE_MIN, TEMPERATURE_MAX = 0.5, 1.0
 
 
 def outbound(request: dict, profile: ModelProfile) -> dict:
@@ -20,9 +21,14 @@ def outbound(request: dict, profile: ModelProfile) -> dict:
         text += "\n\nRetrieved evidence:\n" + "\n".join(
             f"Source {doc['source']}: {doc['content']}" for doc in request["documents"])
     messages.append({"role": "user", "content": text})
-    return {"model": profile.model_id, "messages": messages,
+    body = {"model": profile.model_id, "messages": messages,
             "max_completion_tokens": request["max_output_tokens"],
-            "temperature": max(0.0, min(1.0, request["temperature"])), "stream": False}
+            # Inception accepts 0.5-1.0 and silently resets anything else.
+            "temperature": max(TEMPERATURE_MIN, min(TEMPERATURE_MAX, request["temperature"])),
+            "stream": False}
+    if profile.reasoning_effort:
+        body["reasoning_effort"] = profile.reasoning_effort
+    return body
 
 
 def _bounded(value, depth=0, budget=None):
@@ -43,8 +49,9 @@ def _bounded(value, depth=0, budget=None):
 @dataclass
 class Usage:
     prompt: int
-    output: int
+    output: int          # includes reasoning tokens, billed as output
     reasoning: int | None
+    cached: int = 0      # prompt tokens served from Inception's prefix cache
 
 
 def normalize(value: dict, profile: ModelProfile) -> tuple[str, Usage | None, bool]:
@@ -84,7 +91,13 @@ def normalize(value: dict, profile: ModelProfile) -> tuple[str, Usage | None, bo
             reasoning = details.get("reasoning_tokens") if type(details) is dict else None
             if reasoning is not None and (type(reasoning) is not int or reasoning < 0):
                 raise ValueError
-            parsed = Usage(prompt, output, reasoning)
+            prompt_details = usage.get("prompt_tokens_details") or {}
+            cached = prompt_details.get("cached_tokens", 0) if type(prompt_details) is dict else 0
+            if cached is None:
+                cached = 0
+            if type(cached) is not int or not 0 <= cached <= prompt:
+                raise ValueError
+            parsed = Usage(prompt, output, reasoning, cached)
         except Exception:  # noqa: BLE001
             raise PrismError(Code.RESPONSE_INVALID) from None
     return content, parsed, finish == "length"

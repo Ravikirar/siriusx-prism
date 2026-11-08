@@ -1,7 +1,5 @@
 import json
-import threading
-from datetime import date, datetime, timezone
-from pathlib import Path
+from datetime import date
 
 import httpx
 import pytest

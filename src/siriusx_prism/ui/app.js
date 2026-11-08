@@ -51,12 +51,15 @@ $$(".nav-item").forEach(b => b.addEventListener("click", () => show(b.dataset.vi
 /* ---------- budget rail ---------- */
 function paintSpend(spend) {
   if (!spend) return;
+  spend = Object.assign({}, state.spend || {}, spend);
   state.spend = spend;
   const s = state.settings;
   $("#spend-today").textContent = money(spend.today_usd) + " of " + money(s.daily_usd);
   $("#spend-month").textContent = money(spend.month_usd) + " of " + money(s.monthly_usd);
   const set = (id, used, cap) => { const pct = Math.min(100, 100 * Number(used) / Number(cap || 1)); const i = $(id); i.style.width = pct + "%"; i.classList.toggle("is-high", pct >= 80); };
   set("#meter-today", spend.today_usd, s.daily_usd); set("#meter-month", spend.month_usd, s.monthly_usd);
+  const hasTotal = !!s.lifetime_usd; $("#total-row").hidden = !hasTotal; $("#total-meter").hidden = !hasTotal;
+  if (hasTotal) { $("#spend-total").textContent = money(spend.total_usd) + " of " + money(s.lifetime_usd); set("#meter-total", spend.total_usd, s.lifetime_usd); }
   $("#per-request-limit").textContent = money(s.per_request_usd);
 }
 
@@ -163,6 +166,8 @@ function showError(err) {
   box.hidden = false;
 }
 
+// Widths go through the CSSOM: the page's CSP blocks inline style attributes.
+function widthSpan(cls, pct) { const n = el("span", { class: cls }); n.style.width = pct + "%"; return n; }
 function beam(r) {
   const b = $("#beam"); b.replaceChildren(); b.classList.remove("is-new");
   if (!r.original_tokens) { b.hidden = true; return; }
@@ -178,7 +183,7 @@ function beam(r) {
     el("div", { class: "beam-out" },
       el("div", { class: "beam-labels" }, el("span", {}, "Sent ", el("b", { text: num(r.forwarded_tokens) })), removed ? el("span", { class: "saved" }, "Removed ", el("b", { text: num(removed) })) : el("span", { text: "Nothing removed" })),
       el("div", { class: "beam-split", role: "img", "aria-label": num(r.forwarded_tokens) + " tokens sent, " + num(removed) + " removed" },
-        el("span", { class: "sent", style: "width:" + sentPct + "%" }), el("span", { class: "removed", style: "width:" + (100 - sentPct) + "%" }))));
+        widthSpan("sent", sentPct), widthSpan("removed", 100 - sentPct))));
   void b.offsetWidth; b.classList.add("is-new");
 }
 
@@ -258,12 +263,12 @@ async function loadSavings() {
   drawChart(v.series);
 }
 function drawChart(series) {
-  const svg = $("#chart"), W = 720, H = 220, L = 46, B = 24, T = 10;
+  const svg = $("#chart"), W = 720, H = 220, L = 64, B = 24, T = 10;
   const max = Math.max(0.0001, ...series.map(d => Math.max(Number(d.spend), Number(d.saved))));
   const step = (W - L - 6) / series.length, bw = Math.max(3, step / 2 - 2);
   const y = v => H - B - (H - B - T) * (v / max);
   let out = "";
-  for (let g = 0; g <= 2; g++) { const v = max * g / 2, yy = y(v); out += `<line class="axis" x1="${L}" x2="${W}" y1="${yy}" y2="${yy}"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end">${money(v, v < 0.01 ? 4 : 2)}</text>`; }
+  for (let g = 0; g <= 2; g++) { const v = max * g / 2, yy = y(v); out += `<line class="axis" x1="${L}" x2="${W}" y1="${yy}" y2="${yy}"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end">${money(v, v === 0 ? 2 : v < 0.01 ? 4 : 2)}</text>`; }
   series.forEach((d, i) => {
     const x = L + i * step + 2, s = Number(d.spend), sv = Number(d.saved);
     out += `<rect class="bar-spend" x="${x}" y="${y(s)}" width="${bw}" height="${H - B - y(s)}" rx="2"><title>${d.day}: spent ${money(s)}</title></rect>`;
@@ -306,6 +311,8 @@ function fillSettings() {
   // limits & options
   const bind = (sel, key, val, parse) => { const n = $(sel); n.value = val; n.oninput = () => markDirty({ [key]: parse ? parse(n.value) : n.value }); };
   bind("#lim-request", "per_request_usd", s.per_request_usd); bind("#lim-day", "daily_usd", s.daily_usd); bind("#lim-month", "monthly_usd", s.monthly_usd);
+  bind("#lim-total", "lifetime_usd", s.lifetime_usd, v => v.trim());
+  paintLegacy();
   bind("#opt-max-output", "max_output_tokens", s.max_output_tokens, v => parseInt(v, 10));
   bind("#opt-temperature", "temperature", s.temperature, v => Number(v));
   bind("#opt-system", "system_prompt", s.system_prompt);
@@ -332,6 +339,27 @@ function fillSettings() {
   $("#updates-toggle").hidden = !state.updates_configured; $("#check-updates").hidden = !state.updates_configured;
   if (!state.updates_configured) $("#update-status").textContent = "Update checks aren't set up in this build.";
 }
+async function paintLegacy() {
+  const r = await call("legacy_status"), box = $("#legacy");
+  if (r.error) return;
+  const carried = Number(r.carried_usd), f = r.found;
+  box.hidden = !(carried > 0 || f);
+  const parts = [];
+  if (carried > 0) parts.push(money(r.carried_usd) + " of earlier SiriusX Prism beta spending is counted in your total.");
+  if (f && !f.imported) parts.push("Prism found a beta spending record on this PC with " + money(f.total_usd) + " reserved. Include it so your total limit covers it. The file is only read, never changed.");
+  if (!parts.length) parts.push("Spending from the SiriusX Prism betas can count toward your total limit.");
+  $("#legacy-text").textContent = parts.join(" ");
+  $("#legacy-import").hidden = !(f && !f.imported);
+}
+async function importLegacy(useFound) {
+  const r = await call("import_legacy", useFound);
+  if (r.error) { toast(r.error.message); return; }
+  if (!r.imported) return;
+  toast(Number(r.added_usd) > 0 ? "Added " + money(r.added_usd) + " of earlier spending to your total." : "That spending was already included.");
+  paintSpend(r.spend); paintLegacy();
+}
+$("#legacy-import").addEventListener("click", () => importLegacy(true));
+$("#legacy-pick").addEventListener("click", () => importLegacy(false));
 $("#discard").addEventListener("click", fillSettings);
 $("#save-settings").addEventListener("click", async () => {
   const r = await call("save_settings", draft);
@@ -340,7 +368,7 @@ $("#save-settings").addEventListener("click", async () => {
 });
 $("#open-folder").addEventListener("click", () => call("open_data_folder"));
 $("#delete-text").addEventListener("click", async () => { if (!confirm("Delete every saved prompt and answer? Costs and counts stay.")) return; await call("delete_transcripts"); toast("Saved prompts and answers deleted."); });
-$("#delete-all").addEventListener("click", async () => { if (!confirm("Delete all history, including today's and this month's spending totals? Your limits will count from zero.")) return; await call("delete_everything"); await refreshState(); toast("All history deleted."); });
+$("#delete-all").addEventListener("click", async () => { if (!confirm("Delete all history, including today's and this month's spending totals? Daily and monthly limits will count from zero. Imported beta spending stays in your total.")) return; await call("delete_everything"); await refreshState(); toast("All history deleted."); });
 $("#check-updates").addEventListener("click", checkUpdates);
 async function checkUpdates(quiet) {
   const r = await call("check_updates"), out = $("#update-status"); out.replaceChildren();

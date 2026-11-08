@@ -24,6 +24,8 @@
         <div class="meter" aria-hidden="true"><i id="meter-today"></i></div>
         <div class="budget-row"><span>This month</span><b id="spend-month">$0.00</b></div>
         <div class="meter" aria-hidden="true"><i id="meter-month"></i></div>
+        <div class="budget-row" id="total-row" hidden><span>All time</span><b id="spend-total">$0.00</b></div>
+        <div class="meter" id="total-meter" aria-hidden="true" hidden><i id="meter-total"></i></div>
       </div>
       <p class="rail-version" id="version"></p>
     </div>
@@ -130,6 +132,16 @@
             <label>Per request <span class="money"><span>$</span><input id="lim-request" inputmode="decimal"></span></label>
             <label>Per day <span class="money"><span>$</span><input id="lim-day" inputmode="decimal"></span></label>
             <label>Per month <span class="money"><span>$</span><input id="lim-month" inputmode="decimal"></span></label>
+            <label>Total, all time <span class="money"><span>$</span><input id="lim-total" inputmode="decimal" placeholder="No limit"></span></label>
+          </div>
+          <p class="hint">Leave the total empty for no all-time limit.</p>
+          <div class="legacy" id="legacy" hidden>
+            <h3>Earlier spending</h3>
+            <p class="hint" id="legacy-text"></p>
+            <div class="button-row">
+              <button class="ghost" id="legacy-import" hidden>Include it in my total</button>
+              <button class="ghost" id="legacy-pick">Add a beta ledger file…</button>
+            </div>
           </div>
         </section>
         <section class="panel" aria-labelledby="s-requests">
@@ -139,6 +151,7 @@
             <label>Longest answer (tokens) <input id="opt-max-output" inputmode="numeric"></label>
             <label>Temperature <input id="opt-temperature" inputmode="decimal"></label>
           </div>
+          <p class="hint">Inception models accept temperatures from 0.5 to 1; Prism keeps Mercury requests inside that range.</p>
           <label class="stack">Instructions sent with every request (optional)
             <textarea id="opt-system" rows="3" placeholder="For example: Answer concisely."></textarea></label>
           <div id="paused-models"></div>
@@ -185,7 +198,7 @@
       <li class="is-current"><b>Choose a provider</b>
         <div class="choice" role="radiogroup" aria-label="Provider">
           <label><input type="radio" name="w-provider" value="GEMINI" checked><span><b>Google Gemini</b><small>Duplicate removal available on Gemini 3.8 Flash.</small></span></label>
-          <label><input type="radio" name="w-provider" value="INCEPTION"><span><b>Inception Mercury</b><small>Fast diffusion models, sent as-is.</small></span></label>
+          <label><input type="radio" name="w-provider" value="INCEPTION"><span><b>Inception Mercury</b><small>Mercury 3 diffusion model, sent as-is.</small></span></label>
         </div>
       </li>
       <li><b>Add your API key</b>
