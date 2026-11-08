@@ -24,7 +24,7 @@ Prism changes a request only if all of these hold. Otherwise it sends the reques
 
 ## Build
 
-On Windows with Python 3.12 and Inno Setup 6 installed:
+On Windows with Python 3.12 or 3.13 and Inno Setup 6 installed (`winget install JRSoftware.InnoSetup`):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File packaging\build-windows.ps1

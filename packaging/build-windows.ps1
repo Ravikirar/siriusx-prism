@@ -12,7 +12,14 @@ function Step($text) { Write-Host "`n== $text" -ForegroundColor Cyan }
 
 Step 'Python 3.12 build environment'
 $py = if ($env:PYTHON) { $env:PYTHON } else { 'py' }
-$pyArgs = if ($env:PYTHON) { @() } else { @('-3.12') }
+$pyArgs = @()
+if (-not $env:PYTHON) {
+  # Prefer 3.12 (the CI version); 3.13 is also tested and uses the same lock file.
+  $pyArgs = if ((& py -3.12 -c "print(1)" 2>$null) -eq '1') { @('-3.12') }
+            elseif ((& py -3.13 -c "print(1)" 2>$null) -eq '1') { @('-3.13') }
+            else { throw 'Python 3.12 or 3.13 is required (py launcher not found or no matching version).' }
+}
+Remove-Item -Recurse -Force .venv-build -ErrorAction SilentlyContinue
 & $py @pyArgs -m venv .venv-build
 $venv = Join-Path (Get-Location) '.venv-build\Scripts\python.exe'
 & $venv -m pip install --upgrade --quiet pip
