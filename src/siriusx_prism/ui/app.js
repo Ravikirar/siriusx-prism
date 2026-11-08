@@ -82,7 +82,9 @@ function noteModel() {
   if (p.experimental) note.append(el("span", { class: "tag tag-exp", text: "Experimental" }));
   note.append(p.paused ? "Duplicate removal is paused for this model — see Settings." : p.note);
   if (!state.keys[p.provider].saved) note.append(" ", el("a", { href: "#", text: "Add a key", onclick: e => { e.preventDefault(); show("settings"); } }));
+  paintPreviewButton();
 }
+function paintPreviewButton() { const p = profileOf($("#provider").value, $("#model").value); $("#preview").hidden = !(p && p.provider === "GEMINI"); }
 $("#provider").addEventListener("change", fillModels);
 $("#model").addEventListener("change", noteModel);
 
@@ -136,7 +138,7 @@ dropZone.addEventListener("drop", async e => {
 });
 
 function setWorking(on, text) {
-  sending = on; $("#working").hidden = !on; $("#send").disabled = on; $("#stop").hidden = !on;
+  sending = on; $("#working").hidden = !on; $("#send").disabled = on; $("#preview").disabled = on; $("#stop").hidden = !on;
   if (text) $("#working-text").textContent = text;
 }
 $("#stop").addEventListener("click", () => { call("cancel"); $("#working-text").textContent = "Stopping after the current step…"; });
@@ -158,6 +160,33 @@ $("#composer").addEventListener("submit", async e => {
   if (reply.result.warning === "ACCOUNTING") refreshState();
 });
 
+$("#preview").addEventListener("click", async () => {
+  if (sending) return;
+  const prompt = $("#prompt").value;
+  if (!prompt.trim()) { $("#prompt").focus(); toast("Write a prompt first."); return; }
+  setWorking(true, "Counting tokens (free)…"); $("#answer-error").hidden = true;
+  const reply = await call("preview", { provider: $("#provider").value, model: $("#model").value, prompt, documents: docs });
+  setWorking(false);
+  if (reply.error) { showError(reply.error); return; }
+  showPreview(reply.preview);
+});
+function showPreview(v) {
+  $("#answer-empty").hidden = true; $("#answer-body").hidden = false;
+  beam(v);
+  const facts = $("#facts"); facts.replaceChildren();
+  const fact = (label, value, cls) => facts.append(el("div", { class: cls || "" }, el("dt", { text: label }), el("dd", { text: value })));
+  fact("Model", v.model_label); fact("Would send", num(v.forwarded_tokens) + " tokens");
+  fact("Exact copies", String(v.duplicate_documents)); fact("Most it could cost", money(v.max_cost_usd));
+  const body = $("#answer-body"); body.querySelectorAll(".reason, .notice").forEach(n => n.remove());
+  const reason = el("p", { class: "reason" + (v.would_optimize ? " is-optimized" : ""), text: v.would_optimize
+    ? "Preview: Prism would remove " + v.removed_documents + " exact " + (v.removed_documents === 1 ? "copy" : "copies") + ". Nothing was generated or charged."
+    : "Preview: sent as-is. " + v.reason_text });
+  facts.after(reason);
+  if (!v.would_optimize && v.reason === "CACHE_UNKNOWN") reason.after(el("p", { class: "notice", text: "Duplicate removal applies to requests up to about " + num(v.cohort_max_tokens) + " tokens. Remove some documents and preview again." }));
+  if (!v.would_optimize && v.reason === "TOO_SMALL") reason.after(el("p", { class: "notice", text: "The copies must add up to at least " + num(v.minimum_removed_tokens) + " tokens to be worth removing." }));
+  $("#answer-text").replaceChildren(el("p", { class: "muted", text: "Press Send to get an answer." }));
+  $("#copy-answer").hidden = true;
+}
 function showError(err) {
   $("#answer-empty").hidden = true;
   const box = $("#answer-error"); box.replaceChildren(el("b", { text: err.code === "CANCELLED" ? "Stopped" : "Not sent" }), err.message);
@@ -207,6 +236,7 @@ function showAnswer(r) {
   if (r.warning === "USAGE_MISSING") notices.push("The provider didn't report token usage, so the cost shown is the amount Prism set aside.");
   notices.forEach(t => reason.after(el("p", { class: "notice", text: t })));
   $("#answer-text").innerHTML = md.render(r.text || "");
+  $("#copy-answer").hidden = false;
   $("#copy-answer").onclick = () => { navigator.clipboard.writeText(r.text || "").then(() => toast("Answer copied.")); };
 }
 

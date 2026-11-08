@@ -132,6 +132,11 @@ class Api:
         return {"result": result}
 
     @safe
+    def preview(self, payload):
+        self._cancel = threading.Event()
+        return {"preview": self._engine.preview(payload, self._cancel)}
+
+    @safe
     def cancel(self):
         self._cancel.set()
         return {"ok": True}

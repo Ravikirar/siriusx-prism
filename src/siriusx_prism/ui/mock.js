@@ -48,6 +48,10 @@
         reason: result.reason, original_tokens: result.original_tokens, forwarded_tokens: result.forwarded_tokens, charged_usd: result.cost_usd, cost_usd: result.cost_usd,
         gross_saving_usd: result.gross_saving_usd, net_saving_usd: result.net_saving_usd, title: "", has_transcript: false, error_code: null, truncated: false });
       return { result }; },
+    async preview(payload) { await wait(500); const dup = (payload.documents || []).length > 2;
+      return { preview: { model_label: "Gemini 3.8 Flash", original_tokens: dup ? 3235 : 412, forwarded_tokens: dup ? 988 : 412, would_optimize: dup,
+        reason: dup ? "ACCEPTED" : "NO_DOCUMENTS", reason_text: dup ? "" : "No attached documents, so there was nothing to de-duplicate.", removed_documents: dup ? 4 : 0,
+        max_cost_usd: "0.0046", duplicate_documents: dup ? 4 : 0, cohort_max_tokens: 3300, minimum_removed_tokens: 2000 } }; },
     async cancel() { return { ok: true }; },
     async pick_documents() { const unit = "Quarterly policy excerpt. " + "evidence ".repeat(240);
       return { documents: [1, 2, 3, 4, 5].map(i => ({ source: "policy.txt", content: unit, truncated: false })).concat([{ source: "notes.md", content: "A distinct note.", truncated: false }]), skipped: [] }; },

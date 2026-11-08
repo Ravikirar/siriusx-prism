@@ -180,3 +180,22 @@ def test_frozen_layout_resources_exist():
     for name in ("app.css", "app.js", "markdown.js", "mock.js"):
         assert (ui / name).is_file() and name in html
     assert "style=" not in (ui / "app.js").read_text(encoding="utf-8").replace("n.style.width", "")
+
+
+def test_preview_is_free_and_matches_send(make_engine, fake):
+    from conftest import duplicate_documents
+    engine = make_engine()
+    payload = {"provider": "GEMINI", "model": "gemini-3.8-flash", "prompt": "Summarize the evidence.",
+               "documents": duplicate_documents()}
+    preview = engine.preview(payload)
+    assert preview["would_optimize"] is True and preview["removed_documents"] == 4
+    assert all(u.endswith(":countTokens") for u, _, _ in fake.calls)
+    assert engine.ledger.history() == []
+    result = engine.send(payload)
+    assert result["strategy"] == "DEDUPLICATE"
+    assert result["forwarded_tokens"] == preview["forwarded_tokens"]
+    big = engine.preview({**payload, "documents": duplicate_documents(copies=12)})
+    assert big["would_optimize"] is False and big["reason"] == "CACHE_UNKNOWN"
+    with pytest.raises(PrismError) as error:
+        engine.preview({"provider": "INCEPTION", "prompt": "Hi"})
+    assert error.value.code is Code.MODEL_UNSUPPORTED

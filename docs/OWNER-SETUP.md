@@ -22,13 +22,17 @@ Gemini key checks use Google's free `countTokens`. Inception keys aren't checked
 
 **Gemini 3.8 Flash, with duplicate removal**
 
-1. Add your Gemini key in Settings (**Check and save**).
+1. Add your Gemini key in Settings (**Check and save**). This uses Google's free token counter.
 2. On Compose, choose Google Gemini / Gemini 3.8 Flash.
-3. Attach `docs/live-check/policy-excerpt.txt` five times, using **Attach files** each time. The list should show 4 exact copies.
+3. Attach `docs/live-check/policy-excerpt.txt` eight times, using **Attach files** each time. The list should show 7 exact copies.
 4. Prompt: `Summarize the evidence in three bullet points. Keep the numbers and the Hindi greeting exactly.`
-5. Press **Send** once.
+5. Press **Preview saving**. It's free: Google's token counter only, with nothing generated or charged.
+   - If it says Prism **would remove 7 exact copies**, continue to step 6.
+   - If it says the request is too large, remove one copy and preview again.
+   - If it says the copies are too small, add one copy and preview again.
+6. Press **Send** once.
 
-Expected: the result says **Removed 4 exact copies**, with a positive "Input saved" figure, and the answer keeps "50 crore", "NOT complete" and "नमस्ते". The estimated cost should be well under $0.01.
+Expected: the result says **Removed N exact copies** and shows a positive "Input saved" figure. The token beam should match the preview, and the answer keeps "50 crore", "NOT complete" and "नमस्ते". The estimated cost should be well under $0.01.
 
 **Inception Mercury 3**
 

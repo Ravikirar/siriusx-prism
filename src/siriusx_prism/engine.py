@@ -302,6 +302,66 @@ class Engine:
                 final["net_usd"], len(indices))
 
     # ------------------------------------------------------------------
+    def preview(self, payload, cancelled: threading.Event | None = None) -> dict:
+        """Free dry run for Gemini: native countTokens only, no generation, no charge.
+        Reports what Prism would send and whether the saving gates would pass."""
+        if not self._busy.acquire(blocking=False):
+            raise PrismError(Code.BUSY)
+        try:
+            settings = self.settings_store.load()
+            profile, request = self.validate(payload, settings)
+            if profile.provider != "GEMINI":
+                raise PrismError(Code.MODEL_UNSUPPORTED)
+            key = self._key(profile.provider)
+            self._guard(profile.provider, cancelled)
+            price = profile.price_on(self.today())
+            body = gemini.native(request, profile)
+            try:
+                before = self.gemini.count(body, profile, key, cancelled=cancelled)
+            except PrismError as error:
+                self._record_provider_error(profile.provider, error)
+                raise
+            after, reason, removed_documents = before, None, 0
+            name = f"{profile.provider}/{profile.model_id}"
+            documents = request["documents"]
+            indices = optimizer.duplicate_indices(documents) if len(documents) >= 2 else []
+            if not profile.optimization_qualified:
+                reason = "NOT_QUALIFIED"
+            elif not settings.optimize:
+                reason = "OFF"
+            elif name in settings.optimization_paused_models:
+                reason = "PAUSED"
+            elif len(documents) < 2:
+                reason = "NO_DOCUMENTS"
+            elif optimizer.cache_state(profile, body, before, gemini.has_cache_reference) != "CACHE_INELIGIBLE":
+                reason = "CACHE_UNKNOWN"
+            elif not indices:
+                reason = "NO_DUPLICATES"
+            else:
+                candidate = gemini.native({**request, "documents": optimizer.candidate_documents(documents, indices)},
+                                          profile)
+                try:
+                    after = self.gemini.count(candidate, profile, key, cancelled=cancelled)
+                except PrismError as error:
+                    self._record_provider_error(profile.provider, error)
+                    raise
+                quote = optimizer.quote(price, before, after, 100, request["max_output_tokens"]) \
+                    if 0 < after <= before else {"accepted": False, "reason": "OPTIMIZER"}
+                reason = quote["reason"]
+                removed_documents = len(indices) if quote["accepted"] else 0
+            would = reason == "ACCEPTED"
+            sent = after if would else before
+            hold = (Decimal(sent) * price.input_per_million
+                    + Decimal(request["max_output_tokens"]) * price.output_per_million) / MILLION
+            return {"model_label": profile.label, "original_tokens": before, "forwarded_tokens": sent,
+                    "would_optimize": would, "reason": reason, "reason_text": optimizer.REASONS.get(reason, ""),
+                    "removed_documents": removed_documents, "max_cost_usd": str(hold),
+                    "duplicate_documents": len(indices), "cohort_max_tokens": optimizer.COHORT_MAX_TOKENS,
+                    "minimum_removed_tokens": optimizer.MIN_DUPLICATE_TOKENS}
+        finally:
+            self._busy.release()
+
+    # ------------------------------------------------------------------
     def _send_inception(self, profile, price, request, key, settings, cancelled):
         provider = profile.provider
         body = inception.outbound(request, profile)
