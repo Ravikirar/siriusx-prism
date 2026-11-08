@@ -163,3 +163,20 @@ def test_update_manifest(monkeypatch):
     assert same["update"] is False and same["url"] == "https://siriusxai.com/prism"
     assert updates.check(manifest_session({}, status=500))["error"]
     assert not updates.is_download_link("https://siriusxai.com.evil.example/x")
+
+
+def test_key_checks_never_cost_money(make_engine, fake):
+    engine = make_engine()
+    assert engine.test_key("INCEPTION", "NEW-INCEPTION-KEY-0000")["checked"] is False
+    assert engine.test_key("GEMINI", "NEW-GEMINI-KEY-0000")["checked"] is True
+    assert [u.rsplit(":", 1)[-1] for u, _, _ in fake.calls] == ["countTokens"]
+    assert engine.ledger.history() == []
+
+
+def test_frozen_layout_resources_exist():
+    from pathlib import Path
+    ui = Path(__file__).resolve().parents[1] / "src" / "siriusx_prism" / "ui"
+    html = (ui / "index.html").read_text(encoding="utf-8")
+    for name in ("app.css", "app.js", "markdown.js", "mock.js"):
+        assert (ui / name).is_file() and name in html
+    assert "style=" not in (ui / "app.js").read_text(encoding="utf-8").replace("n.style.width", "")

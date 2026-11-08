@@ -1,0 +1,32 @@
+SiriusX Prism — End User License
+Copyright (c) 2026 Avinash Kumar (SiriusXAI). All rights reserved.
+
+1. Licence to use. You may download, install and use SiriusX Prism ("the
+   Software") free of charge on computers you own or control, for personal or
+   business purposes.
+
+2. Restrictions. You may not sell, rent or sublicense the Software, or
+   redistribute modified copies of it. You may share the unmodified installer
+   or the download link to https://siriusxai.com/prism.
+
+3. Your API keys and provider charges. The Software sends requests to the AI
+   providers you choose (Google Gemini, Inception) using API keys you supply.
+   Those providers bill you directly under their own terms. Cost figures,
+   spending limits and savings shown by the Software are estimates calculated
+   from token counts and configured prices; they are not invoices and do not
+   guarantee what a provider will charge. Check your provider's dashboard for
+   actual billing.
+
+4. Your data. The Software stores its settings and history on your computer
+   and does not send them to SiriusXAI. See PRIVACY.md.
+
+5. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+6. Limitation of liability. TO THE EXTENT PERMITTED BY LAW, IN NO EVENT SHALL
+   THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES (INCLUDING PROVIDER CHARGES) OR
+   OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+7. Third-party components are licensed separately; see
+   THIRD_PARTY_NOTICES.txt.

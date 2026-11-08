@@ -290,15 +290,17 @@ function fillSettings() {
     const input = el("input", { type: "password", placeholder: k.saved ? "Replace key (" + k.masked + ")" : "Paste your " + name + " key", autocomplete: "off", spellcheck: "false", "aria-label": name + " API key" });
     const remember = el("input", { type: "checkbox" }); remember.checked = state.can_remember_keys && s.remember_keys; remember.disabled = !state.can_remember_keys;
     const status = el("span", { class: "status" + (k.saved ? " is-set" : ""), text: k.saved ? "Key added " + k.masked : "No key" });
-    const save = el("button", { type: "button", class: "primary", text: "Check and save" });
+    const label = id === "GEMINI" ? "Check and save" : "Save key";
+    const save = el("button", { type: "button", class: "primary", text: label });
     save.addEventListener("click", async () => {
       if (!input.value.trim()) { input.focus(); return; }
       save.disabled = true; save.textContent = "Checking…";
       const r = await call("set_key", id, input.value, remember.checked, true);
-      save.disabled = false; save.textContent = "Check and save";
+      save.disabled = false; save.textContent = label;
       if (r.error) { status.textContent = r.error.message; status.className = "status"; return; }
       state.keys = r.keys; input.value = "";
-      toast(name + " key saved" + (r.remembered ? " to Windows Credential Manager." : " for this session."));
+      const checked = r.tested && r.tested.checked;
+      toast(name + " key " + (checked ? "checked and saved" : "saved") + (r.remembered ? " to Windows Credential Manager." : " for this session.") + (checked ? "" : " It's verified on your first request."));
       fillSettings(); noteModel(); refreshState();
     });
     const actions = el("div", { class: "row-actions" },

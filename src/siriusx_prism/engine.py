@@ -364,38 +364,15 @@ class Engine:
 
     # ------------------------------------------------------------------
     def test_key(self, provider, key) -> dict:
-        """Gemini: a free countTokens call. Inception: a 1-token request (tiny cost, recorded)."""
+        """Gemini keys are checked with a free countTokens call. Inception has no
+        free check, so its key is verified by the user's first real request."""
+        if provider != "GEMINI":
+            return {"ok": True, "checked": False, "cost_usd": "0"}
         settings = self.settings_store.load()
-        model_id = settings.models.get(provider)
-        profile = self.profile(provider, model_id, settings)
-        if provider == "GEMINI":
-            body = {"contents": [{"role": "user", "parts": [{"text": "ping"}]}]}
-            self.gemini.count(body, profile, key)
-            return {"ok": True, "cost_usd": "0"}
-        price = profile.price_on(self.today())
-        hold = (Decimal(64) * price.input_per_million + Decimal(32) * price.output_per_million) / MILLION
-        request_id = self.ledger.reserve(provider=provider, model=profile.model_id, hold=hold,
-                                         title="API key check", **self._limits(settings))
-        try:
-            value, _ = http_mod.post_json(self.session, inception.ENDPOINT,
-                {"model": profile.model_id, "messages": [{"role": "user", "content": "Reply OK."}],
-                 "max_completion_tokens": 16, "stream": False,
-                 **({"reasoning_effort": "instant"} if profile.reasoning_effort else {})}, {"authorization": "Bearer " + key},
-                timeout=30.0)
-        except PrismError as error:
-            self.ledger.fail(request_id, code=error.code.value,
-                             billing_possible=error.code in BILLING_UNCERTAIN and error.status in (None, 200))
-            raise
-        usage = value.get("usage") if type(value) is dict else None
-        try:
-            cost = (Decimal(usage["prompt_tokens"]) * price.input_per_million
-                    + Decimal(usage["completion_tokens"]) * price.output_per_million) / MILLION
-        except Exception:  # noqa: BLE001
-            cost = hold
-        self.ledger.settle(request_id, cost=cost, strategy="NO_OP", reason="KEY_CHECK", original_tokens=None,
-                           forwarded_tokens=None, output_tokens=None, thought_tokens=None,
-                           gross_saving=Decimal(0), net_saving=Decimal(0), optimization_ms=0, provider_ms=None)
-        return {"ok": True, "cost_usd": str(cost)}
+        profile = self.profile(provider, settings.models.get(provider), settings)
+        body = {"contents": [{"role": "user", "parts": [{"text": "ping"}]}]}
+        self.gemini.count(body, profile, key)
+        return {"ok": True, "checked": True, "cost_usd": "0"}
 
     def close(self):
         try:

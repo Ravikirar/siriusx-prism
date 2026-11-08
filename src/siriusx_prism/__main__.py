@@ -28,6 +28,8 @@ def launch():
     from .paths import data_root, ensure_writable, ui_root
     from .settings import SettingsStore
 
+    if not _single_instance():
+        return _fatal(f"{APP_NAME} is already open. Switch to the open window, or close it first.", icon=0x40)
     root = data_root()
     try:
         ensure_writable(root)
@@ -57,10 +59,28 @@ def launch():
     return 0
 
 
-def _fatal(message):
+MUTEX_NAME = "Local\\SiriusXPrismSingleInstance"
+_mutex = None
+
+
+def _single_instance() -> bool:
+    """One window per user, so two copies never race on the same spending ledger."""
+    global _mutex
+    if sys.platform != "win32":
+        return True
     try:
         import ctypes
-        ctypes.windll.user32.MessageBoxW(None, message, "SiriusX Prism", 0x10)
+        kernel32 = ctypes.windll.kernel32
+        _mutex = kernel32.CreateMutexW(None, False, MUTEX_NAME)
+        return kernel32.GetLastError() != 183  # ERROR_ALREADY_EXISTS
+    except Exception:  # noqa: BLE001 - never block startup on the guard itself
+        return True
+
+
+def _fatal(message, icon=0x10):
+    try:
+        import ctypes
+        ctypes.windll.user32.MessageBoxW(None, message, "SiriusX Prism", icon)
     except Exception:  # noqa: BLE001 - not on Windows
         print(message, file=sys.stderr)
     return 1
