@@ -1,0 +1,100 @@
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+........................................................................ [ 32%]
+........................................................................ [ 43%]
+.........FFF............................................................ [ 54%]
+........................................................................ [ 65%]
+.........FFF................F........................................... [ 76%]
+........................................................................ [ 87%]
+....................INTERNALERROR> Traceback (most recent call last):
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\main.py", line 330, in wrap_session
+INTERNALERROR>     session.exitstatus = doit(config, session) or 0
+INTERNALERROR>                          ^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\main.py", line 384, in _main
+INTERNALERROR>     config.hook.pytest_runtestloop(session=session)
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_hooks.py", line 512, in __call__
+INTERNALERROR>     return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_manager.py", line 120, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 167, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\logging.py", line 816, in pytest_runtestloop
+INTERNALERROR>     return (yield)  # Run all the tests.
+INTERNALERROR>             ^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\terminal.py", line 708, in pytest_runtestloop
+INTERNALERROR>     result = yield
+INTERNALERROR>              ^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 121, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\main.py", line 408, in pytest_runtestloop
+INTERNALERROR>     item.config.hook.pytest_runtest_protocol(item=item, nextitem=nextitem)
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_hooks.py", line 512, in __call__
+INTERNALERROR>     return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_manager.py", line 120, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 167, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\warnings.py", line 90, in pytest_runtest_protocol
+INTERNALERROR>     return (yield)
+INTERNALERROR>             ^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\assertion\__init__.py", line 205, in pytest_runtest_protocol
+INTERNALERROR>     return (yield)
+INTERNALERROR>             ^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\unittest.py", line 612, in pytest_runtest_protocol
+INTERNALERROR>     return (yield)
+INTERNALERROR>             ^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\faulthandler.py", line 102, in pytest_runtest_protocol
+INTERNALERROR>     return (yield)
+INTERNALERROR>             ^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 121, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\runner.py", line 118, in pytest_runtest_protocol
+INTERNALERROR>     runtestprotocol(item, nextitem=nextitem)
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\runner.py", line 139, in runtestprotocol
+INTERNALERROR>     reports.append(call_and_report(item, "call", log))
+INTERNALERROR>                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\runner.py", line 256, in call_and_report
+INTERNALERROR>     ihook.pytest_runtest_logreport(report=report)
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_hooks.py", line 512, in __call__
+INTERNALERROR>     return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_manager.py", line 120, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 167, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\pluggy\_callers.py", line 121, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\run_full_suite.py", line 32, in pytest_runtest_logreport
+INTERNALERROR>     self.flush()
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\run_full_suite.py", line 21, in flush
+INTERNALERROR>     self.target.write_text(json.dumps({'results':self.records,'active':self.current},ensure_ascii=True),encoding='utf-8')
+INTERNALERROR>   File "C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1047, in write_text
+INTERNALERROR>     with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+INTERNALERROR>          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\tests\test_telemetry_privacy.py", line 84, in forbidden
+INTERNALERROR>     pytest.fail("Sensitive record reached filesystem")
+INTERNALERROR>   File "C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\test-deps\_pytest\outcomes.py", line 162, in __call__
+INTERNALERROR>     raise Failed(msg=reason, pytrace=pytrace)
+INTERNALERROR> Failed: Sensitive record reached filesystem
+
+7 failed, 589 passed, 1 warning in 70.88s (0:01:10)

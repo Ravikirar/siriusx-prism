@@ -1,0 +1,4 @@
+@echo off
+title SiriusX calibration collection - no gate approval
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0run-calibration.ps1"
+pause

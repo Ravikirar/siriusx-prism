@@ -1,0 +1,79 @@
+{
+  "name": "siriusx-beta",
+  "networks": {
+    "default": {
+      "name": "siriusx-beta_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "beta": {
+      "build": {
+        "context": "/mnt/c/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.1/container",
+        "dockerfile": "Dockerfile.beta",
+        "network": "none"
+      },
+      "cap_drop": [
+        "ALL"
+      ],
+      "cpus": 1,
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "SIRIUSX_PARENT_LEDGER_PATH": "/var/lib/siriusx-parent-ledger.json"
+      },
+      "image": "siriusx-prism:0.1.0-beta.1",
+      "init": true,
+      "logging": {
+        "driver": "none"
+      },
+      "mem_limit": "536870912",
+      "networks": {
+        "default": null
+      },
+      "pids_limit": 64,
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8191,
+          "published": "8191",
+          "protocol": "tcp"
+        }
+      ],
+      "read_only": true,
+      "restart": "no",
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "stdin_open": true,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=16m,uid=10001,gid=10001,mode=0700"
+      ],
+      "tty": true,
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "beta_state",
+          "target": "/var/lib/siriusx",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "/mnt/c/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/STAGING_BUDGET_LEDGER.json",
+          "target": "/var/lib/siriusx-parent-ledger.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "beta_state": {
+      "name": "siriusx-prism-beta-state"
+    }
+  }
+}

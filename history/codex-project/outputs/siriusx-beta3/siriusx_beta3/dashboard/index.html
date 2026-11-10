@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiriusX Prism owner metrics</title><link rel="stylesheet" href="/beta-static/styles.css"></head>
+<body><main>
+<h1>SiriusX Prism <small>0.1.0-beta.3 owner local</small></h1>
+<p class="banner">This dashboard retains only derived request metadata. Prompts, completions, and API keys are not stored here.</p>
+<form id="auth"><label>Owner bearer token <input id="token" type="password" autocomplete="off" required></label><button>Load metrics</button></form>
+<p id="status" role="status">Enter the owner token to view local metadata.</p>
+<section id="metrics" hidden><h2>Owner requests</h2><dl id="totals"></dl><table><thead><tr><th>Time bucket</th><th>Strategy</th><th>Original</th><th>Forwarded</th><th>Cache</th><th>Quality</th><th>Net USD</th></tr></thead><tbody id="rows"></tbody></table></section>
+</main><script type="module" src="/beta-static/app.mjs"></script></body></html>

@@ -1,0 +1,22 @@
+SiriusX Prism 0.1.0-beta.12 — owner app
+
+Run app\SiriusXPrism\SiriusXPrism.exe.
+Choose INCEPTION or GEMINI first, then enter that provider's key in the masked
+field. Switching providers clears the key. Keys and request text stay in memory.
+
+INCEPTION / mercury-2.5 supports normal owner prompts. The planner uses NO_OP
+because reliable economic and cache accounting is not yet established.
+
+GEMINI / gemini-3.8-flash supports normal prompts and the exact-duplicate
+economic test. Select "Load Gemini economic test example" to populate an
+illustrative repeated evidence block, then select "Send one request" once.
+The planner may still choose NO_OP if any safety or economic gate fails.
+
+The app does not accept keys for CodeCraft, Novita, iNeed, or arbitrary
+providers. Those need their own validated model route and adapter. Never
+enter such a key under INCEPTION or GEMINI.
+
+There are no automatic retries. Existing shared spend caps and history remain
+in force. Do not run two SiriusX apps against the same state simultaneously.
+Displayed Gemini savings are modeled at configured paid rates, not an invoice.
+

@@ -1,0 +1,289 @@
+FAST BETA MODE — P2 FINAL PREFLIGHT
+
+Continue SiriusX Prism Beta.2.
+
+DO NOT modify RC1.
+DO NOT deploy.
+DO NOT lower the existing 2,000 duplicate-token minimum.
+DO NOT weaken the 4,096 Gemini cache rule.
+DO NOT run generation calls yet.
+DO NOT enable semantic compression or routing.
+
+CURRENT STATUS
+
+- P1 latency: PASSED
+- gemini-3.8-flash documented cache minimum: 4,096 input tokens
+- corrected Gemini countTokens accounting: non-billable in our staging economics
+- output allowances cancel correctly in marginal comparison
+- 288 targeted tests passed
+- 249 preservation checks passed
+- RC1 unchanged
+- current 20–40% duplicate fixtures fail the unchanged rule:
+  minimum_duplicate_tokens_removed = 2,000
+
+MISSION
+
+Satisfy the EXISTING 2,000-token policy without changing it.
+
+==================================================
+1. BUILD HIGH-DUPLICATE SYNTHETIC CASES
+==================================================
+
+Create three synthetic non-sensitive cases targeting approximately:
+
+65% exact duplicates
+70% exact duplicates
+75% exact duplicates
+
+Target ORIGINAL Gemini-counted input:
+
+3,150–3,300 tokens
+
+Never exceed:
+
+3,300 tokens
+
+This preserves a substantial margin below the documented
+4,096-token cache minimum.
+
+Use meaningful repeated RAG/document-style chunks rather than one
+artificial repeated string.
+
+Include protected:
+
+- numbers
+- dates
+- negations
+- hard constraints
+- unique facts
+- Unicode/Hindi
+- structured fields where practical
+
+Only exact deterministic duplicates may be removed.
+
+==================================================
+2. USE GEMINI COUNTTOKENS AS THE AUTHORITY
+==================================================
+
+For each candidate call countTokens on:
+
+A. exact ORIGINAL provider payload
+B. exact TRANSFORMED provider payload
+
+These are calibration/counting operations only.
+
+Record:
+
+original_provider_tokens
+transformed_provider_tokens
+
+Then calculate:
+
+actual_tokens_removed =
+    original_provider_tokens
+    - transformed_provider_tokens
+
+actual_reduction_percent =
+    actual_tokens_removed
+    / original_provider_tokens
+    * 100
+
+Do not qualify a case using SiriusX estimates alone.
+
+==================================================
+3. REQUIRED CACHE CONDITION
+==================================================
+
+For qualification require ALL:
+
+original_provider_tokens <= 3,300
+
+original_provider_tokens < 4,096
+
+no explicit cached-content reference
+
+provider/model = calibrated gemini-3.8-flash profile
+
+Then:
+
+cache_state = CACHE_INELIGIBLE
+cache_reason = BELOW_DOCUMENTED_CACHE_MINIMUM
+
+Anything outside those conditions:
+
+UNKNOWN => NO_OP
+
+==================================================
+4. REQUIRED DUPLICATION CONDITION
+==================================================
+
+Require:
+
+actual_tokens_removed >= 2,000
+
+Do NOT lower this threshold.
+
+If a nominal 65% fixture removes fewer than 2,000 actual provider
+tokens, increase its duplicate density while keeping original tokens
+<=3,300.
+
+The provider-measured result controls qualification.
+
+==================================================
+5. ECONOMIC GATE
+==================================================
+
+For each qualifying case calculate:
+
+baseline_provider_input_cost
+optimized_provider_input_cost
+provider_gross_saving
+SiriusX execution cost
+configured latency penalty
+modelled_net_saving
+
+Keep all existing thresholds unchanged.
+
+Require:
+
+provider_gross_saving > 0
+
+AND
+
+modelled_net_saving >= configured minimum
+
+AND
+
+quality/integrity = PASS
+
+AND
+
+P1 latency policy remains satisfied.
+
+==================================================
+6. QUALITY / INTEGRITY
+==================================================
+
+Run the existing deterministic checks on every transformed fixture:
+
+- numeric integrity
+- date integrity
+- negation integrity
+- constraint integrity
+- tool integrity where applicable
+- JSON/schema integrity
+- protected anchors
+- provenance
+- unique fact preservation
+
+Any failure:
+
+case rejected.
+
+==================================================
+7. MINIMAL LIVE OPERATIONS
+==================================================
+
+At this phase permit ONLY the countTokens operations needed to measure
+the exact synthetic original/transformed payloads.
+
+Do NOT perform model generations yet.
+
+Do NOT automatically retry failed operations.
+
+Use the existing spend/attempt ledger even though token counting is
+classified as non-inference-cost activity.
+
+==================================================
+8. TARGETED TESTS
+==================================================
+
+Run only targeted tests covering:
+
+- cache threshold
+- native token counts
+- >=2,000 removal policy
+- dedupe transform
+- integrity
+- economics
+- latency eligibility
+- UNKNOWN => NO_OP
+
+Do not run the 2,000+ full suite unless this pre-flight becomes ready.
+
+==================================================
+9. OUTPUT
+==================================================
+
+Report for each candidate:
+
+65% CASE
+Original Gemini tokens:
+Transformed Gemini tokens:
+Actual removed:
+Reduction %:
+Cache state:
+Provider gross saving:
+Execution cost:
+Latency penalty:
+Modelled net saving:
+Quality:
+
+70% CASE
+...
+
+75% CASE
+...
+
+Then report:
+
+2,000-token gate:
+PASS / FAIL
+
+Cache gate:
+PASS / FAIL
+
+Economics gate:
+PASS / FAIL
+
+Latency gate:
+PASS
+
+Targeted tests:
+Passed:
+Failed:
+
+RC1 changed:
+NO
+
+==================================================
+10. SUCCESS
+==================================================
+
+If at least ONE provider-measured case satisfies:
+
+- original <=3,300
+- actual tokens removed >=2,000
+- CACHE_INELIGIBLE
+- integrity PASS
+- latency PASS
+- economic thresholds PASS
+
+print exactly:
+
+P2 CACHE ELIGIBILITY: PASSED
+P2 ECONOMICS: PASSED
+OPTIMIZED MINI-TRANCHE PRE-FLIGHT: READY
+
+Then STOP.
+
+Do NOT run generation calls.
+Do NOT deploy.
+
+If even 75% exact duplication cannot satisfy the unchanged economics:
+
+print:
+
+P2 ECONOMICS: BLOCKED
+
+and show the precise remaining break-even requirement.

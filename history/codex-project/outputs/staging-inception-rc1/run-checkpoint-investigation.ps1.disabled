@@ -1,0 +1,13 @@
+$ErrorActionPreference = 'Stop'
+$taskStagingRoot = $PSScriptRoot
+$taskWorkspaceRoot = Split-Path (Split-Path $taskStagingRoot -Parent) -Parent
+$taskPython = Join-Path $taskWorkspaceRoot 'work\rc1-final-wheel\Scripts\python.exe'
+& $taskPython -B (Join-Path $taskStagingRoot 'checkpoint_investigation.py') --check
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& (Join-Path $taskStagingRoot 'start-services.ps1')
+Write-Host 'Explicit case F DIRECT/SIRIUSX pair first: 90-second external observation deadline only.'
+Write-Host 'If both pass, unfinished synthetic calls resume from the saved checkpoint.'
+Write-Host 'Frozen RC1 upstream timeout remains 30 seconds. No optimization and no automatic retries.'
+Write-Host 'Existing 100-attempt/$1 ledger is retained. Only enter the key at the hidden local prompt.'
+& $taskPython -B (Join-Path $taskStagingRoot 'checkpoint_investigation.py')
+exit $LASTEXITCODE

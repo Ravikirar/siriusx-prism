@@ -1,0 +1,106 @@
+{
+  "archived_failure_classification": {
+    "hash_bound_mini_tranche_resume": 23,
+    "historical_ledger_reconciliation": 1,
+    "waived": false
+  },
+  "blockers": {
+    "P0": 3,
+    "P1": 3,
+    "P2": 1,
+    "P3": 0
+  },
+  "build": {
+    "integrity_checks_passed": 8,
+    "offline_wheel_install_import": true,
+    "sdist": true,
+    "source_zip": true,
+    "wheel": true
+  },
+  "deployment": false,
+  "focused": {
+    "failed": 0,
+    "passed": 33,
+    "tests": 33
+  },
+  "frontend": {
+    "failed": 0,
+    "passed": 37,
+    "tests": 37
+  },
+  "mypy": {
+    "errors": 61,
+    "files_with_errors": 5,
+    "passed": false
+  },
+  "optimized_private_beta": "PASSED",
+  "provider_calls_for_release_gate": 0,
+  "python": {
+    "beta_current": {
+      "errors": 0,
+      "failed": 24,
+      "passed": 811,
+      "skipped": 0,
+      "tests": 835
+    },
+    "core": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 1476,
+      "skipped": 0,
+      "tests": 1476
+    },
+    "staging_gemini_dedup": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 51,
+      "skipped": 0,
+      "tests": 51
+    },
+    "staging_gemini_economics": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 50,
+      "skipped": 0,
+      "tests": 50
+    },
+    "staging_inception": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 127,
+      "skipped": 0,
+      "tests": 127
+    },
+    "staging_openai": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 31,
+      "skipped": 0,
+      "tests": 31
+    },
+    "staging_rc1": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 53,
+      "skipped": 0,
+      "tests": 53
+    }
+  },
+  "python_totals": {
+    "errors": 0,
+    "failed": 24,
+    "passed": 2599,
+    "skipped": 0,
+    "tests": 2623
+  },
+  "rc1_changed": false,
+  "rc1_pinned_files_verified": 99,
+  "revision": 3,
+  "ruff": {
+    "findings": 63,
+    "passed": false
+  },
+  "stage7": "COMPLETE",
+  "stage8_release_hardening": "BLOCKED",
+  "version": "0.1.0-beta.2"
+}

@@ -1,0 +1,8 @@
+{
+  "date": "2026-09-27",
+  "user_authorized_overall_provider_http_attempt_limit": 113,
+  "retained_total_spend_cap_usd": "1.00",
+  "retained_per_request_cap_usd": "0.02",
+  "authorization_scope": "GEMINI_NATIVE_CALIBRATION_AND_FUTURE_SYNTHETIC_PROOF",
+  "live_dispatch_requires_hidden_local_key_entry": true
+}

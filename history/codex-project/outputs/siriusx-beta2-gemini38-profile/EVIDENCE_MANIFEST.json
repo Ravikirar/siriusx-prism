@@ -1,0 +1,15 @@
+{
+  "build_report.py": "a95d292dc76e32b6790df838a4ab45975bb4c035a053eb4ea7334597ac7f268c",
+  "calibration.py": "bfda46c8419471156eb13748fa1cb7cda49c5a27df36eb745116c02e11cdf285",
+  "cohort.py": "6397eff738569a9c96de583a542d69282b22efd25d9ff81781d0b12f1a896806",
+  "native_protocol.py": "9e9dc313928c3148736b65297e7fa391f4b7b6b9fa469fcd1c88be8e1b99cc4e",
+  "P2_GEMINI38_REPORT.md": "9b5daf57f94922432a5ba612cf4e694d56950153caf03025c36662b1dcc1a473",
+  "prism_gemini38_profile.py": "32cef38201610a3769987aa4ad4d0f2c4d8527c94e8294ae6e6d571eeac55403",
+  "profile-tests.xml": "97eb94851d28af6d969bcb40184a49a7cebb292e00c15b4143f59834b0c88f98",
+  "README.md": "13b4e5d612394c244444e26c7aeac089325a987fc18d86bb6133156fd990d38d",
+  "Run Gemini 3.8 calibration.cmd": "d19e66a449a1b2f509e517bc8362ea5bacee8571112a41cc910a5b078159bedf",
+  "run-calibration.ps1": "f93e9348402d37b516cea546600ad5dcbab0a646d6968949c55cbf241a48d331",
+  "safe_cohort.py": "ddda7b6fba27fa367215d674ad57db9be7a5c2a9fed0badad7a17f0748ba9c3d",
+  "status.json": "cd6630b1a8f6ab9de54911d02dc3cfd98ea5847496bb5009fdc1643b794af5c5",
+  "targeted-tests.xml": "eb9f1bb882d081ac8ffa2e6cf7b4eb2fd1c32e360ba71f58c13f6241fd12516e"
+}

@@ -1,0 +1,34 @@
+{
+  "local_probes": [
+    {
+      "probe": "/health/live",
+      "http_status": 200
+    },
+    {
+      "probe": "/health/ready",
+      "http_status": 200
+    },
+    {
+      "probe": "/version",
+      "http_status": 200
+    },
+    {
+      "probe": "missing_authorization",
+      "http_status": 401,
+      "reason_code": "AUTHORIZATION_REQUIRED"
+    },
+    {
+      "probe": "forbidden_model",
+      "http_status": 403,
+      "reason_code": "PROVIDER_ROUTE_FORBIDDEN"
+    },
+    {
+      "probe": "malformed_messages",
+      "http_status": 400,
+      "reason_code": "INVALID_REQUEST"
+    }
+  ],
+  "all_passed": true,
+  "provider_calls": 0,
+  "traffic": "Only health/version and pre-dispatch denial probes; no paid provider requests or real keys"
+}

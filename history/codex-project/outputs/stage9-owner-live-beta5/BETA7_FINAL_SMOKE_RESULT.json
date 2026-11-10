@@ -1,0 +1,42 @@
+{
+  "body_parity": "PASS",
+  "cache_state": null,
+  "classification": "PRISM_GATEWAY_FAILURE",
+  "error_code": "UPSTREAM_FAILED",
+  "estimated_saving_usd": null,
+  "forwarded_tokens": null,
+  "http_status": 502,
+  "ledger_after": {
+    "beta_dispatches": 4,
+    "beta_reserved_usd": "0.04192975",
+    "cap_usd": "1.00",
+    "lifetime_reserved_usd": "0.25107948"
+  },
+  "ledger_before": {
+    "beta_dispatches": 3,
+    "beta_reserved_usd": "0.02192975",
+    "cap_usd": "1.00",
+    "lifetime_reserved_usd": "0.23107948"
+  },
+  "local_failure": null,
+  "model": "mercury-2.5",
+  "optimization_latency_ms": null,
+  "original_tokens": null,
+  "paid_billing": "DISABLED",
+  "privacy": "PASS",
+  "provider": "INCEPTION",
+  "provider_attempt_elapsed_ms": 1577.3,
+  "provider_cost_usd": null,
+  "provider_generation_calls": 1,
+  "provider_stage": "RESPONSE_VALIDATION",
+  "provider_status": null,
+  "provider_total_latency_ms": null,
+  "quality_integrity": null,
+  "reason": "UPSTREAM_FAILED",
+  "response_header_latency_ms": 1567.9,
+  "retries": 0,
+  "secret_telemetry_scan": "PASS",
+  "strategy": null,
+  "total_gateway_latency_ms": 1680.3,
+  "version": "0.1.0-beta.7"
+}

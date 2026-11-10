@@ -1,0 +1,8 @@
+{
+  "description": "TEST DATA ONLY. Fictional prices and unreachable provider placeholder; replace explicitly.",
+  "providers": [{
+    "pricing": {"provider": "TEST", "model": "MODEL", "input_cost_per_million": "2.00", "cached_input_cost_per_million": "0.02", "output_cost_per_million": "10.00"},
+    "capabilities": {"provider": "TEST", "model": "MODEL", "supports_prompt_cache": true, "supports_native_compaction": false, "supports_streaming": true, "supports_tools": true, "supports_vision": false, "context_window": 1000000, "cache_minimum_tokens": 1, "cache_requires_exact_prefix": true},
+    "route": {"provider": "TEST", "model": "MODEL", "endpoint": "https://provider.invalid/v1/chat/completions"}
+  }]
+}

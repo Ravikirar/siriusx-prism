@@ -1,0 +1,1142 @@
+EEEEEEEE                                                                 [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_beta3_second_enrolled_client_is_denied_reproduces_gap _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+>           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+ignore_errors = False, onerror = None
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+dir_fd = None
+
+    def rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None):
+        """Recursively delete a directory tree.
+    
+        If dir_fd is not None, it should be a file descriptor open to a directory;
+        path will then be relative to that directory.
+        dir_fd may not be implemented on your platform.
+        If it is unavailable, using it will raise a NotImplementedError.
+    
+        If ignore_errors is set, errors are ignored; otherwise, if onexc or
+        onerror is set, it is called to handle the error with arguments (func,
+        path, exc_info) where func is platform and implementation dependent;
+        path is the argument to that function that caused it to fail; and
+        the value of exc_info describes the exception. For onexc it is the
+        exception instance, and for onerror it is a tuple as returned by
+        sys.exc_info().  If ignore_errors is false and both onexc and
+        onerror are None, the exception is reraised.
+    
+        onerror is deprecated and only remains for backwards compatibility.
+        If both onerror and onexc are set, onerror is ignored and onexc is used.
+        """
+    
+        sys.audit("shutil.rmtree", path, dir_fd)
+        if ignore_errors:
+            def onexc(*args):
+                pass
+        elif onerror is None and onexc is None:
+            def onexc(*args):
+                raise
+        elif onexc is None:
+            if onerror is None:
+                def onexc(*args):
+                    raise
+            else:
+                # delegate to onerror
+                def onexc(*args):
+                    func, path, exc = args
+                    if exc is None:
+                        exc_info = None, None, None
+                    else:
+                        exc_info = type(exc), exc, exc.__traceback__
+                    return onerror(func, path, exc_info)
+    
+        if _use_fd_functions:
+            # While the unsafe rmtree works fine on bytes, the fd based does not.
+            if isinstance(path, bytes):
+                path = os.fsdecode(path)
+            stack = [(os.lstat, dir_fd, path, None)]
+            try:
+                while stack:
+                    _rmtree_safe_fd(stack, onexc)
+            finally:
+                # Close any file descriptors still on the stack.
+                while stack:
+                    func, fd, path, entry = stack.pop()
+                    if func is not os.close:
+                        continue
+                    try:
+                        os.close(fd)
+                    except OSError as err:
+                        onexc(os.close, path, err)
+        else:
+            if dir_fd is not None:
+                raise NotImplementedError("dir_fd unavailable on this platform")
+            try:
+                if _rmtree_islink(path):
+                    # symlinks to directories are forbidden, see bug #1669
+                    raise OSError("Cannot call rmtree on a symbolic link")
+            except OSError as err:
+                onexc(os.path.islink, path, err)
+                # can't continue even if onexc hook returns
+                return
+>           return _rmtree_unsafe(path, onexc)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:781: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+            os.rmdir(path)
+        except OSError as err:
+>           onexc(os.rmdir, path, err)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:639: PermissionError
+__ ERROR at setup of test_tenants_are_isolated_and_global_ledger_not_exposed __
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+>           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+ignore_errors = False, onerror = None
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+dir_fd = None
+
+    def rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None):
+        """Recursively delete a directory tree.
+    
+        If dir_fd is not None, it should be a file descriptor open to a directory;
+        path will then be relative to that directory.
+        dir_fd may not be implemented on your platform.
+        If it is unavailable, using it will raise a NotImplementedError.
+    
+        If ignore_errors is set, errors are ignored; otherwise, if onexc or
+        onerror is set, it is called to handle the error with arguments (func,
+        path, exc_info) where func is platform and implementation dependent;
+        path is the argument to that function that caused it to fail; and
+        the value of exc_info describes the exception. For onexc it is the
+        exception instance, and for onerror it is a tuple as returned by
+        sys.exc_info().  If ignore_errors is false and both onexc and
+        onerror are None, the exception is reraised.
+    
+        onerror is deprecated and only remains for backwards compatibility.
+        If both onerror and onexc are set, onerror is ignored and onexc is used.
+        """
+    
+        sys.audit("shutil.rmtree", path, dir_fd)
+        if ignore_errors:
+            def onexc(*args):
+                pass
+        elif onerror is None and onexc is None:
+            def onexc(*args):
+                raise
+        elif onexc is None:
+            if onerror is None:
+                def onexc(*args):
+                    raise
+            else:
+                # delegate to onerror
+                def onexc(*args):
+                    func, path, exc = args
+                    if exc is None:
+                        exc_info = None, None, None
+                    else:
+                        exc_info = type(exc), exc, exc.__traceback__
+                    return onerror(func, path, exc_info)
+    
+        if _use_fd_functions:
+            # While the unsafe rmtree works fine on bytes, the fd based does not.
+            if isinstance(path, bytes):
+                path = os.fsdecode(path)
+            stack = [(os.lstat, dir_fd, path, None)]
+            try:
+                while stack:
+                    _rmtree_safe_fd(stack, onexc)
+            finally:
+                # Close any file descriptors still on the stack.
+                while stack:
+                    func, fd, path, entry = stack.pop()
+                    if func is not os.close:
+                        continue
+                    try:
+                        os.close(fd)
+                    except OSError as err:
+                        onexc(os.close, path, err)
+        else:
+            if dir_fd is not None:
+                raise NotImplementedError("dir_fd unavailable on this platform")
+            try:
+                if _rmtree_islink(path):
+                    # symlinks to directories are forbidden, see bug #1669
+                    raise OSError("Cannot call rmtree on a symbolic link")
+            except OSError as err:
+                onexc(os.path.islink, path, err)
+                # can't continue even if onexc hook returns
+                return
+>           return _rmtree_unsafe(path, onexc)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:781: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+            os.rmdir(path)
+        except OSError as err:
+>           onexc(os.rmdir, path, err)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:639: PermissionError
+_______________ ERROR at setup of test_rate_limit_is_per_client _______________
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+>           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+ignore_errors = False, onerror = None
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+dir_fd = None
+
+    def rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None):
+        """Recursively delete a directory tree.
+    
+        If dir_fd is not None, it should be a file descriptor open to a directory;
+        path will then be relative to that directory.
+        dir_fd may not be implemented on your platform.
+        If it is unavailable, using it will raise a NotImplementedError.
+    
+        If ignore_errors is set, errors are ignored; otherwise, if onexc or
+        onerror is set, it is called to handle the error with arguments (func,
+        path, exc_info) where func is platform and implementation dependent;
+        path is the argument to that function that caused it to fail; and
+        the value of exc_info describes the exception. For onexc it is the
+        exception instance, and for onerror it is a tuple as returned by
+        sys.exc_info().  If ignore_errors is false and both onexc and
+        onerror are None, the exception is reraised.
+    
+        onerror is deprecated and only remains for backwards compatibility.
+        If both onerror and onexc are set, onerror is ignored and onexc is used.
+        """
+    
+        sys.audit("shutil.rmtree", path, dir_fd)
+        if ignore_errors:
+            def onexc(*args):
+                pass
+        elif onerror is None and onexc is None:
+            def onexc(*args):
+                raise
+        elif onexc is None:
+            if onerror is None:
+                def onexc(*args):
+                    raise
+            else:
+                # delegate to onerror
+                def onexc(*args):
+                    func, path, exc = args
+                    if exc is None:
+                        exc_info = None, None, None
+                    else:
+                        exc_info = type(exc), exc, exc.__traceback__
+                    return onerror(func, path, exc_info)
+    
+        if _use_fd_functions:
+            # While the unsafe rmtree works fine on bytes, the fd based does not.
+            if isinstance(path, bytes):
+                path = os.fsdecode(path)
+            stack = [(os.lstat, dir_fd, path, None)]
+            try:
+                while stack:
+                    _rmtree_safe_fd(stack, onexc)
+            finally:
+                # Close any file descriptors still on the stack.
+                while stack:
+                    func, fd, path, entry = stack.pop()
+                    if func is not os.close:
+                        continue
+                    try:
+                        os.close(fd)
+                    except OSError as err:
+                        onexc(os.close, path, err)
+        else:
+            if dir_fd is not None:
+                raise NotImplementedError("dir_fd unavailable on this platform")
+            try:
+                if _rmtree_islink(path):
+                    # symlinks to directories are forbidden, see bug #1669
+                    raise OSError("Cannot call rmtree on a symbolic link")
+            except OSError as err:
+                onexc(os.path.islink, path, err)
+                # can't continue even if onexc hook returns
+                return
+>           return _rmtree_unsafe(path, onexc)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:781: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+            os.rmdir(path)
+        except OSError as err:
+>           onexc(os.rmdir, path, err)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:639: PermissionError
+_____ ERROR at setup of test_non_allowlisted_enrolled_client_still_denied _____
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+>           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+ignore_errors = False, onerror = None
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+dir_fd = None
+
+    def rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None):
+        """Recursively delete a directory tree.
+    
+        If dir_fd is not None, it should be a file descriptor open to a directory;
+        path will then be relative to that directory.
+        dir_fd may not be implemented on your platform.
+        If it is unavailable, using it will raise a NotImplementedError.
+    
+        If ignore_errors is set, errors are ignored; otherwise, if onexc or
+        onerror is set, it is called to handle the error with arguments (func,
+        path, exc_info) where func is platform and implementation dependent;
+        path is the argument to that function that caused it to fail; and
+        the value of exc_info describes the exception. For onexc it is the
+        exception instance, and for onerror it is a tuple as returned by
+        sys.exc_info().  If ignore_errors is false and both onexc and
+        onerror are None, the exception is reraised.
+    
+        onerror is deprecated and only remains for backwards compatibility.
+        If both onerror and onexc are set, onerror is ignored and onexc is used.
+        """
+    
+        sys.audit("shutil.rmtree", path, dir_fd)
+        if ignore_errors:
+            def onexc(*args):
+                pass
+        elif onerror is None and onexc is None:
+            def onexc(*args):
+                raise
+        elif onexc is None:
+            if onerror is None:
+                def onexc(*args):
+                    raise
+            else:
+                # delegate to onerror
+                def onexc(*args):
+                    func, path, exc = args
+                    if exc is None:
+                        exc_info = None, None, None
+                    else:
+                        exc_info = type(exc), exc, exc.__traceback__
+                    return onerror(func, path, exc_info)
+    
+        if _use_fd_functions:
+            # While the unsafe rmtree works fine on bytes, the fd based does not.
+            if isinstance(path, bytes):
+                path = os.fsdecode(path)
+            stack = [(os.lstat, dir_fd, path, None)]
+            try:
+                while stack:
+                    _rmtree_safe_fd(stack, onexc)
+            finally:
+                # Close any file descriptors still on the stack.
+                while stack:
+                    func, fd, path, entry = stack.pop()
+                    if func is not os.close:
+                        continue
+                    try:
+                        os.close(fd)
+                    except OSError as err:
+                        onexc(os.close, path, err)
+        else:
+            if dir_fd is not None:
+                raise NotImplementedError("dir_fd unavailable on this platform")
+            try:
+                if _rmtree_islink(path):
+                    # symlinks to directories are forbidden, see bug #1669
+                    raise OSError("Cannot call rmtree on a symbolic link")
+            except OSError as err:
+                onexc(os.path.islink, path, err)
+                # can't continue even if onexc hook returns
+                return
+>           return _rmtree_unsafe(path, onexc)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:781: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+            os.rmdir(path)
+        except OSError as err:
+>           onexc(os.rmdir, path, err)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:639: PermissionError
+_ ERROR at setup of test_billing_includes_reasoning_and_reconciles_only_complete_usage _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+>           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+ignore_errors = False, onerror = None
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+dir_fd = None
+
+    def rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None):
+        """Recursively delete a directory tree.
+    
+        If dir_fd is not None, it should be a file descriptor open to a directory;
+        path will then be relative to that directory.
+        dir_fd may not be implemented on your platform.
+        If it is unavailable, using it will raise a NotImplementedError.
+    
+        If ignore_errors is set, errors are ignored; otherwise, if onexc or
+        onerror is set, it is called to handle the error with arguments (func,
+        path, exc_info) where func is platform and implementation dependent;
+        path is the argument to that function that caused it to fail; and
+        the value of exc_info describes the exception. For onexc it is the
+        exception instance, and for onerror it is a tuple as returned by
+        sys.exc_info().  If ignore_errors is false and both onexc and
+        onerror are None, the exception is reraised.
+    
+        onerror is deprecated and only remains for backwards compatibility.
+        If both onerror and onexc are set, onerror is ignored and onexc is used.
+        """
+    
+        sys.audit("shutil.rmtree", path, dir_fd)
+        if ignore_errors:
+            def onexc(*args):
+                pass
+        elif onerror is None and onexc is None:
+            def onexc(*args):
+                raise
+        elif onexc is None:
+            if onerror is None:
+                def onexc(*args):
+                    raise
+            else:
+                # delegate to onerror
+                def onexc(*args):
+                    func, path, exc = args
+                    if exc is None:
+                        exc_info = None, None, None
+                    else:
+                        exc_info = type(exc), exc, exc.__traceback__
+                    return onerror(func, path, exc_info)
+    
+        if _use_fd_functions:
+            # While the unsafe rmtree works fine on bytes, the fd based does not.
+            if isinstance(path, bytes):
+                path = os.fsdecode(path)
+            stack = [(os.lstat, dir_fd, path, None)]
+            try:
+                while stack:
+                    _rmtree_safe_fd(stack, onexc)
+            finally:
+                # Close any file descriptors still on the stack.
+                while stack:
+                    func, fd, path, entry = stack.pop()
+                    if func is not os.close:
+                        continue
+                    try:
+                        os.close(fd)
+                    except OSError as err:
+                        onexc(os.close, path, err)
+        else:
+            if dir_fd is not None:
+                raise NotImplementedError("dir_fd unavailable on this platform")
+            try:
+                if _rmtree_islink(path):
+                    # symlinks to directories are forbidden, see bug #1669
+                    raise OSError("Cannot call rmtree on a symbolic link")
+            except OSError as err:
+                onexc(os.path.islink, path, err)
+                # can't continue even if onexc hook returns
+                return
+>           return _rmtree_unsafe(path, onexc)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:781: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+            os.rmdir(path)
+        except OSError as err:
+>           onexc(os.rmdir, path, err)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:639: PermissionError
+_ ERROR at setup of test_provider_failure_has_metadata_event_but_no_billing_claim _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+>           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+ignore_errors = False, onerror = None
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+dir_fd = None
+
+    def rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None):
+        """Recursively delete a directory tree.
+    
+        If dir_fd is not None, it should be a file descriptor open to a directory;
+        path will then be relative to that directory.
+        dir_fd may not be implemented on your platform.
+        If it is unavailable, using it will raise a NotImplementedError.
+    
+        If ignore_errors is set, errors are ignored; otherwise, if onexc or
+        onerror is set, it is called to handle the error with arguments (func,
+        path, exc_info) where func is platform and implementation dependent;
+        path is the argument to that function that caused it to fail; and
+        the value of exc_info describes the exception. For onexc it is the
+        exception instance, and for onerror it is a tuple as returned by
+        sys.exc_info().  If ignore_errors is false and both onexc and
+        onerror are None, the exception is reraised.
+    
+        onerror is deprecated and only remains for backwards compatibility.
+        If both onerror and onexc are set, onerror is ignored and onexc is used.
+        """
+    
+        sys.audit("shutil.rmtree", path, dir_fd)
+        if ignore_errors:
+            def onexc(*args):
+                pass
+        elif onerror is None and onexc is None:
+            def onexc(*args):
+                raise
+        elif onexc is None:
+            if onerror is None:
+                def onexc(*args):
+                    raise
+            else:
+                # delegate to onerror
+                def onexc(*args):
+                    func, path, exc = args
+                    if exc is None:
+                        exc_info = None, None, None
+                    else:
+                        exc_info = type(exc), exc, exc.__traceback__
+                    return onerror(func, path, exc_info)
+    
+        if _use_fd_functions:
+            # While the unsafe rmtree works fine on bytes, the fd based does not.
+            if isinstance(path, bytes):
+                path = os.fsdecode(path)
+            stack = [(os.lstat, dir_fd, path, None)]
+            try:
+                while stack:
+                    _rmtree_safe_fd(stack, onexc)
+            finally:
+                # Close any file descriptors still on the stack.
+                while stack:
+                    func, fd, path, entry = stack.pop()
+                    if func is not os.close:
+                        continue
+                    try:
+                        os.close(fd)
+                    except OSError as err:
+                        onexc(os.close, path, err)
+        else:
+            if dir_fd is not None:
+                raise NotImplementedError("dir_fd unavailable on this platform")
+            try:
+                if _rmtree_islink(path):
+                    # symlinks to directories are forbidden, see bug #1669
+                    raise OSError("Cannot call rmtree on a symbolic link")
+            except OSError as err:
+                onexc(os.path.islink, path, err)
+                # can't continue even if onexc hook returns
+                return
+>           return _rmtree_unsafe(path, onexc)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:781: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+            os.rmdir(path)
+        except OSError as err:
+>           onexc(os.rmdir, path, err)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:639: PermissionError
+_ ERROR at setup of test_metadata_schema_rejects_sensitive_fields_without_echo _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+>           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+ignore_errors = False, onerror = None
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+dir_fd = None
+
+    def rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None):
+        """Recursively delete a directory tree.
+    
+        If dir_fd is not None, it should be a file descriptor open to a directory;
+        path will then be relative to that directory.
+        dir_fd may not be implemented on your platform.
+        If it is unavailable, using it will raise a NotImplementedError.
+    
+        If ignore_errors is set, errors are ignored; otherwise, if onexc or
+        onerror is set, it is called to handle the error with arguments (func,
+        path, exc_info) where func is platform and implementation dependent;
+        path is the argument to that function that caused it to fail; and
+        the value of exc_info describes the exception. For onexc it is the
+        exception instance, and for onerror it is a tuple as returned by
+        sys.exc_info().  If ignore_errors is false and both onexc and
+        onerror are None, the exception is reraised.
+    
+        onerror is deprecated and only remains for backwards compatibility.
+        If both onerror and onexc are set, onerror is ignored and onexc is used.
+        """
+    
+        sys.audit("shutil.rmtree", path, dir_fd)
+        if ignore_errors:
+            def onexc(*args):
+                pass
+        elif onerror is None and onexc is None:
+            def onexc(*args):
+                raise
+        elif onexc is None:
+            if onerror is None:
+                def onexc(*args):
+                    raise
+            else:
+                # delegate to onerror
+                def onexc(*args):
+                    func, path, exc = args
+                    if exc is None:
+                        exc_info = None, None, None
+                    else:
+                        exc_info = type(exc), exc, exc.__traceback__
+                    return onerror(func, path, exc_info)
+    
+        if _use_fd_functions:
+            # While the unsafe rmtree works fine on bytes, the fd based does not.
+            if isinstance(path, bytes):
+                path = os.fsdecode(path)
+            stack = [(os.lstat, dir_fd, path, None)]
+            try:
+                while stack:
+                    _rmtree_safe_fd(stack, onexc)
+            finally:
+                # Close any file descriptors still on the stack.
+                while stack:
+                    func, fd, path, entry = stack.pop()
+                    if func is not os.close:
+                        continue
+                    try:
+                        os.close(fd)
+                    except OSError as err:
+                        onexc(os.close, path, err)
+        else:
+            if dir_fd is not None:
+                raise NotImplementedError("dir_fd unavailable on this platform")
+            try:
+                if _rmtree_islink(path):
+                    # symlinks to directories are forbidden, see bug #1669
+                    raise OSError("Cannot call rmtree on a symbolic link")
+            except OSError as err:
+                onexc(os.path.islink, path, err)
+                # can't continue even if onexc hook returns
+                return
+>           return _rmtree_unsafe(path, onexc)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:781: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+            os.rmdir(path)
+        except OSError as err:
+>           onexc(os.rmdir, path, err)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:639: PermissionError
+________ ERROR at setup of test_local_operator_report_is_metadata_only ________
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+>           os.rmdir(path)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:637: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+ignore_errors = False, onerror = None
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+dir_fd = None
+
+    def rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None):
+        """Recursively delete a directory tree.
+    
+        If dir_fd is not None, it should be a file descriptor open to a directory;
+        path will then be relative to that directory.
+        dir_fd may not be implemented on your platform.
+        If it is unavailable, using it will raise a NotImplementedError.
+    
+        If ignore_errors is set, errors are ignored; otherwise, if onexc or
+        onerror is set, it is called to handle the error with arguments (func,
+        path, exc_info) where func is platform and implementation dependent;
+        path is the argument to that function that caused it to fail; and
+        the value of exc_info describes the exception. For onexc it is the
+        exception instance, and for onerror it is a tuple as returned by
+        sys.exc_info().  If ignore_errors is false and both onexc and
+        onerror are None, the exception is reraised.
+    
+        onerror is deprecated and only remains for backwards compatibility.
+        If both onerror and onexc are set, onerror is ignored and onexc is used.
+        """
+    
+        sys.audit("shutil.rmtree", path, dir_fd)
+        if ignore_errors:
+            def onexc(*args):
+                pass
+        elif onerror is None and onexc is None:
+            def onexc(*args):
+                raise
+        elif onexc is None:
+            if onerror is None:
+                def onexc(*args):
+                    raise
+            else:
+                # delegate to onerror
+                def onexc(*args):
+                    func, path, exc = args
+                    if exc is None:
+                        exc_info = None, None, None
+                    else:
+                        exc_info = type(exc), exc, exc.__traceback__
+                    return onerror(func, path, exc_info)
+    
+        if _use_fd_functions:
+            # While the unsafe rmtree works fine on bytes, the fd based does not.
+            if isinstance(path, bytes):
+                path = os.fsdecode(path)
+            stack = [(os.lstat, dir_fd, path, None)]
+            try:
+                while stack:
+                    _rmtree_safe_fd(stack, onexc)
+            finally:
+                # Close any file descriptors still on the stack.
+                while stack:
+                    func, fd, path, entry = stack.pop()
+                    if func is not os.close:
+                        continue
+                    try:
+                        os.close(fd)
+                    except OSError as err:
+                        onexc(os.close, path, err)
+        else:
+            if dir_fd is not None:
+                raise NotImplementedError("dir_fd unavailable on this platform")
+            try:
+                if _rmtree_islink(path):
+                    # symlinks to directories are forbidden, see bug #1669
+                    raise OSError("Cannot call rmtree on a symbolic link")
+            except OSError as err:
+                onexc(os.path.islink, path, err)
+                # can't continue even if onexc hook returns
+                return
+>           return _rmtree_unsafe(path, onexc)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:781: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+onexc = functools.partial(<function on_rm_rf_error at 0x0000021DDD882B60>, start_path=WindowsPath('//?/C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/releases/v0.1.0-beta.4/gate/temp/beta4-repair'))
+
+    def _rmtree_unsafe(path, onexc):
+        def onerror(err):
+            onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.unlink(fullname)
+                except OSError as err:
+                    onexc(os.unlink, fullname, err)
+        try:
+            os.rmdir(path)
+        except OSError as err:
+>           onexc(os.rmdir, path, err)
+E           PermissionError: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py:639: PermissionError
+============================== warnings summary ===============================
+..\..\work\windows-gate-20260926\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\windows-gate-20260926\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_private_beta.py::test_beta3_second_enrolled_client_is_denied_reproduces_gap
+tests/test_private_beta.py::test_tenants_are_isolated_and_global_ledger_not_exposed
+tests/test_private_beta.py::test_rate_limit_is_per_client
+tests/test_private_beta.py::test_non_allowlisted_enrolled_client_still_denied
+tests/test_private_beta.py::test_billing_includes_reasoning_and_reconciles_only_complete_usage
+tests/test_private_beta.py::test_provider_failure_has_metadata_event_but_no_billing_claim
+tests/test_private_beta.py::test_metadata_schema_rejects_sensitive_fields_without_echo
+tests/test_private_beta.py::test_local_operator_report_is_metadata_only
+  C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\windows-gate-20260926\.venv\Lib\site-packages\_pytest\pathlib.py:102: PytestWarning: (rm_rf) unknown function <built-in function scandir> when removing \\?\C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\releases\v0.1.0-beta.4\gate\temp\beta4-repair:
+  <class 'PermissionError'>: [WinError 5] Access is denied: '\\\\?\\C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\gate\\temp\\beta4-repair'
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR tests/test_private_beta.py::test_beta3_second_enrolled_client_is_denied_reproduces_gap
+ERROR tests/test_private_beta.py::test_tenants_are_isolated_and_global_ledger_not_exposed
+ERROR tests/test_private_beta.py::test_rate_limit_is_per_client - PermissionE...
+ERROR tests/test_private_beta.py::test_non_allowlisted_enrolled_client_still_denied
+ERROR tests/test_private_beta.py::test_billing_includes_reasoning_and_reconciles_only_complete_usage
+ERROR tests/test_private_beta.py::test_provider_failure_has_metadata_event_but_no_billing_claim
+ERROR tests/test_private_beta.py::test_metadata_schema_rejects_sensitive_fields_without_echo
+ERROR tests/test_private_beta.py::test_local_operator_report_is_metadata_only
+9 warnings, 8 errors in 2.13s

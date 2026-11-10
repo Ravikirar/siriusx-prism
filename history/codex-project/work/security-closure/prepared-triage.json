@@ -1,0 +1,2809 @@
+{
+  "original_image_digest": "sha256:c7335d17fbb7fd56d64a6afa9789ae8eac4b8758a28429b5e709c8d625c65455",
+  "final_image_digest": "sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe",
+  "digest_kind": "local_image_configuration",
+  "scope": "Exact linux/amd64 image; shipped Python launcher and built-in callbacks; unchanged read-only, non-root, cap-drop=ALL, no-new-privileges configuration",
+  "classified_findings": 60,
+  "distinct_cves": 21,
+  "unclassified": 0,
+  "grouped_totals": {
+    "CRITICAL": {
+      "before": 5,
+      "fixed_through_removal": 3,
+      "not_applicable_to_shipped_runtime": 2,
+      "unresolved": 0
+    },
+    "HIGH": {
+      "before": 55,
+      "fixed_through_removal": 45,
+      "not_applicable_to_shipped_runtime": 10,
+      "unresolved": 0
+    }
+  },
+  "disposition_totals": {
+    "REMOVE_PACKAGE": 48,
+    "FALSE_POSITIVE": 9,
+    "NOT_RUNTIME_REACHABLE": 3
+  },
+  "critical_exploitable_runtime_findings": 0,
+  "high_exploitable_runtime_findings": 0,
+  "explicit_residual_risk_acceptances": [],
+  "configuration_change_risks": [
+    "Retained SQLite is vulnerable if a new integration exposes untrusted SQL/database/FTS processing; re-audit is mandatory",
+    "New trusted plugins, dependencies, interpreter/base, privileged execution or writable mounts invalidate this scope"
+  ],
+  "findings": [
+    {
+      "cve": "CVE-2026-53613",
+      "severity": "HIGH",
+      "package": "bsdutils",
+      "installed_version": "1:2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local user authorized by fstab user/users option, writable target ancestor, privileged mount invocation",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-53613"
+      },
+      "remediation_available": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "bsdutils",
+      "installed_version": "1:2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized mount, failing external helper and privileged X-mount owner/idmap post-hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-76642"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "bsdutils",
+      "installed_version": "1:2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Root operator executes nsenter --join-cgroup into attacker-controlled namespace; introduced in util-linux 2.40, absent in original 2.38.1",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78408"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "NSENTER"
+    },
+    {
+      "cve": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "bsdutils",
+      "installed_version": "1:2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Linux >=6.15, util-linux >=2.42 detached-tree path, fstab-authorized X-mount.subdir, attacker-controlled intermediate symlink, privileged mount",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78409"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "bsdutils",
+      "installed_version": "1:2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory remediation; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized bind mount, writable source ancestor and privileged X-mount owner/group/mode hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78410"
+      },
+      "remediation_available": "Upstream advisory remediation; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-41992",
+      "severity": "HIGH",
+      "package": "gzip",
+      "installed_version": "1.12-1",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream commits 63dbf6b3 and e7378c2d; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "gzip CLI processes crafted LZW then LZH files in the same invocation; a new file-decompression integration or local tool access",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "fix_deferred",
+        "bookworm_source_package_rows": [
+          [
+            "gzip (PTS)",
+            "bookworm",
+            "1.12-1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-41992"
+      },
+      "remediation_available": "Upstream commits 63dbf6b3 and e7378c2d; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "GZIP"
+    },
+    {
+      "cve": "CVE-2026-54369",
+      "severity": "HIGH",
+      "package": "libacl1",
+      "installed_version": "2.3.1-3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "ACL 2.4.0 new *_at ABI; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Privileged ACL pathname caller plus attacker-controlled path component/symlink; root or equivalent ACL authority",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "fix_deferred",
+        "bookworm_source_package_rows": [
+          [
+            "acl (PTS)",
+            "bookworm",
+            "2.3.1-3",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-54369"
+      },
+      "remediation_available": "ACL 2.4.0 new *_at ABI; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "ACL"
+    },
+    {
+      "cve": "CVE-2026-53613",
+      "severity": "HIGH",
+      "package": "libblkid1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local user authorized by fstab user/users option, writable target ancestor, privileged mount invocation",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-53613"
+      },
+      "remediation_available": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "libblkid1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized mount, failing external helper and privileged X-mount owner/idmap post-hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-76642"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "libblkid1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Root operator executes nsenter --join-cgroup into attacker-controlled namespace; introduced in util-linux 2.40, absent in original 2.38.1",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78408"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "NSENTER"
+    },
+    {
+      "cve": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "libblkid1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Linux >=6.15, util-linux >=2.42 detached-tree path, fstab-authorized X-mount.subdir, attacker-controlled intermediate symlink, privileged mount",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78409"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "libblkid1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory remediation; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized bind mount, writable source ancestor and privileged X-mount owner/group/mode hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78410"
+      },
+      "remediation_available": "Upstream advisory remediation; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-53613",
+      "severity": "HIGH",
+      "package": "libmount1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local user authorized by fstab user/users option, writable target ancestor, privileged mount invocation",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-53613"
+      },
+      "remediation_available": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "libmount1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized mount, failing external helper and privileged X-mount owner/idmap post-hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-76642"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "libmount1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Root operator executes nsenter --join-cgroup into attacker-controlled namespace; introduced in util-linux 2.40, absent in original 2.38.1",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78408"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "NSENTER"
+    },
+    {
+      "cve": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "libmount1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Linux >=6.15, util-linux >=2.42 detached-tree path, fstab-authorized X-mount.subdir, attacker-controlled intermediate symlink, privileged mount",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78409"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "libmount1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory remediation; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized bind mount, writable source ancestor and privileged X-mount owner/group/mode hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78410"
+      },
+      "remediation_available": "Upstream advisory remediation; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2025-69720",
+      "severity": "HIGH",
+      "package": "libncursesw6",
+      "installed_version": "6.4-4",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream ncurses 6.5-20251213",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": true,
+      "runtime_required": "Standard-library terminal support",
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Execution of infocmp with crafted terminal information; local tool access or a new integration invoking it",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:9639007baab8a136bc468bd5d757fdf79cf5d77b6ff2a87889071252e334fab3",
+      "original_layer_digest": "sha256:a2e58067964fcd8f46a6b5992975e9c8ab34e7620d96204e08e99bf0fdf4dab8",
+      "original_layer_number": 2,
+      "original_layer_introduction": "Official Python CPython build layer; retained SQLite/curses runtime libraries",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "ncurses (PTS)",
+            "bookworm",
+            "6.4-4",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2025-69720"
+      },
+      "remediation_available": "Upstream ncurses 6.5-20251213",
+      "disposition": "FALSE_POSITIVE",
+      "evidence": "E1,E3,E4",
+      "action": "Retain curses/readline support; vulnerable infocmp executable and its package are absent",
+      "profile": "NCURSES"
+    },
+    {
+      "cve": "CVE-2026-53613",
+      "severity": "HIGH",
+      "package": "libsmartcols1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local user authorized by fstab user/users option, writable target ancestor, privileged mount invocation",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-53613"
+      },
+      "remediation_available": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "libsmartcols1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized mount, failing external helper and privileged X-mount owner/idmap post-hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-76642"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "libsmartcols1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Root operator executes nsenter --join-cgroup into attacker-controlled namespace; introduced in util-linux 2.40, absent in original 2.38.1",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78408"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "NSENTER"
+    },
+    {
+      "cve": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "libsmartcols1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Linux >=6.15, util-linux >=2.42 detached-tree path, fstab-authorized X-mount.subdir, attacker-controlled intermediate symlink, privileged mount",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78409"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "libsmartcols1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory remediation; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized bind mount, writable source ancestor and privileged X-mount owner/group/mode hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78410"
+      },
+      "remediation_available": "Upstream advisory remediation; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2025-7458",
+      "severity": "CRITICAL",
+      "package": "libsqlite3-0",
+      "installed_version": "3.40.1-2+deb12u2",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream SQLite 3.42.0; no bookworm fixed package",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": true,
+      "runtime_required": "Standard-library compatibility; not required by shipped gateway",
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Execution of attacker-controlled SQL with a large ORDER BY expression list; no root is required",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:9639007baab8a136bc468bd5d757fdf79cf5d77b6ff2a87889071252e334fab3",
+      "original_layer_digest": "sha256:a2e58067964fcd8f46a6b5992975e9c8ab34e7620d96204e08e99bf0fdf4dab8",
+      "original_layer_number": 2,
+      "original_layer_introduction": "Official Python CPython build layer; retained SQLite/curses runtime libraries",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "sqlite3 (PTS)",
+            "bookworm",
+            "3.40.1-2+deb12u2",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2025-7458"
+      },
+      "remediation_available": "Upstream SQLite 3.42.0; no bookworm fixed package",
+      "disposition": "NOT_RUNTIME_REACHABLE",
+      "evidence": "E5,E6,E7,E8",
+      "action": "Retain stdlib SQLite compatibility; no SQL/database/FTS request path; any new SQL/plugin integration requires renewed gate",
+      "profile": "SQLITE"
+    },
+    {
+      "cve": "CVE-2026-11822",
+      "severity": "HIGH",
+      "package": "libsqlite3-0",
+      "installed_version": "3.40.1-2+deb12u2",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream SQLite 3.53.2; trixie 3.46.1-7+deb13u2; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": true,
+      "runtime_required": "Standard-library compatibility; not required by shipped gateway",
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Opening an attacker-crafted SQLite database and executing an FTS5 MATCH query; FTS5 enabled; no root required",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:9639007baab8a136bc468bd5d757fdf79cf5d77b6ff2a87889071252e334fab3",
+      "original_layer_digest": "sha256:a2e58067964fcd8f46a6b5992975e9c8ab34e7620d96204e08e99bf0fdf4dab8",
+      "original_layer_number": 2,
+      "original_layer_introduction": "Official Python CPython build layer; retained SQLite/curses runtime libraries",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "fix_deferred",
+        "bookworm_source_package_rows": [
+          [
+            "sqlite3 (PTS)",
+            "bookworm",
+            "3.40.1-2+deb12u2",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-11822"
+      },
+      "remediation_available": "Upstream SQLite 3.53.2; trixie 3.46.1-7+deb13u2; no bookworm fix",
+      "disposition": "NOT_RUNTIME_REACHABLE",
+      "evidence": "E5,E6,E7,E8",
+      "action": "Retain stdlib SQLite compatibility; no SQL/database/FTS request path; any new SQL/plugin integration requires renewed gate",
+      "profile": "SQLITE"
+    },
+    {
+      "cve": "CVE-2026-11824",
+      "severity": "HIGH",
+      "package": "libsqlite3-0",
+      "installed_version": "3.40.1-2+deb12u2",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream SQLite 3.53.2; trixie 3.46.1-7+deb13u2; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": true,
+      "runtime_required": "Standard-library compatibility; not required by shipped gateway",
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Attacker-crafted FTS5 continuation pages and MATCH query; FTS5 enabled; no root required",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:9639007baab8a136bc468bd5d757fdf79cf5d77b6ff2a87889071252e334fab3",
+      "original_layer_digest": "sha256:a2e58067964fcd8f46a6b5992975e9c8ab34e7620d96204e08e99bf0fdf4dab8",
+      "original_layer_number": 2,
+      "original_layer_introduction": "Official Python CPython build layer; retained SQLite/curses runtime libraries",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "fix_deferred",
+        "bookworm_source_package_rows": [
+          [
+            "sqlite3 (PTS)",
+            "bookworm",
+            "3.40.1-2+deb12u2",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-11824"
+      },
+      "remediation_available": "Upstream SQLite 3.53.2; trixie 3.46.1-7+deb13u2; no bookworm fix",
+      "disposition": "NOT_RUNTIME_REACHABLE",
+      "evidence": "E5,E6,E7,E8",
+      "action": "Retain stdlib SQLite compatibility; no SQL/database/FTS request path; any new SQL/plugin integration requires renewed gate",
+      "profile": "SQLITE"
+    },
+    {
+      "cve": "CVE-2026-16742",
+      "severity": "HIGH",
+      "package": "libsystemd0",
+      "installed_version": "252.39-1~deb12u2",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream systemd 261.2 / 258.10; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local logged-in homed-managed user, running privileged systemd-homed service and group-changing home record",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "fix_deferred",
+        "bookworm_source_package_rows": [
+          [
+            "systemd (PTS)",
+            "bookworm",
+            "252.39-1~deb12u2",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "252.38-1~deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-16742"
+      },
+      "remediation_available": "Upstream systemd 261.2 / 258.10; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "HOMED"
+    },
+    {
+      "cve": "CVE-2025-69720",
+      "severity": "HIGH",
+      "package": "libtinfo6",
+      "installed_version": "6.4-4",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream ncurses 6.5-20251213",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": true,
+      "runtime_required": "Standard-library terminal support",
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Execution of infocmp with crafted terminal information; local tool access or a new integration invoking it",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "ncurses (PTS)",
+            "bookworm",
+            "6.4-4",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2025-69720"
+      },
+      "remediation_available": "Upstream ncurses 6.5-20251213",
+      "disposition": "FALSE_POSITIVE",
+      "evidence": "E1,E3,E4",
+      "action": "Retain curses/readline support; vulnerable infocmp executable and its package are absent",
+      "profile": "NCURSES"
+    },
+    {
+      "cve": "CVE-2026-16742",
+      "severity": "HIGH",
+      "package": "libudev1",
+      "installed_version": "252.39-1~deb12u2",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream systemd 261.2 / 258.10; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local logged-in homed-managed user, running privileged systemd-homed service and group-changing home record",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "fix_deferred",
+        "bookworm_source_package_rows": [
+          [
+            "systemd (PTS)",
+            "bookworm",
+            "252.39-1~deb12u2",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "252.38-1~deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-16742"
+      },
+      "remediation_available": "Upstream systemd 261.2 / 258.10; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "HOMED"
+    },
+    {
+      "cve": "CVE-2026-53613",
+      "severity": "HIGH",
+      "package": "libuuid1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": true,
+      "runtime_required": true,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local user authorized by fstab user/users option, writable target ancestor, privileged mount invocation",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-53613"
+      },
+      "remediation_available": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "disposition": "FALSE_POSITIVE",
+      "evidence": "E1,E3,E4,E5",
+      "action": "Retain Python _uuid dependency; UUID library contains neither affected mount/libmount nor nsenter functionality",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "libuuid1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": true,
+      "runtime_required": true,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized mount, failing external helper and privileged X-mount owner/idmap post-hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-76642"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "disposition": "FALSE_POSITIVE",
+      "evidence": "E1,E3,E4,E5",
+      "action": "Retain Python _uuid dependency; UUID library contains neither affected mount/libmount nor nsenter functionality",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "libuuid1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": true,
+      "runtime_required": true,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Root operator executes nsenter --join-cgroup into attacker-controlled namespace; introduced in util-linux 2.40, absent in original 2.38.1",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78408"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "disposition": "FALSE_POSITIVE",
+      "evidence": "E1,E3,E4,E5",
+      "action": "Retain Python _uuid dependency; UUID library contains neither affected mount/libmount nor nsenter functionality",
+      "profile": "NSENTER"
+    },
+    {
+      "cve": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "libuuid1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": true,
+      "runtime_required": true,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Linux >=6.15, util-linux >=2.42 detached-tree path, fstab-authorized X-mount.subdir, attacker-controlled intermediate symlink, privileged mount",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78409"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "disposition": "FALSE_POSITIVE",
+      "evidence": "E1,E3,E4,E5",
+      "action": "Retain Python _uuid dependency; UUID library contains neither affected mount/libmount nor nsenter functionality",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "libuuid1",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory remediation; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": true,
+      "runtime_required": true,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized bind mount, writable source ancestor and privileged X-mount owner/group/mode hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78410"
+      },
+      "remediation_available": "Upstream advisory remediation; no bookworm fix",
+      "disposition": "FALSE_POSITIVE",
+      "evidence": "E1,E3,E4,E5",
+      "action": "Retain Python _uuid dependency; UUID library contains neither affected mount/libmount nor nsenter functionality",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-53613",
+      "severity": "HIGH",
+      "package": "mount",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local user authorized by fstab user/users option, writable target ancestor, privileged mount invocation",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-53613"
+      },
+      "remediation_available": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "mount",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized mount, failing external helper and privileged X-mount owner/idmap post-hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-76642"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "mount",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Root operator executes nsenter --join-cgroup into attacker-controlled namespace; introduced in util-linux 2.40, absent in original 2.38.1",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78408"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "NSENTER"
+    },
+    {
+      "cve": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "mount",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Linux >=6.15, util-linux >=2.42 detached-tree path, fstab-authorized X-mount.subdir, attacker-controlled intermediate symlink, privileged mount",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78409"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "mount",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory remediation; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized bind mount, writable source ancestor and privileged X-mount owner/group/mode hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78410"
+      },
+      "remediation_available": "Upstream advisory remediation; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2025-69720",
+      "severity": "HIGH",
+      "package": "ncurses-base",
+      "installed_version": "6.4-4",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream ncurses 6.5-20251213",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": true,
+      "runtime_required": "Standard-library terminal support",
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Execution of infocmp with crafted terminal information; local tool access or a new integration invoking it",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "ncurses (PTS)",
+            "bookworm",
+            "6.4-4",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2025-69720"
+      },
+      "remediation_available": "Upstream ncurses 6.5-20251213",
+      "disposition": "FALSE_POSITIVE",
+      "evidence": "E1,E3,E4",
+      "action": "Retain curses/readline support; vulnerable infocmp executable and its package are absent",
+      "profile": "NCURSES"
+    },
+    {
+      "cve": "CVE-2025-69720",
+      "severity": "HIGH",
+      "package": "ncurses-bin",
+      "installed_version": "6.4-4",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream ncurses 6.5-20251213",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Execution of infocmp with crafted terminal information; local tool access or a new integration invoking it",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "ncurses (PTS)",
+            "bookworm",
+            "6.4-4",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2025-69720"
+      },
+      "remediation_available": "Upstream ncurses 6.5-20251213",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "NCURSES"
+    },
+    {
+      "cve": "CVE-2026-13221",
+      "severity": "CRITICAL",
+      "package": "perl-base",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Advisory Perl 5.40.5-RC1 / 5.42.3-RC1; Debian tracker introduction/version discrepancy retained",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Perl compilation of untrusted regex with over 65535 fixed-string branches; new Perl-based integration or local interpreter access",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "perl (PTS)",
+            "bookworm",
+            "5.36.0-7+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "5.36.0-7+deb12u2",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-13221"
+      },
+      "remediation_available": "Advisory Perl 5.40.5-RC1 / 5.42.3-RC1; Debian tracker introduction/version discrepancy retained",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "PERL"
+    },
+    {
+      "cve": "CVE-2026-42496",
+      "severity": "CRITICAL",
+      "package": "perl-base",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Archive::Tar 3.08; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Perl Archive::Tar extraction of crafted symlink headers; module and archive-extraction path required",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "fix_deferred",
+        "bookworm_source_package_rows": [
+          [
+            "perl (PTS)",
+            "bookworm",
+            "5.36.0-7+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "5.36.0-7+deb12u2",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-42496"
+      },
+      "remediation_available": "Archive::Tar 3.08; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "ARCHIVE_TAR"
+    },
+    {
+      "cve": "CVE-2026-8376",
+      "severity": "CRITICAL",
+      "package": "perl-base",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Advisory Perl 5.40.5-RC1 / 5.42.3-RC1; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "32-bit Perl, compilation of attacker-controlled repeated fixed-string regex; original amd64 ptrsize=8 excludes the build condition",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "perl (PTS)",
+            "bookworm",
+            "5.36.0-7+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "5.36.0-7+deb12u2",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-8376"
+      },
+      "remediation_available": "Advisory Perl 5.40.5-RC1 / 5.42.3-RC1; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "PERL32"
+    },
+    {
+      "cve": "CVE-2026-42497",
+      "severity": "HIGH",
+      "package": "perl-base",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Archive::Tar 3.08; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Perl Archive::Tar extraction of crafted hardlink headers; module and archive-extraction path required",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "fix_deferred",
+        "bookworm_source_package_rows": [
+          [
+            "perl (PTS)",
+            "bookworm",
+            "5.36.0-7+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "5.36.0-7+deb12u2",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-42497"
+      },
+      "remediation_available": "Archive::Tar 3.08; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "ARCHIVE_TAR"
+    },
+    {
+      "cve": "CVE-2026-48962",
+      "severity": "HIGH",
+      "package": "perl-base",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "IO::Compress 2.220; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Perl File::GlobMapper evaluates an attacker-controlled output glob; module plus an integration passing that glob required",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "libio-compress-perl (PTS)",
+            "bookworm",
+            "2.204-1",
+            "vulnerable"
+          ],
+          [
+            "perl (PTS)",
+            "bookworm",
+            "5.36.0-7+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "5.36.0-7+deb12u2",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-48962"
+      },
+      "remediation_available": "IO::Compress 2.220; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "GLOB"
+    },
+    {
+      "cve": "CVE-2026-57432",
+      "severity": "HIGH",
+      "package": "perl-base",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Advisory Perl 5.40.5-RC1 / 5.42.3-RC1; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Perl pack/unpack uses attacker-controlled oversized template; local interpreter or new Perl integration; no root required",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "perl (PTS)",
+            "bookworm",
+            "5.36.0-7+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "5.36.0-7+deb12u2",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-57432"
+      },
+      "remediation_available": "Advisory Perl 5.40.5-RC1 / 5.42.3-RC1; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "PERL"
+    },
+    {
+      "cve": "CVE-2026-57433",
+      "severity": "HIGH",
+      "package": "perl-base",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Storable 3.41; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Perl Storable thaw/retrieve receives a crafted SX_HOOK serialized blob; module and deserialization path required",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "perl (PTS)",
+            "bookworm",
+            "5.36.0-7+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "5.36.0-7+deb12u2",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-57433"
+      },
+      "remediation_available": "Storable 3.41; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "STORABLE"
+    },
+    {
+      "cve": "CVE-2026-9538",
+      "severity": "HIGH",
+      "package": "perl-base",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Archive::Tar 3.10; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Perl Archive::Tar reads crafted tar header declaring enormous member size; module plus tar-reader path required",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": true,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "fix_deferred",
+        "bookworm_source_package_rows": [
+          [
+            "perl (PTS)",
+            "bookworm",
+            "5.36.0-7+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "5.36.0-7+deb12u2",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-9538"
+      },
+      "remediation_available": "Archive::Tar 3.10; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "ARCHIVE_TAR"
+    },
+    {
+      "cve": "CVE-2026-53613",
+      "severity": "HIGH",
+      "package": "util-linux",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local user authorized by fstab user/users option, writable target ancestor, privileged mount invocation",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-53613"
+      },
+      "remediation_available": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "util-linux",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized mount, failing external helper and privileged X-mount owner/idmap post-hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-76642"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "util-linux",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Root operator executes nsenter --join-cgroup into attacker-controlled namespace; introduced in util-linux 2.40, absent in original 2.38.1",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78408"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "NSENTER"
+    },
+    {
+      "cve": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "util-linux",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Linux >=6.15, util-linux >=2.42 detached-tree path, fstab-authorized X-mount.subdir, attacker-controlled intermediate symlink, privileged mount",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78409"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "util-linux",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory remediation; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized bind mount, writable source ancestor and privileged X-mount owner/group/mode hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78410"
+      },
+      "remediation_available": "Upstream advisory remediation; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-53613",
+      "severity": "HIGH",
+      "package": "util-linux-extra",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local user authorized by fstab user/users option, writable target ancestor, privileged mount invocation",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-53613"
+      },
+      "remediation_available": "util-linux 2.41.5 / 2.42.2; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "util-linux-extra",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized mount, failing external helper and privileged X-mount owner/idmap post-hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-76642"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "util-linux-extra",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Root operator executes nsenter --join-cgroup into attacker-controlled namespace; introduced in util-linux 2.40, absent in original 2.38.1",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78408"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; Debian tracker cites later 2.42.4 fix commit",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "NSENTER"
+    },
+    {
+      "cve": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "util-linux-extra",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": false,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Linux >=6.15, util-linux >=2.42 detached-tree path, fstab-authorized X-mount.subdir, attacker-controlled intermediate symlink, privileged mount",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78409"
+      },
+      "remediation_available": "Upstream advisory util-linux 2.41.6 / 2.42.3; original 2.38.1 predates affected range",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "util-linux-extra",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream advisory remediation; no bookworm fix",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": false,
+      "runtime_required": false,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "Local fstab-authorized bind mount, writable source ancestor and privileged X-mount owner/group/mode hooks",
+      "local_shell_required_in_shipped_image": true,
+      "privileged_operator_or_root_prerequisite": true,
+      "authenticated_local_user_prerequisite": true,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": null,
+      "vendor_status": {
+        "trivy_status": "affected",
+        "bookworm_source_package_rows": [
+          [
+            "util-linux (PTS)",
+            "bookworm",
+            "2.38.1-5+deb12u3",
+            "vulnerable"
+          ],
+          [
+            "",
+            "bookworm (security)",
+            "2.38.1-5+deb12u1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2026-78410"
+      },
+      "remediation_available": "Upstream advisory remediation; no bookworm fix",
+      "disposition": "REMOVE_PACKAGE",
+      "evidence": "E2,E3,E4",
+      "action": "Complete package payload removed; absence verified in final filesystem/layer and inventory",
+      "profile": "MOUNT"
+    },
+    {
+      "cve": "CVE-2023-45853",
+      "severity": "CRITICAL",
+      "package": "zlib1g",
+      "installed_version": "1:1.2.13.dfsg-1",
+      "fixed_version_bookworm": null,
+      "upstream_or_other_suite_fix": "Upstream zlib 1.3.1; separate Debian minizip 1.1-8+deb12u1",
+      "present_in_original_image": true,
+      "affected_component_present_in_original_image": true,
+      "present_in_final_image": true,
+      "runtime_required": true,
+      "siriusx_loads_or_executes_affected_component": false,
+      "normal_remote_gateway_reachable": false,
+      "exploit_prerequisites": "MiniZip long filename/comment/extra field; affected MiniZip or pyminizip must be present",
+      "local_shell_required_in_shipped_image": false,
+      "privileged_operator_or_root_prerequisite": false,
+      "authenticated_local_user_prerequisite": false,
+      "new_trusted_plugin_or_file_processing_integration_prerequisite": false,
+      "original_layer_diff_id": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d",
+      "original_layer_digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "original_layer_number": 0,
+      "original_layer_introduction": "Official Debian bookworm-slim rootfs",
+      "candidate_layer_diff_id": "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+      "vendor_status": {
+        "trivy_status": "will_not_fix",
+        "bookworm_source_package_rows": [
+          [
+            "minizip (PTS)",
+            "bookworm",
+            "1.1-8+deb12u1",
+            "fixed"
+          ],
+          [
+            "zlib (PTS)",
+            "bookworm",
+            "1:1.2.13.dfsg-1",
+            "vulnerable"
+          ]
+        ],
+        "advisory_url": "https://security-tracker.debian.org/tracker/CVE-2023-45853"
+      },
+      "remediation_available": "Upstream zlib 1.3.1; separate Debian minizip 1.1-8+deb12u1",
+      "disposition": "FALSE_POSITIVE",
+      "evidence": "E1,E4,E5",
+      "action": "Retain required zlib; affected MiniZip is not built, symbol absent, pyminizip absent",
+      "profile": "ZLIB"
+    }
+  ]
+}

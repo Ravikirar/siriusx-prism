@@ -1,0 +1,17 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--user",
+    "0",
+    "--entrypoint",
+    "sh",
+    "python:3.12-slim-bookworm",
+    "-c",
+    "apt-get update && apt-cache policy libsqlite3-0 perl-base util-linux gzip libacl1 ncurses-bin libsystemd0 zlib1g"
+  ],
+  "exit_code": 0,
+  "stdout": "Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]\nGet:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]\nGet:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]\nGet:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]\nGet:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]\nGet:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [345 kB]\nFetched 9383 kB in 6s (1664 kB/s)\nReading package lists...\nlibsqlite3-0:\n  Installed: 3.40.1-2+deb12u2\n  Candidate: 3.40.1-2+deb12u2\n  Version table:\n *** 3.40.1-2+deb12u2 500\n        500 http://deb.debian.org/debian bookworm/main amd64 Packages\n        100 /var/lib/dpkg/status\nperl-base:\n  Installed: 5.36.0-7+deb12u3\n  Candidate: 5.36.0-7+deb12u3\n  Version table:\n *** 5.36.0-7+deb12u3 500\n        500 http://deb.debian.org/debian bookworm/main amd64 Packages\n        100 /var/lib/dpkg/status\n     5.36.0-7+deb12u2 500\n        500 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages\nutil-linux:\n  Installed: 2.38.1-5+deb12u3\n  Candidate: 2.38.1-5+deb12u3\n  Version table:\n *** 2.38.1-5+deb12u3 500\n        500 http://deb.debian.org/debian bookworm/main amd64 Packages\n        100 /var/lib/dpkg/status\n     2.38.1-5+deb12u1 500\n        500 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages\ngzip:\n  Installed: 1.12-1\n  Candidate: 1.12-1\n  Version table:\n *** 1.12-1 500\n        500 http://deb.debian.org/debian bookworm/main amd64 Packages\n        100 /var/lib/dpkg/status\nlibacl1:\n  Installed: 2.3.1-3\n  Candidate: 2.3.1-3\n  Version table:\n *** 2.3.1-3 500\n        500 http://deb.debian.org/debian bookworm/main amd64 Packages\n        100 /var/lib/dpkg/status\nncurses-bin:\n  Installed: 6.4-4\n  Candidate: 6.4-4\n  Version table:\n *** 6.4-4 500\n        500 http://deb.debian.org/debian bookworm/main amd64 Packages\n        100 /var/lib/dpkg/status\nlibsystemd0:\n  Installed: 252.39-1~deb12u2\n  Candidate: 252.39-1~deb12u2\n  Version table:\n *** 252.39-1~deb12u2 500\n        500 http://deb.debian.org/debian bookworm/main amd64 Packages\n        100 /var/lib/dpkg/status\n     252.38-1~deb12u1 500\n        500 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages\nzlib1g:\n  Installed: 1:1.2.13.dfsg-1\n  Candidate: 1:1.2.13.dfsg-1\n  Version table:\n *** 1:1.2.13.dfsg-1 500\n        500 http://deb.debian.org/debian bookworm/main amd64 Packages\n        100 /var/lib/dpkg/status\n",
+  "stderr": ""
+}

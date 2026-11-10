@@ -1,0 +1,262 @@
+FAST BETA MODE — P2 CACHE ELIGIBILITY
+
+Continue SiriusX Prism Beta.2.
+
+P1 LATENCY GATE: PASSED.
+
+Verified:
+- Medium P95: 220.7 ms
+- Large P95: 308.5 ms
+- Very-large P95: 376.3 ms
+- 2,017 tests passed
+- RC1 unchanged
+- process isolation unchanged
+
+NEXT AND ONLY GOAL:
+
+Establish one evidence-backed Gemini CACHE_INELIGIBLE cohort so
+deterministic deduplication can run in live private beta.
+
+Do not perform broad refactors.
+Do not add another provider yet.
+Do not run the full suite until this milestone is ready.
+Do not make live calls until pre-flight is complete.
+
+==================================================
+1. VERIFY CURRENT GEMINI MODEL
+==================================================
+
+Read the exact Gemini model ID used in the successful accounting and
+economic calibration.
+
+Using CURRENT OFFICIAL GOOGLE DOCUMENTATION, determine:
+
+- whether implicit caching applies
+- documented minimum input-token count for implicit caching
+- whether explicit cached content is being used
+- field(s) that report cached tokens
+
+Record the source URL/date in the beta report.
+
+Do not infer the threshold.
+
+==================================================
+2. DEFINE CACHE-INELIGIBLE RULE
+==================================================
+
+Add a provider-specific evidence rule:
+
+If ALL are true:
+
+- provider = Gemini
+- exact model has documented minimum cache token threshold T
+- actual ORIGINAL provider input token count < T
+- request does not reference explicit cached content
+- no stateful/cached-content mechanism is active
+
+then classify:
+
+cache_state = CACHE_INELIGIBLE
+cache_reason = BELOW_PROVIDER_CACHE_MINIMUM
+
+Otherwise preserve existing classification.
+
+In particular:
+
+tokens >= T
+and no other evidence
+=> UNKNOWN
+
+UNKNOWN
+=> NO_OP
+
+Do not weaken this.
+
+==================================================
+3. TEST THE BOUNDARY
+==================================================
+
+Create exact boundary tests:
+
+T - 2
+T - 1
+T
+T + 1
+T + 2
+
+Expected:
+
+below T:
+CACHE_INELIGIBLE
+
+at or above T:
+NOT automatically cache-ineligible
+
+Also test:
+- explicit cached content
+- missing model capability data
+- unknown Gemini model
+- malformed usage data
+
+All must fail conservatively.
+
+==================================================
+4. BUILD A LIVE-BETA SYNTHETIC COHORT
+==================================================
+
+Create synthetic requests whose ORIGINAL provider token count is safely
+below T.
+
+Do not target T - 1.
+
+Leave a safety margin for serialization/provider-tokenization variation.
+
+Suggested target:
+
+<= 85–90% of T
+
+Create duplicate densities:
+
+20%
+30%
+40%
+
+Use:
+- exact duplicates only
+- synthetic non-sensitive content
+- protected numbers
+- negations
+- constraints
+- Unicode
+- structured output where practical
+
+==================================================
+5. ECONOMIC ELIGIBILITY
+==================================================
+
+Run these OFFLINE through the real Beta.2 planner.
+
+For each case verify:
+
+cache = CACHE_INELIGIBLE
+quality = PASS
+latency estimate <= 500 ms
+dedupe execution cost included
+provider gross saving > 0
+modelled net saving > configured threshold
+
+DO NOT lower economic thresholds.
+
+If none are economically worthwhile below the current model's cache
+minimum:
+
+STOP.
+
+Do not weaken policy.
+
+Then evaluate ONE higher-cache-threshold Gemini model already available
+under the same credential, only if official documentation clearly gives
+a larger minimum threshold.
+
+Re-run the minimum accounting-parity calibration for that model before
+using it.
+
+Do not introduce another provider unless this also fails.
+
+==================================================
+6. IMPORTANT TOKEN CHECK
+==================================================
+
+Before any live request, use Gemini's token-count operation where
+available.
+
+The actual request must still satisfy:
+
+provider_counted_original_tokens < documented_cache_minimum
+
+If it does not:
+
+NO_OP / reject from this cohort.
+
+Never rely only on SiriusX's estimate for this gate.
+
+==================================================
+7. PRE-FLIGHT TESTS ONLY
+==================================================
+
+Run targeted tests for:
+
+- cache boundary
+- provider capability lookup
+- economic eligibility
+- quality/integrity
+- latency
+- fallback
+- privacy STOP
+
+Do not run 2,000+ tests yet.
+
+If targeted tests pass, prepare a SMALL live optimization tranche:
+
+maximum 6 requests
+
+Suggested:
+- 2 × 20% duplicates
+- 2 × 30%
+- 2 × 40%
+
+But DO NOT execute them yet.
+
+==================================================
+8. PRE-FLIGHT OUTPUT
+==================================================
+
+Report:
+
+Provider:
+Model:
+Official cache minimum:
+Documentation source:
+
+Synthetic original token target:
+
+20% case:
+- original tokens
+- expected forwarded tokens
+- cache state
+- expected saving
+- expected P95
+
+30% case:
+...
+
+40% case:
+...
+
+Targeted tests:
+Passed:
+Failed:
+
+RC1 changed:
+NO
+
+If at least one case is safely/economically eligible print:
+
+P2 CACHE ELIGIBILITY: PASSED
+TRANCHE 2 OPTIMIZATION PRE-FLIGHT: READY
+
+Then STOP.
+
+Do not make live calls.
+
+If no case is economically eligible:
+
+P2 CACHE ELIGIBILITY: BLOCKED BY ECONOMICS
+
+and explain why.
+
+If documentation does not establish the threshold:
+
+P2 CACHE ELIGIBILITY: BLOCKED BY PROVIDER EVIDENCE
+
+Do not research unrelated improvements.

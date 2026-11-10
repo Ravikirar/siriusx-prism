@@ -1,0 +1,12 @@
+import {aggregate} from './metrics.mjs';
+const fieldLabels={input_tokens_before:'Original tokens',input_tokens_after:'Forwarded tokens',strategy:'Strategy',reason_code:'Reason',model:'Target model',provider_cost_before:'Modelled cost before',provider_cost_after:'Modelled cost after',provider_gross_saving:'Provider gross',execution_cost:'Execution estimate',diagnostic_count_reservations:'Count reservations',modelled_net_saving:'Net (recorded policy)',modelled_net_saving_zero_latency:'Net ($0/s)',added_latency_ms:'Added ms',provider_ttft_ms:'Upstream TTFT ms',cached_input_tokens:'Cached tokens (null=unknown)',quality_status:'Quality',fallback_action:'Fallback'};
+function render(rows,mode){
+ document.querySelector('#mode').textContent=mode;
+ const metrics=aggregate(rows), section=document.querySelector('#summary');section.replaceChildren();
+ for(const [name,value] of Object.entries(metrics).filter(([k])=>!['cohorts','rejected'].includes(k))){const card=document.createElement('article'),label=document.createElement('span'),number=document.createElement('strong');label.textContent=name;number.textContent=value===null?'Unavailable':String(typeof value==='number'?Number(value.toFixed(8)):value);card.append(label,number);section.append(card);}
+ document.querySelector('#cohorts').textContent=JSON.stringify({cohorts:metrics.cohorts,rejected:metrics.rejected});
+ const header=document.createElement('tr');for(const label of Object.values(fieldLabels)){const th=document.createElement('th');th.textContent=label;header.append(th);}document.querySelector('#head').replaceChildren(header);
+ const body=document.querySelector('#rows');body.replaceChildren();for(const row of rows){const tr=document.createElement('tr');for(const key of Object.keys(fieldLabels)){const td=document.createElement('td');td.textContent=row[key]===null?'Unknown':String(row[key]);tr.append(td);}body.append(tr);}
+}
+render([],'MOCK TEST DATA · Empty pre-flight dataset. No live calls.');
+document.querySelector('#connect').addEventListener('submit',async event=>{event.preventDefault();const token=document.querySelector('#token'),client=document.querySelector('#client');const header=`Bearer ${client.value}.${token.value}`;token.value='';try{const response=await fetch('/beta/metadata',{headers:{Authorization:header},cache:'no-store'});if(!response.ok)throw Error();const value=await response.json();render(value.records,value.mode);document.querySelector('#error').textContent='';}catch{document.querySelector('#error').textContent='Could not load authorized metadata.'}});

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SiriusX controlled staging RC1</title><link rel="stylesheet" href="/dashboard.css"><script src="/dashboard.js" defer></script></head>
+<body><main><p class="eyebrow">SIRIUSX • 0.1.0-rc.1 • PRIVATE STAGING</p><h1>Controlled provider validation</h1>
+<aside>Metadata only. Retained: opaque request ID, coarse timestamp, fixed test case label, provider/model, token usage, configured cost estimates, latency, quality status, strategy and error codes. No prompt, response, API key or embeddings. Synthetic corpus is stored separately. No prompt diff inspector.</aside>
+<p id="status" role="status">Loading metadata…</p><section id="metrics" aria-label="Aggregate measurements"></section>
+<p>Provider costs use configurable rates and returned usage, not invoices. NO_OP cache savings are not attributed to the optimizer. Infrastructure overhead remains unpriced. Nonstream TTFT is unavailable.</p>
+<div class="table"><table><thead><tr><th>Case / route</th><th>Strategy / reason</th><th>Model</th><th>Input before / sent</th><th>Cached</th><th>Predicted / observed $</th><th>Prediction error $</th><th>TTFT / total ms</th><th>Quality / fallback</th><th>Cache / error</th></tr></thead><tbody id="requests"></tbody></table></div>
+</main></body></html>

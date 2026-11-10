@@ -1,0 +1,397 @@
+Continue SiriusX Prism Gemini economic calibration.
+
+DO NOT modify frozen RC1.
+DO NOT enable semantic compression.
+DO NOT enable model routing.
+DO NOT make public deployment changes.
+
+CURRENT VERIFIED GEMINI RESULT
+
+- 11 live Gemini generations passed
+- streaming passed
+- Unicode passed
+- quality passed
+- request-body parity passed
+- every input count = 2,584 tokens
+- zero input-token variation
+- 44 tests passed on Windows and Linux
+- 21 additional verification checks passed
+- shared budget = $0.05661 estimated/reserved
+- 109 / 113 attempts used
+- RC1 unchanged
+- no retries
+- optimization still disabled
+
+IMPORTANT
+
+Gemini accounting is now sufficiently repeatable for deterministic
+token-reduction calibration.
+
+Cached-token accounting was not returned, so CACHE ECONOMICS remain
+separately gated.
+
+Do NOT block DEDUPLICATION testing on missing cached-token metadata.
+
+MISSION
+
+Produce the first measured deterministic optimization result using
+DEDUPLICATE only.
+
+==================================================
+1. SEPARATE THREE ECONOMIC METRICS
+==================================================
+
+From now on report three distinct values:
+
+A. PROVIDER GROSS SAVING
+
+baseline provider cost
+-
+optimized provider cost
+
+B. SIRIUSX EXECUTION COST
+
+measured/estimated marginal infrastructure cost of running the
+optimization
+
+C. NET SAVING
+
+provider gross saving
+-
+SiriusX execution cost
+-
+configured latency penalty
+
+Do not conflate them.
+
+If B or latency valuation is not yet defensible, report:
+
+PROVIDER GROSS SAVING: VERIFIED
+NET SAVING: NOT YET VERIFIED
+
+Never invent missing rates.
+
+==================================================
+2. DEDUPLICATION CORPUS
+==================================================
+
+Create synthetic requests containing deliberate exact duplicate context.
+
+Use at least three sizes:
+
+SMALL:
+~5K input tokens
+
+MEDIUM:
+~20K input tokens
+
+LARGE:
+~50K input tokens
+
+Where provider/model limits permit.
+
+Include duplicates comprising approximately:
+
+10%
+25%
+40%
+
+of the context.
+
+Protect:
+
+- system instructions
+- numerical values
+- negations
+- constraints
+- tool definitions
+- unique evidence
+
+Only exact/conservatively provable duplicates may be removed.
+
+==================================================
+3. AVOID CACHE CONTAMINATION
+==================================================
+
+Because cached-token metadata is unavailable:
+
+make every economic trial use a unique synthetic nonce or equivalent
+non-semantic variation outside protected task meaning so provider-side
+implicit caching cannot silently bias the comparison.
+
+The nonce must be present in BOTH baseline and optimized versions.
+
+Do not mutate task semantics.
+
+Alternatively use a provider-supported method that demonstrably prevents
+cache reuse.
+
+Document the method.
+
+==================================================
+4. BASELINE
+==================================================
+
+For each corpus case, run DIRECT Gemini first.
+
+Record:
+
+- Gemini countTokens result
+- provider input tokens
+- output tokens
+- total tokens
+- TTFT
+- total latency
+- exact model
+- configured provider price
+- calculated provider cost
+- quality score/status
+
+==================================================
+5. ENABLE DEDUPLICATE ONLY
+==================================================
+
+In staging only, enable:
+
+DEDUPLICATE
+
+Keep disabled:
+
+CACHE_ALIGN if it changes request structure
+PRUNE_CONTEXT
+NATIVE_COMPACTION
+SEMANTIC_COMPRESSION
+MODEL_ROUTE
+
+Run the corresponding request through SiriusX.
+
+Record:
+
+- original tokens
+- forwarded tokens
+- tokens removed
+- percentage reduction
+- provider input tokens
+- output tokens
+- provider cost
+- SiriusX transformation latency
+- total latency
+- quality result
+- provenance/integrity checks
+
+==================================================
+6. QUALITY GATE
+==================================================
+
+Optimization result is valid only if all existing deterministic checks PASS.
+
+Specifically verify:
+
+- numeric integrity
+- negation integrity
+- constraint integrity
+- tool-chain integrity
+- structured output integrity
+- protected fact integrity
+
+If quality/evaluation FAILS:
+
+discard the economic result.
+
+==================================================
+7. VERIFY PROVIDER GROSS SAVING
+==================================================
+
+For every passing pair calculate:
+
+provider_gross_saving =
+baseline_provider_cost
+-
+optimized_provider_cost
+
+provider_gross_saving_percent =
+provider_gross_saving
+/
+baseline_provider_cost
+* 100
+
+This value may now be called VERIFIED if it derives from repeatable Gemini
+usage and configured provider pricing.
+
+Do not yet call it SiriusX NET SAVING unless infrastructure and latency
+costs are defensible.
+
+==================================================
+8. MEASURE OPTIMIZER RESOURCE USE
+==================================================
+
+Measure the DEDUPLICATE operation itself.
+
+For each run capture:
+
+- wall-clock execution time
+- CPU time
+- peak incremental memory where practical
+- number of context units inspected
+- bytes/tokens processed
+
+Run locally enough times to obtain:
+
+median
+P95
+
+Do not include provider generation time in optimizer compute cost.
+
+==================================================
+9. DEFINE INFRASTRUCTURE COST FROM EVIDENCE
+==================================================
+
+Do not invent an arbitrary infrastructure rate.
+
+Create a configurable staging economic profile.
+
+Derive a conservative marginal compute cost using one of:
+
+A. actual staging machine/cloud hourly cost if known
+
+OR
+
+B. a documented conservative reference compute rate
+
+If B is used, label the resulting NET SAVING as:
+
+MODELLED NET SAVING
+
+not directly observed net saving.
+
+Show the formula.
+
+==================================================
+10. LATENCY PENALTY
+==================================================
+
+The SiriusX planner supports a latency penalty.
+
+Do not invent a dollar value for human latency.
+
+Instead produce sensitivity results for at least:
+
+$0 per added second
+$0.001 per added second
+$0.01 per added second
+$0.10 per added second
+
+or another clearly documented policy range.
+
+Report the break-even latency valuation.
+
+This tells us at what customer valuation the optimization stops being
+economically worthwhile.
+
+==================================================
+11. REPORT TWO LEVELS OF PROOF
+==================================================
+
+LEVEL 1
+
+VERIFIED PROVIDER SAVING
+
+This requires:
+- stable token accounting
+- actual provider requests
+- actual before/after token usage
+- actual configured provider pricing
+- quality PASS
+
+LEVEL 2
+
+VERIFIED / MODELLED NET SAVING
+
+This additionally requires:
+- SiriusX infrastructure cost
+- latency valuation
+
+Never present Level 2 as observed if part of it is modelled.
+
+==================================================
+12. CACHE ECONOMICS REMAIN SEPARATE
+==================================================
+
+Do NOT attempt to infer cache savings from missing cached-token data.
+
+Report:
+
+CACHE ECONOMICS:
+UNVERIFIED FOR GEMINI IN CURRENT TEST CONFIGURATION
+
+This must not prevent deterministic deduplication economics from passing.
+
+==================================================
+13. FIRST ECONOMIC PROOF FORMAT
+==================================================
+
+For the best representative passing case report:
+
+Provider:
+Model:
+Strategy: DEDUPLICATE
+
+Original provider input tokens:
+Optimized provider input tokens:
+Tokens removed:
+Token reduction %:
+
+Baseline provider cost:
+Optimized provider cost:
+VERIFIED PROVIDER GROSS SAVING:
+VERIFIED PROVIDER GROSS SAVING %:
+
+SiriusX transform latency:
+SiriusX CPU time:
+Estimated infrastructure cost:
+
+Latency penalty assumption:
+
+MODELLED NET SAVING:
+MODELLED NET SAVING %:
+
+Break-even SiriusX overhead:
+Break-even latency valuation:
+
+Quality:
+PASS
+
+==================================================
+14. BUDGET
+==================================================
+
+Keep live spend tightly bounded.
+
+Use the existing ledger.
+
+Do not exceed the previously configured overall staging cap.
+
+No automatic retries.
+
+Stop before any request whose reservation would exceed the cap.
+
+==================================================
+15. FINAL RESULT
+==================================================
+
+If deterministic deduplication reduces actual Gemini input usage,
+quality passes, and provider cost decreases:
+
+print:
+
+SIRIUSX PRISM
+GEMINI ACCOUNTING CALIBRATION: PASSED
+DETERMINISTIC DEDUPLICATION: PASSED
+VERIFIED PROVIDER GROSS SAVING: <amount> (<percentage>)
+NET SAVING: <verified/modelled/unverified>
+
+CACHE ECONOMICS: UNVERIFIED
+
+Do not claim cache savings.
+Do not enable semantic compression.
+Do not deploy publicly.

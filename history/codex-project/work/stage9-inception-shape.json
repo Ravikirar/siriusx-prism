@@ -1,0 +1,43 @@
+{
+  "calls": 1,
+  "ledger_after": {
+    "beta_dispatches": 7,
+    "beta_reserved_usd": "0.10192975",
+    "cap_usd": "1.00",
+    "lifetime_reserved_usd": "0.31107948"
+  },
+  "ledger_before": {
+    "beta_dispatches": 6,
+    "beta_reserved_usd": "0.08192975",
+    "cap_usd": "1.00",
+    "lifetime_reserved_usd": "0.29107948"
+  },
+  "previous_128_case": "ATTEMPTED_NOT_REPEATED_METADATA_NOT_RETAINED",
+  "rows": [
+    {
+      "choices_count": 1,
+      "content_type": "NoneType",
+      "finish_reason": "length",
+      "http_status": 200,
+      "latency_ms": 1306.7,
+      "limit": 512,
+      "model_matches": true,
+      "reasoning_content_present": false,
+      "reasoning_content_type": "NoneType",
+      "recognized_message_fields": [
+        "content",
+        "role",
+        "tool_calls"
+      ],
+      "tool_calls_count": null,
+      "unrecognized_message_field_count": 1,
+      "usage": {
+        "completion_tokens": 509,
+        "prompt_tokens": 10,
+        "total_tokens": 519
+      },
+      "visible_content_present": false
+    }
+  ],
+  "status": "DIAGNOSTIC_COMPLETE"
+}

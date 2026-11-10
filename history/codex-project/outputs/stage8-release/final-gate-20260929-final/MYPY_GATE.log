@@ -1,0 +1,4 @@
+outputs\siriusx-beta2\siriusx_beta2_stage7\beta_tranche.py:21: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+outputs\siriusx-beta2\siriusx_beta2_stage7\integrity_snapshot.py:190: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+outputs\siriusx-beta2\siriusx_beta2\cli.py:96: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Success: no issues found in 37 source files

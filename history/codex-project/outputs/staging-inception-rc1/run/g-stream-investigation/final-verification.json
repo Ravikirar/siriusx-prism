@@ -1,0 +1,38 @@
+{
+  "external_tests": {
+    "total": 98,
+    "passed": 98,
+    "failed": 0
+  },
+  "ruff": "PASSED",
+  "offline_frozen_image_proof": {
+    "baseline_checks": 6,
+    "observer_checks": 9,
+    "passed": true,
+    "real_provider_calls": 0,
+    "runtime_execution_timeout_ms": 750,
+    "provider_timeout_seconds": 30,
+    "byte_identity": true,
+    "privacy_and_route_stops_preserved": true,
+    "sealed_callback_methods_replaced": false
+  },
+  "frozen_source_and_release_99_file_inventories": "PASSED",
+  "same_exact_image": true,
+  "original_gateway_restored_running": true,
+  "temporary_observer_stopped": true,
+  "original_ready": true,
+  "original_version": "0.1.0-rc.1",
+  "temporary_trace_endpoint_removed": true,
+  "dashboard_metadata_ready": true,
+  "dashboard_optimizer_tokens_avoided": 0,
+  "dashboard_optimizer_saving_usd": "0",
+  "new_run_sensitive_key_matches": 0,
+  "new_run_raw_unicode_reply_matches": 0,
+  "new_run_lock_absent": true,
+  "attempts": 76,
+  "charged_or_reserved_usd": "0.03223335",
+  "report_sha256": "c306abef81796f28119c0bfb62668f9f185106f264cebb76896d272caaa62910",
+  "automatic_retries": 0,
+  "optimization_enabled": false,
+  "rc1_changed": false
+}

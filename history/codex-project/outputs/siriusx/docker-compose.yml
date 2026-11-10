@@ -1,0 +1,46 @@
+services:
+  siriusx:
+    image: ${SIRIUSX_IMAGE:-siriusx-optimizer:rc1}
+    pull_policy: never
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SIRIUSX_HOST_PORT:-8080}:8080"
+    environment:
+      SIRIUSX_REGISTRY_PATH: /etc/siriusx/registry.json
+      SIRIUSX_ALLOWED_ROUTES: ${SIRIUSX_ALLOWED_ROUTES:-[]}
+      SIRIUSX_PRIVACY_STATUS: ${SIRIUSX_PRIVACY_STATUS:-UNKNOWN}
+      SIRIUSX_TELEMETRY_ENABLED: "false"
+      SIRIUSX_DASHBOARD_ENABLED: ${SIRIUSX_DASHBOARD_ENABLED:-true}
+      SIRIUSX_LOG_LEVEL: ${SIRIUSX_LOG_LEVEL:-INFO}
+      SIRIUSX_WORKER_CONCURRENCY: ${SIRIUSX_WORKER_CONCURRENCY:-2}
+      SIRIUSX_WORKER_WARM_POOL: ${SIRIUSX_WORKER_WARM_POOL:-4}
+      SIRIUSX_QUEUE_DEPTH: ${SIRIUSX_QUEUE_DEPTH:-8}
+      SIRIUSX_EXECUTION_TIMEOUT_MS: ${SIRIUSX_EXECUTION_TIMEOUT_MS:-750}
+      SIRIUSX_ANALYZER_MAX_MS: ${SIRIUSX_ANALYZER_MAX_MS:-1000}
+      SIRIUSX_PLANNER_MAX_MS: ${SIRIUSX_PLANNER_MAX_MS:-500}
+      SIRIUSX_OPTIMIZER_MAX_MS: ${SIRIUSX_OPTIMIZER_MAX_MS:-1000}
+      SIRIUSX_EVALUATOR_MAX_MS: ${SIRIUSX_EVALUATOR_MAX_MS:-1000}
+      SIRIUSX_TOTAL_OPTIMIZATION_MAX_MS: ${SIRIUSX_TOTAL_OPTIMIZATION_MAX_MS:-3000}
+      SIRIUSX_ALLOW_SEMANTIC_COMPRESSION: ${SIRIUSX_ALLOW_SEMANTIC_COMPRESSION:-false}
+      SIRIUSX_ALLOW_MODEL_ROUTING: ${SIRIUSX_ALLOW_MODEL_ROUTING:-false}
+      SIRIUSX_ALLOW_NATIVE_COMPACTION: ${SIRIUSX_ALLOW_NATIVE_COMPACTION:-false}
+      SIRIUSX_ALLOW_CONTEXT_PRUNING: ${SIRIUSX_ALLOW_CONTEXT_PRUNING:-false}
+      SIRIUSX_SHUTDOWN_SECONDS: ${SIRIUSX_SHUTDOWN_SECONDS:-20}
+    volumes:
+      - "${SIRIUSX_REGISTRY_FILE:-./config/example-registry.json}:/etc/siriusx/registry.json:ro"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16777216,uid=10001,gid=10001
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 512m
+    cpus: 1.0
+    stop_grace_period: 35s
+    healthcheck:
+      test: [CMD, python, /opt/siriusx/healthcheck.py]
+      interval: 10s
+      timeout: 3s
+      start_period: 20s
+      retries: 3

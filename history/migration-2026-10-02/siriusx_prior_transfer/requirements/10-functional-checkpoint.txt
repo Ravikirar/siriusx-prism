@@ -1,0 +1,294 @@
+This is the checkpoint we wanted: **SiriusX Prism has now passed live functional staging.** RC1 works against a real provider for non-streaming, streaming, cache behavior, failure handling, and request parity. The remaining problem is not the gateway—it’s that Inception’s usage accounting is too variable to prove the product’s core economic claim.
+
+I would **stop spending more calls on Inception for calibration**. Keep it as a validated functional provider, and move economic validation to a second provider with stable token/usage reporting.
+
+Give Codex this next:
+
+```text
+Continue the SiriusX Prism staging program.
+
+DO NOT MODIFY FROZEN RC1.
+DO NOT enable production deployment.
+DO NOT change planner/privacy/quality/fallback semantics.
+
+CURRENT STATUS
+
+Provider: Inception Labs / mercury-2.5
+
+FUNCTIONAL STAGING: PASSED
+
+Verified:
+- non-stream parity
+- streaming parity
+- request-body parity
+- cache trials
+- quality checks
+- failure behavior
+
+Tests:
+- 1,476 application tests verified
+- 106 staging tests passed on Windows and Linux
+
+Budget:
+- 87 attempts
+- $0.03836 estimated/reserved
+
+RC1 unchanged.
+
+Remaining issue:
+
+ECONOMIC CALIBRATION:
+BLOCKED BY UNRELIABLE PROVIDER ACCOUNTING
+
+MISSION
+
+Do not continue trying to force reliable economics from Inception.
+
+Preserve Inception as a FUNCTIONALLY VALIDATED provider adapter.
+
+Create a SECOND isolated staging profile for economic calibration using another provider with authoritative and repeatable token usage reporting.
+
+==================================================
+1. KEEP RC1 IMMUTABLE
+==================================================
+
+Do not modify 0.1.0-rc.1.
+
+Any runtime defect discovered later must become rc.2.
+
+The new work belongs only to staging harness/configuration unless a real product defect is reproduced.
+
+==================================================
+2. SECOND PROVIDER PROFILE
+==================================================
+
+Prepare a provider profile that supports:
+
+- OpenAI-compatible or native chat API
+- reported input tokens
+- reported output tokens
+- cached-input usage if supported
+- streaming
+- tool calls where supported
+
+Do not hardcode provider secrets.
+
+Use hidden local key entry exactly as with Inception.
+
+==================================================
+3. ACCOUNTING REPEATABILITY FIRST
+==================================================
+
+Before enabling ANY SiriusX optimization:
+
+send the exact same synthetic request DIRECTLY at least 5 times.
+
+Keep all fields identical.
+
+Record:
+
+- input/prompt tokens
+- cached tokens
+- output tokens
+- total tokens
+- model ID
+- latency
+- provider request ID
+- cost if provider exposes it
+
+Calculate:
+
+min
+max
+median
+spread
+percentage variation
+
+PASS accounting repeatability only if usage behavior is sufficiently deterministic and explainable.
+
+==================================================
+4. DIRECT VS SIRIUSX NO_OP
+==================================================
+
+Run the same request:
+
+DIRECT
+SIRIUSX
+DIRECT
+SIRIUSX
+DIRECT
+SIRIUSX
+
+Confirm:
+
+- exact semantic payload parity
+- same model
+- same token accounting semantics
+- expected output behavior
+- streaming parity
+
+NO_OP must not materially change input-token accounting.
+
+==================================================
+5. CALIBRATE COST MODEL
+==================================================
+
+Use actual provider pricing/configuration.
+
+Compare:
+
+SiriusX estimated input tokens
+vs
+provider reported input tokens
+
+SiriusX estimated cost
+vs
+observed/provider-calculated cost
+
+Report absolute and percentage prediction error.
+
+Do not introduce magic correction factors.
+
+==================================================
+6. ENABLE ONLY DETERMINISTIC OPTIMIZATION FIRST
+==================================================
+
+Only after accounting calibration passes:
+
+enable one strategy at a time:
+
+1. DEDUPLICATE
+2. CACHE_ALIGN
+
+Do NOT enable semantic compression yet.
+Do NOT enable model routing yet.
+
+For each strategy compare:
+
+DIRECT baseline
+vs
+SiriusX optimized
+
+Measure:
+
+- input tokens before
+- input tokens after
+- cached tokens
+- output tokens
+- provider cost before
+- provider cost after
+- SiriusX optimization overhead
+- NET SAVING
+- TTFT delta
+- total latency delta
+- quality result
+
+==================================================
+7. FIRST ECONOMIC PROOF
+==================================================
+
+We want one verified result of the form:
+
+Original input:
+Forwarded input:
+Token reduction:
+
+Baseline provider cost:
+Optimized provider cost:
+Optimization overhead:
+NET SAVING:
+NET SAVING %:
+
+Baseline TTFT:
+Optimized TTFT:
+Latency delta:
+
+Quality:
+PASS/FAIL
+
+No marketing claim may be made until this result is measured.
+
+==================================================
+8. KEEP PROVIDERS SEPARATE
+==================================================
+
+Report:
+
+INCEPTION
+Functional staging: PASSED
+Economic calibration: UNRELIABLE ACCOUNTING
+
+SECOND PROVIDER
+Functional parity:
+Accounting calibration:
+Economic optimization:
+
+Do not treat Inception accounting variance as a SiriusX failure.
+
+==================================================
+9. STOP CONDITIONS
+==================================================
+
+STOP if:
+
+- direct accounting itself is inconsistent
+- SiriusX NO_OP changes usage unexpectedly
+- request payload parity fails
+- quality regresses
+- optimization produces negative net value
+- privacy/fallback invariant fails
+
+Do not tune around failures.
+
+==================================================
+10. FINAL REPORT
+==================================================
+
+Create:
+
+ECONOMIC_CALIBRATION_REPORT.md
+
+Report:
+
+Provider:
+Model:
+Direct repetitions:
+Usage variability:
+SiriusX NO_OP parity:
+Cost-model error:
+Optimization strategy:
+Baseline tokens:
+Optimized tokens:
+Baseline cost:
+Optimized cost:
+Optimization overhead:
+Net saving:
+Net saving percentage:
+Latency delta:
+Quality result:
+
+If successful print:
+
+SIRIUSX PRISM
+FUNCTIONAL STAGING: PASSED
+ECONOMIC CALIBRATION: PASSED
+FIRST VERIFIED NET SAVING: <value>
+
+Do NOT deploy publicly.
+```
+
+### Where we are now
+
+I’d consider the project roughly here:
+
+**Prototype:** ✅ complete
+**Security-cleared RC1:** ✅ complete
+**Real-provider functional validation:** ✅ complete
+**Economic proof:** ⏳ next
+**First optimized real request:** ⏳ immediately after
+**Private beta/staging deployment:** after that
+**Production:** later
+
+The next milestone is the important commercial one: **the first verified `$X → $Y` API request where SiriusX Prism actually saves money without degrading the result.**
+
+Once we get that one number, the product stops being merely “technically impressive” and starts becoming something we can demonstrate to customers.

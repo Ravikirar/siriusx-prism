@@ -1,0 +1,8 @@
+{
+  "outputs/siriusx-optimized-beta-preflight/live-run/observer/run/operations.json": "f1f61cf7f057d2ee3e6c8a41c9facd2fba5ce884dcc10f3e6c6a9672ff4f9fa9",
+  "outputs/siriusx-optimized-beta-resume/run/state.json": "4898140c314ea22cbaa5481537bedd873cbaaad918ec882565f5d4fdc79b5675",
+  "outputs/siriusx-optimized-beta-resume/run/observer/run/operations.json": "c91c5b4bec5b2ed38f6447cafa16a846e22971f0e38d6a36c674cdc62a16ecaa",
+  "outputs/siriusx-optimized-beta-resume/run/diagnostics.json": "cddfeef7f5c5771c45232baa58f94ac33812364fdeccf4e16835b5b7fabb2a22",
+  "outputs/siriusx-optimized-beta-resume/run/budget.json": "ec3d6461140fce1c21ddbca187fc3f4ee605d304596a69cad93365da230f15bf",
+  "outputs/siriusx-optimized-beta-resume/run/summary.json": "9fe7a904f5a2f4e39ed2a00e83459604f0afd19df8c3c2a1b438cab825075885"
+}

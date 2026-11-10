@@ -1,0 +1,26 @@
+$ErrorActionPreference = 'Stop'
+$taskStagingRoot = $PSScriptRoot
+$taskWorkspaceRoot = Split-Path (Split-Path $taskStagingRoot -Parent) -Parent
+$taskPython = Join-Path $taskWorkspaceRoot 'work\rc1-final-wheel\Scripts\python.exe'
+$taskReady = $false
+try { $taskReady = (Invoke-RestMethod 'http://127.0.0.1:8181/health/ready' -TimeoutSec 2).status -eq 'ready' } catch {}
+if (-not $taskReady) {
+    if ($taskStagingRoot -notmatch '^[A-Za-z]:\\') { throw 'LOCAL_STAGING_PATH_REQUIRED' }
+    $taskLinuxRoot = '/mnt/' + $taskStagingRoot.Substring(0,1).ToLowerInvariant() + $taskStagingRoot.Substring(2).Replace('\','/')
+    $taskWslArgs = '-u root -- /usr/bin/python3 "' + $taskLinuxRoot + '/keep-staging-alive.py"'
+    $taskHostProcess = Start-Process -FilePath 'wsl.exe' -ArgumentList $taskWslArgs -WindowStyle Hidden -PassThru
+    $taskDeadline = (Get-Date).AddSeconds(30)
+    do {
+        Start-Sleep -Milliseconds 250
+        try { $taskReady = (Invoke-RestMethod 'http://127.0.0.1:8181/health/ready' -TimeoutSec 2).status -eq 'ready' } catch {}
+    } until ($taskReady -or (Get-Date) -ge $taskDeadline)
+    if (-not $taskReady) { throw 'STAGING_GATEWAY_NOT_READY' }
+}
+$taskDashboardReady = $false
+try { $taskDashboardReady = (Invoke-WebRequest 'http://127.0.0.1:8182/metrics.json' -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200 } catch {}
+if (-not $taskDashboardReady) {
+    $taskDashboardArgs = '-B "' + (Join-Path $taskStagingRoot 'dashboard.py') + '"'
+    $taskDashboardProcess = Start-Process -FilePath $taskPython -ArgumentList $taskDashboardArgs -WorkingDirectory $taskStagingRoot -WindowStyle Hidden -PassThru
+}
+Write-Host 'Controlled gateway ready: http://127.0.0.1:8181/health/ready'
+Write-Host 'Metadata dashboard: http://127.0.0.1:8182/'

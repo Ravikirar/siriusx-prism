@@ -1,0 +1,103 @@
+outputs\siriusx-beta2\siriusx_beta2\protocol.py:106: error: Incompatible types in assignment (expression has type "bytes", variable has type "bytearray")  [assignment]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:32: error: Need type annotation for "recent"  [var-annotated]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:156: error: Item "None" of "Any | None" has no attribute "get"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:157: error: Item "None" of "Any | None" has no attribute "get"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:158: error: Item "None" of "Any | None" has no attribute "get"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:159: error: Item "None" of "Any | None" has no attribute "get"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:160: error: Item "None" of "Any | None" has no attribute "get"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:161: error: Item "None" of "Any | None" has no attribute "get"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:162: error: Item "None" of "Any | None" has no attribute "get"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:164: error: Value of type "Any | None" is not indexable  [index]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:165: error: Value of type "Any | None" is not indexable  [index]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:167: error: Item "None" of "Any | None" has no attribute "get"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:168: error: Item "None" of "Any | None" has no attribute "get"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:171: error: Item "None" of "Any | None" has no attribute "get"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:173: error: Value of type "Any | None" is not indexable  [index]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:174: error: Item "None" of "Any | None" has no attribute "get"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:176: error: Value of type "Any | None" is not indexable  [index]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:197: error: Value of type "Any | None" is not indexable  [index]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:198: error: Value of type "Any | None" is not indexable  [index]
+outputs\siriusx-optimized-beta-preflight\beta_tranche.py:199: error: Value of type "Any | None" is not indexable  [index]
+outputs\siriusx-beta2-integrity-remediation\integrity_snapshot.py:191: error: Need type annotation for "available"  [var-annotated]
+outputs\siriusx-beta2\siriusx_beta2\kdf.py:13: error: Cannot assign multiple types to name "Scrypt" without an explicit "type[...]" annotation  [misc]
+outputs\siriusx-beta2\siriusx_beta2\kdf.py:13: error: Incompatible types in assignment (expression has type "None", variable has type "type[Scrypt]")  [assignment]
+outputs\siriusx-beta2\siriusx_beta2\kdf.py:14: error: Incompatible types in assignment (expression has type "None", variable has type Module)  [assignment]
+outputs\siriusx-optimized-beta-preflight\live_run.py:243: error: Need type annotation for "state"  [var-annotated]
+outputs\siriusx-optimized-beta-preflight\live_run.py:246: error: Need type annotation for "operations" (hint: "operations: list[<type>] = ...")  [var-annotated]
+outputs\siriusx-optimized-beta-preflight\live_run.py:247: error: Need type annotation for "diagnostics" (hint: "diagnostics: list[<type>] = ...")  [var-annotated]
+outputs\siriusx-optimized-beta-preflight\live_run.py:308: error: Item "int" of "int | list[Any] | str | None" has no attribute "append"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\live_run.py:308: error: Item "str" of "int | list[Any] | str | None" has no attribute "append"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\live_run.py:308: error: Item "None" of "int | list[Any] | str | None" has no attribute "append"  [union-attr]
+outputs\siriusx-optimized-beta-preflight\live_run.py:312: error: No overload variant of "__add__" of "list" matches argument type "int"  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:312: note: Possible overload variants:
+outputs\siriusx-optimized-beta-preflight\live_run.py:312: note:     def __add__(self, list[Any], /) -> list[Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:312: note:     def [_S] __add__(self, list[_S], /) -> list[_S | Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:312: error: Unsupported operand types for + ("None" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:312: note: Left operand is of type "int | list[Any] | str | None"
+outputs\siriusx-optimized-beta-preflight\live_run.py:312: error: Unsupported operand types for + ("str" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:322: error: No overload variant of "__add__" of "list" matches argument type "int"  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:322: note: Possible overload variants:
+outputs\siriusx-optimized-beta-preflight\live_run.py:322: note:     def __add__(self, list[Any], /) -> list[Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:322: note:     def [_S] __add__(self, list[_S], /) -> list[_S | Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:322: error: Unsupported operand types for + ("None" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:322: note: Left operand is of type "int | list[Any] | str | None"
+outputs\siriusx-optimized-beta-preflight\live_run.py:322: error: Unsupported operand types for + ("str" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:344: error: Unsupported operand types for - ("float" and "None")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:344: note: Right operand is of type "float | None"
+outputs\siriusx-optimized-beta-preflight\live_run.py:352: error: No overload variant of "__add__" of "list" matches argument type "int"  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:352: note: Possible overload variants:
+outputs\siriusx-optimized-beta-preflight\live_run.py:352: note:     def __add__(self, list[Any], /) -> list[Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:352: note:     def [_S] __add__(self, list[_S], /) -> list[_S | Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:352: error: Unsupported operand types for + ("None" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:352: note: Left operand is of type "int | list[Any] | str | None"
+outputs\siriusx-optimized-beta-preflight\live_run.py:352: error: Unsupported operand types for + ("str" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:354: error: No overload variant of "__add__" of "list" matches argument type "int"  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:354: note: Possible overload variants:
+outputs\siriusx-optimized-beta-preflight\live_run.py:354: note:     def __add__(self, list[Any], /) -> list[Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:354: note:     def [_S] __add__(self, list[_S], /) -> list[_S | Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:354: error: Unsupported operand types for + ("None" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:354: note: Left operand is of type "int | list[Any] | str | None"
+outputs\siriusx-optimized-beta-preflight\live_run.py:354: error: Unsupported operand types for + ("str" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:355: error: No overload variant of "__add__" of "list" matches argument type "int"  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:355: note: Possible overload variants:
+outputs\siriusx-optimized-beta-preflight\live_run.py:355: note:     def __add__(self, list[Any], /) -> list[Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:355: note:     def [_S] __add__(self, list[_S], /) -> list[_S | Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:355: error: Unsupported operand types for + ("None" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:355: note: Left operand is of type "int | list[Any] | str | None"
+outputs\siriusx-optimized-beta-preflight\live_run.py:355: error: Unsupported operand types for + ("str" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:364: error: No overload variant of "__add__" of "list" matches argument type "int"  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:364: note: Possible overload variants:
+outputs\siriusx-optimized-beta-preflight\live_run.py:364: note:     def __add__(self, list[Any], /) -> list[Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:364: note:     def [_S] __add__(self, list[_S], /) -> list[_S | Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:364: error: Unsupported operand types for + ("None" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:364: note: Left operand is of type "int | list[Any] | str | None"
+outputs\siriusx-optimized-beta-preflight\live_run.py:364: error: Unsupported operand types for + ("str" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:389: error: No overload variant of "__add__" of "list" matches argument type "int"  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:389: note: Possible overload variants:
+outputs\siriusx-optimized-beta-preflight\live_run.py:389: note:     def __add__(self, list[Any], /) -> list[Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:389: note:     def [_S] __add__(self, list[_S], /) -> list[_S | Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:389: error: Unsupported operand types for + ("None" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:389: note: Left operand is of type "int | list[Any] | str | None"
+outputs\siriusx-optimized-beta-preflight\live_run.py:389: error: Unsupported operand types for + ("str" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:410: error: No overload variant of "__add__" of "list" matches argument type "int"  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:410: note: Possible overload variants:
+outputs\siriusx-optimized-beta-preflight\live_run.py:410: note:     def __add__(self, list[Any], /) -> list[Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:410: note:     def [_S] __add__(self, list[_S], /) -> list[_S | Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:410: error: Unsupported operand types for + ("None" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:410: note: Left operand is of type "int | list[Any] | str | None"
+outputs\siriusx-optimized-beta-preflight\live_run.py:410: error: Unsupported operand types for + ("str" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:411: error: No overload variant of "__add__" of "list" matches argument type "int"  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:411: note: Possible overload variants:
+outputs\siriusx-optimized-beta-preflight\live_run.py:411: note:     def __add__(self, list[Any], /) -> list[Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:411: note:     def [_S] __add__(self, list[_S], /) -> list[_S | Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:411: error: Unsupported operand types for + ("None" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:411: note: Left operand is of type "int | list[Any] | str | None"
+outputs\siriusx-optimized-beta-preflight\live_run.py:411: error: Unsupported operand types for + ("str" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:412: error: No overload variant of "__add__" of "list" matches argument type "int"  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:412: note: Possible overload variants:
+outputs\siriusx-optimized-beta-preflight\live_run.py:412: note:     def __add__(self, list[Any], /) -> list[Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:412: note:     def [_S] __add__(self, list[_S], /) -> list[_S | Any]
+outputs\siriusx-optimized-beta-preflight\live_run.py:412: error: Unsupported operand types for + ("None" and "int")  [operator]
+outputs\siriusx-optimized-beta-preflight\live_run.py:412: note: Left operand is of type "int | list[Any] | str | None"
+outputs\siriusx-optimized-beta-preflight\live_run.py:412: error: Unsupported operand types for + ("str" and "int")  [operator]
+Found 61 errors in 5 files (checked 20 source files)

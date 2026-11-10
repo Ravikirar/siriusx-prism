@@ -1,0 +1,13 @@
+FROM sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe
+LABEL org.opencontainers.image.title="SiriusX Prism controlled private beta" \
+      org.opencontainers.image.version="0.1.0-beta.1" \
+      io.siriusx.core-version="0.1.0-rc.1"
+COPY --chown=10001:10001 siriusx_beta /opt/beta/siriusx_beta
+COPY --chown=10001:10001 beta_dashboard /opt/beta/beta_dashboard
+COPY --chown=10001:10001 PARENT_LEDGER_PIN.json /opt/beta/PARENT_LEDGER_PIN.json
+ENV PYTHONPATH=/opt/beta PYTHONDONTWRITEBYTECODE=1 SIRIUSX_BETA_CONTAINER=true
+WORKDIR /opt/beta
+USER 10001:10001
+EXPOSE 8191
+HEALTHCHECK NONE
+CMD ["python", "-m", "siriusx_beta.cli", "serve", "--state", "/var/lib/siriusx"]

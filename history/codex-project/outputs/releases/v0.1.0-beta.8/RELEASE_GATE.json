@@ -1,0 +1,9 @@
+{
+  "beta7_source_unchanged": true,
+  "packaged_source_match": true,
+  "packaged_wheel": "siriusx_prism_beta8_overlay-0.1.0b8-py3-none-any.whl",
+  "provider_calls_during_release_gate": 0,
+  "ready": true,
+  "secret_scan": "PASS",
+  "version": "0.1.0-beta.8"
+}

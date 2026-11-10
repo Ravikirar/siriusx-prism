@@ -1,0 +1,25 @@
+{
+  "source": "TEST_DATA",
+  "live_provider_calls": 0,
+  "samples": 1,
+  "strategy": "DEDUPLICATE",
+  "quality": "PASS",
+  "transform_ms": 5.539099918678403,
+  "optimization_ms": 77.03040004707873,
+  "gate": "PASS",
+  "worker_stats": {
+    "inflight": 0,
+    "queued": 0,
+    "spawned": 3,
+    "reaped": 1,
+    "terminated": 0,
+    "started": 1,
+    "callbacks_started": 0,
+    "closed": false,
+    "live_worker_pids": [],
+    "idle_worker_pids": [
+      1684
+    ],
+    "warming": 1
+  }
+}

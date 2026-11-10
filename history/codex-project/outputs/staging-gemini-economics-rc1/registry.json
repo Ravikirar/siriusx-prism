@@ -1,0 +1,8 @@
+{
+  "description": "External synthetic Gemini calibration only. Configurable paid-tier snapshot, not account billing. Cache eligibility threshold conservatively set to profile input ceiling because no model-specific threshold is assumed; native observed cached counts still priced. No credentials.",
+  "providers": [{
+    "pricing": {"provider": "GEMINI", "model": "gemini-3.1-flash-lite", "input_cost_per_million": "0.25", "cached_input_cost_per_million": "0.025", "output_cost_per_million": "1.50"},
+    "capabilities": {"provider": "GEMINI", "model": "gemini-3.1-flash-lite", "supports_prompt_cache": true, "supports_native_compaction": false, "supports_streaming": true, "supports_tools": false, "supports_vision": false, "context_window": 24576, "cache_minimum_tokens": 24576, "cache_requires_exact_prefix": true},
+    "route": {"provider": "GEMINI", "model": "gemini-3.1-flash-lite", "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent"}
+  }]
+}

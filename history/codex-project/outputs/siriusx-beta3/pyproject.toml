@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools==82.0.1", "wheel==0.46.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "siriusx-prism-beta3-overlay"
+version = "0.1.0b3"
+description = "Owner-only local SiriusX Prism gateway overlay"
+requires-python = ">=3.12"
+dependencies = ["siriusx-prism-beta2-overlay==0.1.0b2", "siriusx-optimizer==0.1.0rc1", "fastapi>=0.115,<1", "httpx>=0.28,<1", "uvicorn>=0.34,<1", "cryptography==50.0.1"]
+
+[project.scripts]
+siriusx-prism-owner = "siriusx_beta3.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["siriusx_beta3*"]
+
+[tool.setuptools.package-data]
+siriusx_beta3 = ["dashboard/*.html", "dashboard/*.mjs", "dashboard/*.css"]

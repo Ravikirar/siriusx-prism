@@ -1,0 +1,21 @@
+{
+  "base_version": "0.1.0-beta.6",
+  "beta6_source_unchanged": true,
+  "kind": "OWNER_UPSTREAM_PHASE_TIMEOUT_PRIVATE_BETA",
+  "provider_calls_during_release_gate": 0,
+  "source_sha256": {
+    "README.md": "160f9782c9bb1ca2644e056fc5fa9867e93567cbe18a5ebed4c8e863c66518ba",
+    "packaged_smoke.py": "5f98600ddc2ea3e0b0dc6afd8b7e95dc2d62b776cc9dc90d4e00fbecc05540c4",
+    "pyproject.toml": "eda620e65237f71543f72747745746627d2a03a26aa9464bc5fe26c8b17d5637",
+    "release_gate.py": "90808cc370659fc6a476651dabdad86e394bde27ae42e954c376094c127adb8d",
+    "siriusx_beta7/__init__.py": "d763a5246468c6d9d07fa09a23cf14deb458ff6fbf37454a0ba0b9419e8a8b6e",
+    "siriusx_beta7/app.py": "bfa15fdeb8dc67a7e9c8ac6c357bcb42edafcd7b8a9bd9dee1ca9033f94f01af",
+    "siriusx_beta7/deadlines.py": "555fee8577d0acacce6b2c342a36f68cca49794c969bc8408fa61fd14b105be5",
+    "siriusx_beta7/http.py": "4e48e2cfb152f214c21cbbed61eeb63c765e5beb0289bde0001b0bbfcb011f94",
+    "siriusx_beta7/providers.py": "6fe3c16755be1876a989e3b551675e00bcbd90bde235757005dc033d56a6cb1d",
+    "siriusx_beta7/service.py": "4d5bdc214b5b9cbe43a1c05a8af1b72254c133c5aa00dea94d6ad6c5a0e138f4",
+    "tests/test_owner_deadlines.py": "f98f14bdae7bc869e259aa410e59cc7fc599987e591b85e6327a235a0ef4eab2"
+  },
+  "version": "0.1.0-beta.7",
+  "wheel_sha256": "8a69702d1a88f5c69fccf333a7a7ebce5b35de6e1a0d24aa923dce339ec504e6"
+}

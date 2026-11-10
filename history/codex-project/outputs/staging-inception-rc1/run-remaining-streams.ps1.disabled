@@ -1,0 +1,13 @@
+$ErrorActionPreference = 'Stop'
+$taskStagingRoot = $PSScriptRoot
+$taskWorkspaceRoot = Split-Path (Split-Path $taskStagingRoot -Parent) -Parent
+$taskPython = Join-Path $taskWorkspaceRoot 'work\rc1-final-wheel\Scripts\python.exe'
+& $taskPython -B (Join-Path $taskStagingRoot 'checkpoint_investigation.py') --check --stream-continuation
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& (Join-Path $taskStagingRoot 'start-services.ps1')
+Write-Host 'MANUAL continuation after the external stream-parser correction.'
+Write-Host 'DIRECT streaming A is attempted once, followed by unfinished stream/cache calls only if it passes.'
+Write-Host 'No F or other successful call is repeated. The failed reservation remains charged.'
+Write-Host 'All remaining observations use 30 seconds. No automatic retries. Optimization remains disabled.'
+& $taskPython -B (Join-Path $taskStagingRoot 'checkpoint_investigation.py') --stream-continuation
+exit $LASTEXITCODE

@@ -1,0 +1,28 @@
+{
+  "beta4_unchanged": true,
+  "dist_sha256": {
+    "siriusx_prism_beta5_overlay-0.1.0b5-py3-none-any.whl": "f1983f1af0c412cc5459e9a4f29fab62f8602b60e638102c603d0e40ba5e3fd2",
+    "siriusx_prism_beta5_overlay-0.1.0b5.tar.gz": "4d5fcb62bc7c1f35afee4fd1be9f1167fb9512515343ad822dfa55fe1c06e109"
+  },
+  "gate_result_sha256": "22fe41130fc16e3dbdd64d31409ead02b39f83b355d607f7b1004f73cd48a10a",
+  "kind": "FREE_PRIVATE_BETA_NOT_DEPLOYED",
+  "provider_calls": 0,
+  "source_sha256": {
+    "README.md": "a3d30842b7846c5579cf3666b25afa01d691fd794006ed2a38f4dbb7e0f45ec5",
+    "packaged_smoke.py": "cf55221a58c2b491874b32b5d474d9c2be8d08046a2558fef1cf07299a790064",
+    "pyproject.toml": "3b1eb4973d111a5e9dd8bdf7158799759d4331033610993060c2994b0a04ac27",
+    "release_gate.py": "55b2f43862eda98a9c8d129eed32d396838c681b94262bba3cd7e86f8dd574fd",
+    "siriusx_beta5/__init__.py": "23f260c112342b225b750d9cef200be5b5457f71598a340fbc9740c354344c5d",
+    "siriusx_beta5/app.py": "b1145fca02918891b0280da55fd0959123bca2bb19c07c2ae6cf5bcadb7e00e1",
+    "siriusx_beta5/dashboard/admin.html": "b7c6ded70209c0cc0b19449e5f6865bfa7df66def1bbbc4551f6ccb4710b8cb5",
+    "siriusx_beta5/dashboard/admin.mjs": "21f53075b74ac01e22efabdcc57ebb2908eda116c86475cb22aa175d5f54e858",
+    "siriusx_beta5/dashboard/app.mjs": "d16ec9b80e31c307b5ce166e1e11927489ddb63768825085f1e7de7d540b0feb",
+    "siriusx_beta5/dashboard/index.html": "d1cf779df38cbbb70bcf751375dfc8f3dc0a838574f6bef7ab7886929d98a525",
+    "siriusx_beta5/dashboard/styles.css": "3c08fa072aff6a44e8519a5c7f4f8a6f5490be7ae14739db7ce1042cf33b33ca",
+    "siriusx_beta5/ledger.py": "db4a80612895d0f089844e7b49dbd96a9cc608daaf6f8a4e02af8a4e59411252",
+    "siriusx_beta5/service.py": "a554e2413abf1223e7fb7eb5620c4a55a308b57c10aa6b63d12e6683d65c2833",
+    "tests/dashboard.test.mjs": "90ee90c168e5f768b7dca30be31f510da090255bd4a5aa97c049b663d834851c",
+    "tests/test_free_beta.py": "0d9e7db577777beb9f60e4cd08c699416b47059a061e2ca689698912797b876a"
+  },
+  "version": "0.1.0-beta.5"
+}

@@ -1,0 +1,8 @@
+{
+  "description": "SECOND PROVIDER STAGING ONLY. Configurable standard-text documentation snapshot checked 2026-09-27; confirm account pricing. No credentials.",
+  "providers": [{
+    "pricing": {"provider": "OPENAI", "model": "gpt-4.1-mini-2025-04-14", "input_cost_per_million": "0.40", "cached_input_cost_per_million": "0.10", "output_cost_per_million": "1.60"},
+    "capabilities": {"provider": "OPENAI", "model": "gpt-4.1-mini-2025-04-14", "supports_prompt_cache": true, "supports_native_compaction": false, "supports_streaming": true, "supports_tools": true, "supports_vision": false, "context_window": 16384, "cache_minimum_tokens": 1024, "cache_requires_exact_prefix": true},
+    "route": {"provider": "OPENAI", "model": "gpt-4.1-mini-2025-04-14", "endpoint": "https://api.openai.com/v1/chat/completions"}
+  }]
+}

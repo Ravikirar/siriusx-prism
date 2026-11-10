@@ -1,0 +1,239 @@
+{
+  "memory": [
+    {
+      "job": {
+        "cohort": "MAXIMUM",
+        "layout": "INTERLEAVED",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "quality": "PASS",
+      "input_bytes": 325000,
+      "mock_input_tokens": 65000,
+      "python_peak_bytes": 3411778,
+      "python_remaining_bytes": 199489,
+      "diagnostic_elapsed_ms": 957.5796000426635,
+      "timing_is_qualification": false,
+      "500_ms_execution_guard_retained": true,
+      "instrumented_execution_success": true,
+      "instrumented_execution_reason": "COMPLETED",
+      "independent_projection_used_for_semantic_check_only": false,
+      "stable_prefix_tools_unicode_preserved": true,
+      "network_calls": 0
+    },
+    {
+      "job": {
+        "cohort": "MAXIMUM",
+        "layout": "TAIL",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "quality": "PASS",
+      "input_bytes": 325000,
+      "mock_input_tokens": 65000,
+      "python_peak_bytes": 3403208,
+      "python_remaining_bytes": 190966,
+      "diagnostic_elapsed_ms": 1018.6351999873295,
+      "timing_is_qualification": false,
+      "500_ms_execution_guard_retained": true,
+      "instrumented_execution_success": true,
+      "instrumented_execution_reason": "COMPLETED",
+      "independent_projection_used_for_semantic_check_only": false,
+      "stable_prefix_tools_unicode_preserved": true,
+      "network_calls": 0
+    },
+    {
+      "job": {
+        "cohort": "MAXIMUM",
+        "layout": "REVERSED",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "quality": "PASS",
+      "input_bytes": 325000,
+      "mock_input_tokens": 65000,
+      "python_peak_bytes": 3403368,
+      "python_remaining_bytes": 191076,
+      "diagnostic_elapsed_ms": 1392.8509000688791,
+      "timing_is_qualification": false,
+      "500_ms_execution_guard_retained": true,
+      "instrumented_execution_success": true,
+      "instrumented_execution_reason": "COMPLETED",
+      "independent_projection_used_for_semantic_check_only": false,
+      "stable_prefix_tools_unicode_preserved": true,
+      "network_calls": 0
+    },
+    {
+      "job": {
+        "cohort": "MAXIMUM",
+        "layout": "REPETITIVE",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "quality": "PASS",
+      "input_bytes": 325000,
+      "mock_input_tokens": 65000,
+      "python_peak_bytes": 273680,
+      "python_remaining_bytes": 49706,
+      "diagnostic_elapsed_ms": 872.6083999499679,
+      "timing_is_qualification": false,
+      "500_ms_execution_guard_retained": true,
+      "instrumented_execution_success": true,
+      "instrumented_execution_reason": "COMPLETED",
+      "independent_projection_used_for_semantic_check_only": false,
+      "stable_prefix_tools_unicode_preserved": true,
+      "network_calls": 0
+    },
+    {
+      "job": {
+        "cohort": "MAXIMUM",
+        "layout": "UNICODE",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "quality": "PASS",
+      "input_bytes": 325000,
+      "mock_input_tokens": 65000,
+      "python_peak_bytes": 3738609,
+      "python_remaining_bytes": 188319,
+      "diagnostic_elapsed_ms": 2072.9949000524357,
+      "timing_is_qualification": false,
+      "500_ms_execution_guard_retained": true,
+      "instrumented_execution_success": false,
+      "instrumented_execution_reason": "LATENCY_BUDGET_EXCEEDED",
+      "independent_projection_used_for_semantic_check_only": true,
+      "stable_prefix_tools_unicode_preserved": true,
+      "network_calls": 0
+    }
+  ],
+  "event_loop": [
+    {
+      "job": {
+        "cohort": "VERY_LARGE",
+        "layout": "INTERLEAVED",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "outcome": "NO_OP_DEADLINE",
+      "elapsed_ms": 795.4380000010133,
+      "cancel_drain_ms": null,
+      "cancel_schedule_delay_ms": null,
+      "cancel_end_to_end_ms": null,
+      "heartbeat_gap_ms": {
+        "median": 31.62609995342791,
+        "p90": 47.35220002476126,
+        "p95": 47.70520003512502,
+        "p99": 62.038499978370965
+      },
+      "maximum_heartbeat_gap_ms": 62.038499978370965,
+      "active_after": 0,
+      "network_calls": 0
+    },
+    {
+      "job": {
+        "cohort": "VERY_LARGE",
+        "layout": "INTERLEAVED",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "outcome": "CANCELLED_DRAINED",
+      "elapsed_ms": 89.77510000113398,
+      "cancel_drain_ms": 55.08019996341318,
+      "cancel_schedule_delay_ms": 9.6949000377208,
+      "cancel_end_to_end_ms": 64.77510000113398,
+      "heartbeat_gap_ms": {
+        "median": 23.465000092983246,
+        "p90": 34.55240000039339,
+        "p95": 34.55240000039339,
+        "p99": 34.55240000039339
+      },
+      "maximum_heartbeat_gap_ms": 34.55240000039339,
+      "active_after": 0,
+      "network_calls": 0
+    },
+    {
+      "job": {
+        "cohort": "VERY_LARGE",
+        "layout": "REPETITIVE",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "outcome": "PASS",
+      "elapsed_ms": 239.15409995242953,
+      "cancel_drain_ms": null,
+      "cancel_schedule_delay_ms": null,
+      "cancel_end_to_end_ms": null,
+      "heartbeat_gap_ms": {
+        "median": 30.727899982593954,
+        "p90": 31.724700005725026,
+        "p95": 31.891199992969632,
+        "p99": 31.891199992969632
+      },
+      "maximum_heartbeat_gap_ms": 31.891199992969632,
+      "active_after": 0,
+      "network_calls": 0
+    },
+    {
+      "job": {
+        "cohort": "VERY_LARGE",
+        "layout": "REPETITIVE",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "outcome": "CANCELLED_DRAINED",
+      "elapsed_ms": 71.86240004375577,
+      "cancel_drain_ms": 37.83869999460876,
+      "cancel_schedule_delay_ms": 9.02370004914701,
+      "cancel_end_to_end_ms": 46.86240004375577,
+      "heartbeat_gap_ms": {
+        "median": 7.231900002807379,
+        "p90": 33.90270005911589,
+        "p95": 33.90270005911589,
+        "p99": 33.90270005911589
+      },
+      "maximum_heartbeat_gap_ms": 33.90270005911589,
+      "active_after": 0,
+      "network_calls": 0
+    },
+    {
+      "job": {
+        "cohort": "VERY_LARGE",
+        "layout": "UNICODE",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "outcome": "NO_OP_DEADLINE",
+      "elapsed_ms": 910.4985999874771,
+      "cancel_drain_ms": null,
+      "cancel_schedule_delay_ms": null,
+      "cancel_end_to_end_ms": null,
+      "heartbeat_gap_ms": {
+        "median": 31.64150007069111,
+        "p90": 36.544299917295575,
+        "p95": 47.53310000523925,
+        "p99": 70.00899990089238
+      },
+      "maximum_heartbeat_gap_ms": 70.00899990089238,
+      "active_after": 0,
+      "network_calls": 0
+    },
+    {
+      "job": {
+        "cohort": "VERY_LARGE",
+        "layout": "UNICODE",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "outcome": "CANCELLED_DRAINED",
+      "elapsed_ms": 23.3397000702098,
+      "cancel_drain_ms": 9.791000047698617,
+      "cancel_schedule_delay_ms": -11.451299977488816,
+      "cancel_end_to_end_ms": -1.6602999297901988,
+      "heartbeat_gap_ms": {
+        "median": 0.07539999205619097,
+        "p90": 13.459699926897883,
+        "p95": 13.459699926897883,
+        "p99": 13.459699926897883
+      },
+      "maximum_heartbeat_gap_ms": 13.459699926897883,
+      "active_after": 0,
+      "network_calls": 0
+    }
+  ],
+  "malformed_refused": 500,
+  "network_calls": 0,
+  "raw_content_recorded": false,
+  "cooperative_threads_not_hard_preemptible": true,
+  "general_in_process_path_approved": false,
+  "process_isolation_retained": true,
+  "network_guard_scope": "OWNED_OPERATIONS_AFTER_WINDOWS_ASYNCIO_SELF_PIPE_CREATION"
+}

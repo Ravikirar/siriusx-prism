@@ -1,0 +1,467 @@
+Continue the existing SiriusX Context Optimizer repository.
+
+This is FINAL P1 REMEDIATION.
+
+DO NOT package.
+DO NOT deploy.
+DO NOT add product features.
+DO NOT weaken, remove, skip, xfail, or rewrite existing regression tests merely to make them pass.
+
+CURRENT VERIFIED STATUS
+
+- 1,427 tests passed
+- 0 failed
+- Browser checks passed
+- Type checks passed
+- Lint passed
+- No isolated-worker leaks reproduced
+- P0: 0
+- P1: 1
+
+REMAINING P1 BLOCKER
+
+Legacy custom callbacks bypass supervised process isolation and can permanently consume preparation/worker threads.
+
+This means there is still an execution path through which user/plugin-supplied synchronous code can exhaust runtime capacity.
+
+RELEASE MUST REMAIN BLOCKED UNTIL THIS PATH IS ELIMINATED.
+
+==================================================
+CORE INVARIANT
+==================================================
+
+AFTER THIS CHANGE:
+
+NO untrusted or externally supplied synchronous callback may execute directly:
+
+- on the asyncio event loop
+- on a preparation thread
+- inside an unkillable ThreadPoolExecutor worker
+- inside any path that bypasses the supervised process-isolation/bulkhead system
+
+There must be ONE authoritative execution boundary for potentially blocking custom code.
+
+==================================================
+1. INVENTORY EVERY CALLBACK ENTRY POINT
+==================================================
+
+Search the full repository for:
+
+- callback
+- callable
+- hook
+- plugin
+- executor
+- run_in_executor
+- to_thread
+- ThreadPoolExecutor
+- custom strategy handlers
+- compressor callbacks
+- evaluator callbacks
+- analyzer callbacks
+- provider hooks
+- legacy extension interfaces
+
+Document every location capable of invoking externally supplied or custom executable code.
+
+Create a table in AUDIT.md:
+
+Entry point
+Current execution mechanism
+Trusted/internal?
+Can block?
+Killable?
+Action taken
+
+Do not assume the known failing path is the only one.
+
+==================================================
+2. CLASSIFY CALLABLES
+==================================================
+
+Every callable must explicitly belong to exactly one category:
+
+A. TRUSTED_INTERNAL
+
+Code shipped as part of SiriusX and reviewed as bounded/non-blocking.
+
+May run directly only where its worst-case execution characteristics are controlled.
+
+B. ASYNC_EXTERNAL
+
+Native async extension implementing the approved async contract.
+
+Must still obey:
+- wall-clock budget
+- cancellation
+- queue/concurrency limits where applicable
+
+C. SYNC_EXTERNAL
+
+Any externally supplied/custom/legacy synchronous callback.
+
+MUST execute through supervised killable process isolation.
+
+There must be no implicit/default classification to TRUSTED_INTERNAL.
+
+Unknown/custom callable => SYNC_EXTERNAL or reject registration.
+
+==================================================
+3. REMOVE LEGACY BYPASS
+==================================================
+
+Refactor the legacy callback path so it CANNOT directly invoke custom callbacks.
+
+Preferred design:
+
+Legacy callback API
+        ↓
+Compatibility Adapter
+        ↓
+Callback classification / validation
+        ↓
+Supervised isolated execution
+        ↓
+Result validation
+        ↓
+Existing pipeline
+
+The compatibility adapter may preserve the old public signature, but MUST NOT preserve the unsafe execution semantics.
+
+Do not maintain a hidden "fast legacy mode".
+
+==================================================
+4. UNSERIALIZABLE / UNISOLATABLE CALLBACKS
+==================================================
+
+Windows process isolation may not safely execute:
+
+- lambdas
+- nested local functions
+- closures
+- bound objects with unserializable state
+- dynamically generated functions
+- callbacks containing unsupported objects
+
+DO NOT fall back to thread execution for these.
+
+If a SYNC_EXTERNAL callback cannot safely cross the isolation boundary:
+
+Return a structured failure:
+
+CALLBACK_NOT_ISOLATABLE
+
+Then apply existing fallback semantics:
+
+If original route is privacy permitted:
+    use the appropriate RAW_FORWARD / NO_OP fallback already defined by the system
+
+If original route is forbidden:
+    STOP
+
+Never say:
+"isolation failed, so run it directly."
+
+==================================================
+5. CALLBACK REGISTRATION CONTRACT
+==================================================
+
+Introduce or tighten a registration contract.
+
+Where practical, prefer stable references such as:
+
+module_path:function_name
+
+or a validated top-level callable supported by the worker protocol.
+
+Registration should validate isolation compatibility early.
+
+Expose metadata such as:
+
+callback_id
+callback_kind
+execution_class
+isolation_compatible
+configured_timeout_ms
+
+Do not put callback source code, payload text, secrets, or request content into metadata.
+
+==================================================
+6. PREPARATION THREADS
+==================================================
+
+Audit the preparation stage specifically.
+
+No preparation thread should block indefinitely while:
+
+- serializing plugin input
+- resolving a callback
+- preparing execution
+- waiting for capacity
+- waiting for process startup
+- waiting for IPC
+
+Enforce bounded preparation time.
+
+Add:
+
+callback_prepare_timeout_ms
+
+If exceeded:
+
+CALLBACK_PREPARATION_TIMEOUT
+
+and use the existing fallback controller.
+
+Bound preparation queue size as well.
+
+==================================================
+7. SINGLE AUTHORITATIVE EXECUTION SERVICE
+==================================================
+
+All SYNC_EXTERNAL callbacks should go through the same supervised service already created for isolated plugins, or through a shared abstraction built on top of it.
+
+Avoid two independent worker/process systems unless absolutely necessary.
+
+Suggested abstraction:
+
+IsolatedExecutionService.execute(
+    executable_ref,
+    input,
+    deadline,
+    execution_kind
+)
+
+Used by:
+
+- plugins
+- legacy callbacks
+- future synchronous extensions
+
+The service should remain responsible for:
+
+- concurrency limits
+- queue limits
+- process lifecycle
+- kill on timeout
+- reap
+- recovery
+- cancellation
+- shutdown
+
+==================================================
+8. PRIVACY / SECURITY
+==================================================
+
+The compatibility work must not create new data-retention paths.
+
+Never transfer callback payloads using persistent temp files.
+
+Use ephemeral IPC.
+
+Never include raw payload data in:
+
+- logs
+- telemetry
+- callback IDs
+- process arguments
+- process names
+- exceptions returned to users
+- audit metadata
+
+Privacy invariant remains:
+
+PRIVACY_BLOCKED => STOP
+
+No callback failure, timeout, compatibility failure, saturation event, or serialization error may override this.
+
+==================================================
+9. REGRESSION TESTS
+==================================================
+
+Add comprehensive tests for the legacy path.
+
+At minimum:
+
+1. Legacy callback sleeps forever.
+   Expected:
+   process killed, capacity recovered.
+
+2. Legacy callback enters infinite CPU loop.
+   Expected:
+   hard termination.
+
+3. Many legacy callbacks hang concurrently.
+   Expected:
+   bounded capacity, no unbounded threads/processes.
+
+4. Queue becomes full.
+   Expected:
+   deterministic CALLBACK_CAPACITY_EXHAUSTED.
+
+5. Healthy request after saturation.
+   Expected:
+   system recovers.
+
+6. Lambda callback.
+   Expected:
+   CALLBACK_NOT_ISOLATABLE.
+   MUST NOT run in a thread.
+
+7. Nested function callback.
+   Same expectation.
+
+8. Closure capturing state.
+   Safe isolation if explicitly supported;
+   otherwise deterministic rejection.
+   Never unsafe thread fallback.
+
+9. Bound method with unsupported state.
+   Deterministic rejection/fallback.
+
+10. Valid top-level legacy callback.
+    Expected:
+    executes successfully through isolation.
+
+11. Callback crashes process.
+    Expected:
+    worker recovered; next invocation succeeds.
+
+12. Callback returns malformed result.
+    Expected:
+    result rejected safely.
+
+13. Callback blocks during preparation/serialization.
+    Expected:
+    preparation timeout.
+
+14. Client cancellation during callback.
+    Expected:
+    cleanup/reap.
+
+15. Server shutdown during callback.
+    Expected:
+    no orphan process.
+
+16. Privacy-blocked request with hanging callback.
+    Expected:
+    callback must not cause RAW_FORWARD.
+
+17. Callback receives a synthetic secret.
+    Verify secret is absent from:
+    - logs
+    - telemetry
+    - exception strings
+    - process command line
+
+18. Repeat timeout/failure cycle >=100 times.
+    Verify:
+    - process count remains bounded
+    - thread count remains bounded
+    - future healthy work succeeds
+
+==================================================
+10. BYPASS DETECTION TEST
+==================================================
+
+Add an architectural regression test that fails if externally supplied synchronous callback execution is introduced outside the supervised execution abstraction.
+
+Use one or more of:
+
+- AST/static inspection
+- monkeypatch traps
+- targeted source assertions
+- dependency injection tests
+
+Specifically detect direct invocation patterns in known extension layers and disallow new:
+
+ThreadPoolExecutor
+asyncio.to_thread
+run_in_executor
+
+usage for SYNC_EXTERNAL execution unless routed through the approved isolation service.
+
+This should protect against future regressions.
+
+==================================================
+11. PERFORMANCE
+==================================================
+
+Measure:
+
+- trusted internal direct execution overhead
+- isolated plugin execution
+- isolated legacy callback execution
+- compatibility adapter overhead
+- timeout path
+- saturation path
+
+Do not force trusted deterministic core functions through subprocess isolation solely for architectural symmetry.
+
+Goal:
+untrusted/custom code is safely isolated without slowing every ordinary request unnecessarily.
+
+==================================================
+12. FINAL RE-AUDIT
+==================================================
+
+After remediation, run:
+
+- full existing test suite
+- all adversarial tests
+- all worker-isolation tests
+- all legacy callback regression tests
+- browser checks
+- type checks
+- lint
+- leak/stress tests
+
+Update AUDIT.md.
+
+REPORT EXACTLY:
+
+Total tests:
+Passed:
+Failed:
+
+P0:
+P1:
+P2:
+
+Legacy direct synchronous callback paths remaining:
+Preparation-thread exhaustion reproduced:
+Worker/process leaks reproduced:
+Thread growth reproduced:
+Post-timeout recovery:
+Privacy invariant result:
+Quality invariant result:
+Economic invariant result:
+Tool-chain integrity result:
+
+Changed files:
+Reason for every changed file:
+
+==================================================
+RELEASE GATE
+==================================================
+
+DO NOT declare ready for Step 12 unless ALL are true:
+
+- 0 failed tests
+- P0 = 0
+- P1 = 0
+- no SYNC_EXTERNAL callback can bypass supervised isolation
+- legacy callbacks are either isolated or deterministically rejected
+- unserializable callbacks NEVER fall back to unkillable threads
+- preparation work is bounded
+- worker capacity recovers after hangs
+- no process leak
+- no unbounded thread growth
+- privacy-blocked requests always STOP
+- all prior quality/economic/tool integrity invariants remain green
+
+If any item fails:
+
+STOP.
+Do not package.
+Report the remaining blocker.

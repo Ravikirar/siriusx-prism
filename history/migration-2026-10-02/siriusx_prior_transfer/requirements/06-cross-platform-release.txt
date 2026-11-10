@@ -1,0 +1,682 @@
+Continue the existing SiriusX Context Optimizer repository.
+
+CROSS-PLATFORM RELEASE GATE: PASSED.
+
+This phase creates the first reproducible RELEASE CANDIDATE.
+
+DO NOT deploy to production yet.
+DO NOT change planner, privacy, fallback, quality, economics, or isolation semantics unless packaging exposes a genuine defect.
+DO NOT weaken any test.
+
+CURRENT VERIFIED BASELINE
+
+WINDOWS:
+- Python 3.12.14
+- 1,434 Python tests passed
+- 15 dashboard tests passed
+- Mypy passed
+- Ruff passed
+- Browser checks passed
+
+LINUX:
+- Ubuntu 26.04.1 LTS
+- Python 3.14.4
+- 1,434 Python tests passed
+- 15 dashboard tests passed
+- Mypy passed
+- Ruff passed
+- Linux lifecycle/forkserver stress passed
+- no zombie/orphan workers reproduced
+
+P0 = 0
+P1 = 0
+
+==================================================
+STEP 12 GOAL
+==================================================
+
+Produce a self-hostable SiriusX Context Optimizer release candidate that is:
+
+- reproducible
+- containerized
+- configurable
+- secret-safe
+- non-root
+- health-checkable
+- rollback-friendly
+- testable from the packaged artifact itself
+
+This is RC1.
+
+Do NOT publish or deploy it externally.
+
+==================================================
+1. RELEASE VERSION
+==================================================
+
+Introduce a single authoritative version:
+
+0.1.0-rc.1
+
+Expose it from:
+- Python package
+- API /health or /version endpoint
+- dashboard
+- container image metadata
+- build manifest
+
+Avoid multiple independently maintained version strings.
+
+Create a release/build identifier containing:
+- semantic version
+- source commit SHA if available
+- build timestamp
+- dirty-tree flag
+
+Do not include user machine paths.
+
+==================================================
+2. PYTHON PACKAGING
+==================================================
+
+Ensure pyproject.toml can build:
+
+- source distribution
+- wheel
+
+Build both.
+
+Verify installation into a fresh clean environment using ONLY the built wheel.
+
+Do not depend on:
+- source-tree imports
+- local relative paths outside package
+- developer caches
+- Codex runtime paths
+
+Run basic smoke tests from installed wheel.
+
+==================================================
+3. FRONTEND BUILD
+==================================================
+
+Create a production dashboard build.
+
+Use:
+- deterministic package lock
+- production mode
+- no dev server dependencies at runtime
+
+Verify:
+- dashboard loads
+- version visible
+- metadata API works
+- no prompt/output content exposed by default
+- no source maps containing secrets/config are accidentally shipped if inappropriate
+
+==================================================
+4. DOCKERFILE
+==================================================
+
+Create a production Dockerfile.
+
+Requirements:
+
+- multi-stage build where useful
+- pinned base image version/digest where practical
+- Python 3.12 runtime unless project constraints require otherwise
+- non-root runtime user
+- minimal runtime dependencies
+- no compiler/build tools in final image unless required
+- no test caches
+- no API keys
+- no .env files
+- no source control credentials
+- no local machine paths
+- no Codex artifacts
+- no browser caches
+- no pycache where avoidable
+
+The final container must run SiriusX without write access to source files.
+
+==================================================
+5. PROCESS MODEL
+==================================================
+
+Document and configure the production process model.
+
+Do not accidentally multiply supervised worker pools by launching many web-server workers.
+
+Review interaction between:
+
+- ASGI server worker count
+- SiriusX isolated plugin worker pool
+- CPU count
+- memory use
+- callback concurrency limits
+
+Default conservatively.
+
+If one ASGI process with an internal isolated-worker pool is safest for RC1, use that default and document horizontal scaling instead of silently spawning multiple application workers.
+
+==================================================
+6. CONTAINER SIGNAL HANDLING
+==================================================
+
+Ensure PID 1 receives and handles:
+
+- SIGTERM
+- SIGINT
+
+Verify graceful shutdown:
+
+- stops accepting new work
+- drains/cancels work according to policy
+- reaps active plugin workers
+- reaps idle plugin workers
+- shuts down HTTP clients
+- flushes allowed metadata telemetry
+- exits within configured shutdown deadline
+
+No orphan worker processes after container stop.
+
+==================================================
+7. HEALTH ENDPOINTS
+==================================================
+
+Implement/verify:
+
+GET /health/live
+
+Returns process liveness only.
+
+GET /health/ready
+
+Returns ready only when:
+- application initialized
+- configuration valid
+- required internal services initialized
+- supervised worker subsystem is operational enough to accept work
+
+Do not expose secrets or raw environment values.
+
+Optionally:
+
+GET /version
+
+Return:
+- semantic version
+- build ID
+- commit SHA
+- runtime version
+
+No sensitive information.
+
+==================================================
+8. CONFIGURATION
+==================================================
+
+Create or finalize typed environment configuration.
+
+Include:
+
+- provider registry path/settings
+- pricing registry
+- worker concurrency
+- worker warm-pool size
+- queue depth
+- execution timeout
+- analyzer/planner/evaluator budgets
+- total optimization budget
+- telemetry enable/disable
+- telemetry destination
+- log level
+- allowed provider/model routes
+- optimization feature flags
+- dashboard enable/disable
+- bind host/port
+
+Validate configuration at startup.
+
+Invalid security-critical configuration => refuse startup.
+
+Do not silently substitute unsafe defaults.
+
+==================================================
+9. SECRETS
+==================================================
+
+Secrets may be supplied through environment variables or a documented secret manager integration.
+
+Never:
+- bake secrets into image
+- store secrets in image layers
+- write them to logs
+- expose them through health endpoints
+- include them in dashboard HTML
+- put them in process command-line arguments
+
+Document that isolated spawn workers inherit ambient environment variables.
+
+For RC1:
+minimize secrets present in the parent process environment.
+
+Where feasible, scope provider credentials tightly and document the limitation.
+
+Do NOT claim the isolated plugin worker is a hostile-code sandbox.
+
+==================================================
+10. TELEMETRY DEFAULTS
+==================================================
+
+RC1 telemetry defaults must remain privacy-preserving.
+
+No raw:
+- prompts
+- responses
+- documents
+- API keys
+- headers
+- embeddings
+
+Provide:
+
+SIRIUSX_TELEMETRY_ENABLED=false
+
+as a valid fully disabled mode.
+
+If enabled, retain metadata-only schema.
+
+==================================================
+11. LOGGING
+==================================================
+
+Production logs must contain structured operational metadata only.
+
+Redact/reject:
+- Authorization
+- API keys
+- prompt content
+- response content
+- tool payload content
+- uploaded document content
+
+Disable framework access-log behavior that could expose unsafe query/path data if needed.
+
+Test logging with synthetic secrets.
+
+==================================================
+12. DOCKER COMPOSE
+==================================================
+
+Create docker-compose.yml for local self-hosting.
+
+Include:
+- SiriusX gateway
+- dashboard if separate
+
+Use:
+- health checks
+- restart policy appropriate for development/self-hosted use
+- explicit port mappings
+- named volume only where persistent metadata is actually needed
+
+Do NOT add unnecessary databases or services.
+
+==================================================
+13. ENV EXAMPLE
+==================================================
+
+Create .env.example.
+
+Only placeholders.
+
+Never real secrets.
+
+Document every setting briefly.
+
+==================================================
+14. SECURITY DOCUMENTATION
+==================================================
+
+Create/update SECURITY.md.
+
+Include:
+
+Security boundaries:
+- privacy routing gate
+- supervised callback isolation
+- metadata-only telemetry
+- API credential handling
+
+Explicit limitations:
+
+- plugin isolation contains hangs/crashes but is NOT a hostile-code sandbox
+- spawned workers may inherit ambient OS environment
+- customers must not execute arbitrary malicious plugins as if this were VM/container sandboxing
+- provider ultimately receives the content routed to it
+- zero-retention means no application persistence, not zero in-memory exposure
+
+Include vulnerability reporting instructions placeholder.
+
+==================================================
+15. PRIVACY DOCUMENTATION
+==================================================
+
+Create/update PRIVACY.md.
+
+State clearly:
+
+Persisted by default:
+- permitted operational metadata only
+
+Not persisted:
+- prompts
+- model outputs
+- uploaded content
+- API keys
+- authorization headers
+- embeddings
+
+Explain:
+- ephemeral in-memory inspection
+- raw fallback semantics
+- privacy-policy STOP semantics
+
+==================================================
+16. RELEASE MANIFEST
+==================================================
+
+Generate RELEASE_MANIFEST.json containing:
+
+- version
+- commit
+- build timestamp
+- Python version
+- Node version
+- dependency-lock hashes
+- wheel SHA256
+- sdist SHA256
+- container image digest if available
+- dashboard artifact hash
+- test totals
+- platform verification summary
+
+No absolute developer paths.
+
+==================================================
+17. SBOM
+==================================================
+
+Generate an SBOM for the packaged release where tooling permits.
+
+Prefer CycloneDX or SPDX.
+
+Include:
+- Python dependencies
+- frontend dependencies
+- container OS packages where practical
+
+Do not fail the whole build merely because an optional SBOM utility is unavailable; clearly report whether generation succeeded.
+
+==================================================
+18. DEPENDENCY SECURITY CHECK
+==================================================
+
+Run available dependency vulnerability scanners against:
+
+- Python lock/dependencies
+- npm dependencies
+- container image if tooling available
+
+Do NOT automatically upgrade dependencies in this phase.
+
+Report findings by severity.
+
+P0/P1 security vulnerability affecting the deployed runtime => block RC.
+
+==================================================
+19. BUILD FROM CLEAN TREE
+==================================================
+
+Perform the build from a clean copy/worktree.
+
+Verify the release does NOT accidentally include:
+
+- .git credentials
+- .env
+- test secrets
+- audit temp data
+- local databases
+- pytest cache
+- node cache
+- Codex files
+- machine-specific paths
+- user documents
+- raw telemetry test fixtures containing secrets
+
+Inspect final archive/image contents.
+
+==================================================
+20. TEST THE PACKAGED ARTIFACT
+==================================================
+
+THIS IS CRITICAL.
+
+Do not merely rerun tests against the source tree.
+
+Run integration tests against the actual built RC artifact/container.
+
+Test:
+
+1. container starts
+2. /health/live works
+3. /health/ready becomes ready
+4. /version returns RC version
+5. ordinary NO_OP request
+6. cache-preserving planner path
+7. deduplication path
+8. profitable optimization path
+9. negative economics => original/no-op path
+10. privacy block => STOP
+11. quality failure => permitted raw fallback
+12. forbidden raw fallback => STOP
+13. optimizer crash
+14. evaluator crash
+15. isolated plugin timeout
+16. plugin crash
+17. plugin saturation
+18. recovery after failure
+19. streaming SSE
+20. tool calls
+21. Unicode
+22. graceful SIGTERM
+23. restart after shutdown
+
+Use mock provider endpoints.
+
+No paid/live provider calls.
+
+==================================================
+21. CONTAINER LEAK CHECK
+==================================================
+
+Run repeated container start/stop cycles.
+
+At least 20 cycles.
+
+Verify:
+- no host child processes remain
+- no stale containers remain
+- no temporary secrets/files remain
+- ports released correctly
+
+Also perform repeated isolated callback timeout/crash tests from inside the container.
+
+==================================================
+22. RESOURCE LIMIT TEST
+==================================================
+
+Test the container with explicit CPU/memory constraints.
+
+Verify graceful behavior under:
+- limited CPU
+- limited RAM
+- worker saturation
+
+Do not allow uncontrolled worker spawning.
+
+OOM or capacity failure must not create a privacy bypass.
+
+==================================================
+23. REPRODUCIBILITY
+==================================================
+
+Build RC1 twice from the same source/config where practical.
+
+Compare:
+- dependency versions
+- packaged file list
+- manifest
+- hashes
+
+If byte-for-byte reproducibility is not yet possible because of timestamps/build metadata, document precisely why.
+
+Do not falsely claim deterministic builds.
+
+==================================================
+24. CI
+==================================================
+
+Create/update CI to run:
+
+1. dependency install
+2. Ruff
+3. Mypy
+4. Python tests
+5. adversarial tests
+6. dashboard tests
+7. frontend production build
+8. Python wheel/sdist build
+9. container build
+10. packaged-artifact smoke tests
+11. privacy regression tests
+
+Where feasible use Linux and Windows matrices.
+
+Do not require real provider API secrets.
+
+==================================================
+25. RELEASE NOTES
+==================================================
+
+Create RELEASE_NOTES_0.1.0-rc.1.md.
+
+Include:
+
+What it is
+- provider-agnostic LLM context/inference optimization gateway
+
+Core capabilities
+- economic strategy planner
+- provider/cache-aware optimization
+- privacy hard gates
+- quality gates
+- deterministic fallback
+- privacy-preserving telemetry
+- supervised callback isolation
+
+Verified testing
+- Windows test totals
+- Linux test totals
+- stress/lifecycle results
+
+Known limitations
+- isolated callbacks are not hostile-code sandboxing
+- spawned workers inherit ambient environment
+- Linux browser validation unavailable in prior cross-platform gate
+- any remaining documented P2/P3 issues
+
+Do not make unsupported savings claims.
+
+==================================================
+26. FINAL RC AUDIT
+==================================================
+
+Create/update AUDIT.md with:
+
+RELEASE CANDIDATE RC1
+
+Report:
+
+Source-tree tests:
+Packaged-artifact tests:
+Container tests:
+Dashboard tests:
+Mypy:
+Ruff:
+
+P0:
+P1:
+P2:
+P3:
+
+Container startup:
+Ready time:
+Graceful shutdown:
+Worker cleanup:
+Container leak cycles:
+Privacy regression:
+Quality regression:
+Economic regression:
+Tool integrity:
+Streaming integrity:
+
+Image size:
+Wheel size:
+Dashboard build size:
+
+Dependency vulnerabilities:
+SBOM:
+Reproducibility:
+
+==================================================
+RELEASE-CANDIDATE GATE
+==================================================
+
+RC1 may be declared READY FOR CONTROLLED DEPLOYMENT only if:
+
+- source-tree tests remain green
+- packaged-artifact tests pass
+- container smoke/integration tests pass
+- P0 = 0
+- P1 = 0
+- no high/critical exploitable runtime dependency issue remains
+- privacy blocked always STOPs
+- quality/economic/tool invariants remain green
+- worker isolation remains bounded
+- graceful shutdown reaps workers
+- no secret leakage is detected
+- release artifacts contain no developer/local data
+
+If any criterion fails:
+
+STOP.
+
+Do not deploy.
+
+Report the blocker.
+
+If all criteria pass, print exactly:
+
+SIRIUSX CONTEXT OPTIMIZER 0.1.0-rc.1
+RELEASE CANDIDATE GATE: PASSED
+
+Then provide:
+- artifact paths
+- hashes
+- image tag/digest
+- exact test totals
+- remaining non-blocking limitations
+
+DO NOT DEPLOY IT.

@@ -1,0 +1,322 @@
+Continue the existing SiriusX Context Optimizer repository.
+
+This is a remediation phase after the adversarial audit.
+
+DO NOT add new product features.
+DO NOT weaken tests.
+DO NOT delete or skip failing reproductions.
+DO NOT mark tests xfail.
+DO NOT reduce privacy, quality, or economic guardrails.
+
+Current audit status:
+
+Total tests: 1,292
+Passed: 1,285
+Failed: 7
+
+Security/privacy blockers reproduced: none.
+
+P1 correctness blockers:
+1. Native compaction can orphan tool responses.
+2. Expanded compressor output can still be forwarded even when revised economic value becomes negative.
+
+P2 findings:
+3. Numeric overflow bypasses validation.
+4. Malformed tool-call entries bypass validation.
+
+Performance concerns:
+5. Quadratic scans.
+6. Event-loop blocking.
+7. Missing execution budgets.
+
+MISSION
+
+Fix all P1 blockers first, then P2 issues, then introduce bounded defensive execution controls for the identified performance problems.
+
+Preserve all existing architecture and frozen safety rules.
+
+==================================================
+P1-1: NATIVE COMPACTION MUST PRESERVE TOOL CHAINS
+==================================================
+
+Problem:
+Native compaction may remove or alter a tool-call message while retaining its corresponding tool response, or retain a tool call while dropping its response.
+
+This produces invalid/orphaned tool-call sequences.
+
+Implement a structural integrity validator for conversation/tool chains.
+
+Rules:
+
+- Assistant tool call + corresponding tool result must be treated as an atomic dependency group.
+- A tool result must never remain if its initiating tool call is absent.
+- A tool call requiring a response must never remain if its required response is absent.
+- Multiple tool calls in one assistant message must preserve matching IDs correctly.
+- Do not assume messages are adjacent unless the provider protocol requires that.
+- Validate tool_call_id references.
+- Preserve ordering constraints required by the target provider.
+- Native compaction output must be rejected if tool-chain integrity fails.
+
+If native compaction breaks integrity:
+
+1. Reject compacted candidate.
+2. Mark evaluation result FAIL.
+3. Invoke existing fallback logic.
+4. Raw-forward only if original route is privacy permitted.
+5. Otherwise STOP.
+
+DO NOT silently repair or invent missing tool calls/results unless a deterministic lossless reconstruction from the original request is possible.
+
+Add tests for:
+
+- one tool call + one result
+- multiple tool calls
+- reordered tool results
+- missing tool result
+- orphaned tool result
+- duplicate tool_call_id
+- unknown tool_call_id
+- malformed tool call object
+- native compaction removing only one side
+- streaming/tool-call history cases
+- provider-specific tool message structures already supported by the project
+
+==================================================
+P1-2: POST-EXECUTION ECONOMIC REVALIDATION
+==================================================
+
+Problem:
+The compressor may produce MORE tokens than estimated, yet the transformed request can still be forwarded even though actual/revised net economic value has become negative.
+
+This violates the core rule:
+
+Fewer estimated tokens are not enough.
+Optimization may execute only when revised expected net value remains positive and above configured thresholds.
+
+Implement a mandatory POST-TRANSFORMATION economic checkpoint.
+
+Flow:
+
+Planner estimate
+→ execute strategy
+→ measure actual transformed request
+→ recalculate target-model cost
+→ recalculate cache impact
+→ recalculate compressor cost
+→ recalculate latency penalty if actual value available
+→ recalculate expected net value
+→ decide whether candidate is still economically eligible
+→ only then evaluate/send optimized request
+
+Calculate:
+
+revised_net_value =
+baseline_expected_total_cost
+-
+revised_optimized_expected_total_cost
+
+Use actual transformed token counts where available.
+
+Also recompute:
+- cached vs uncached token distribution
+- destroyed cache value
+- compression execution cost
+- actual/estimated execution latency
+- quality-risk term
+
+If:
+
+revised_net_value < minimum_net_saving_usd
+
+OR
+
+revised_net_value_percent < minimum_net_saving_percent
+
+then:
+
+DO NOT FORWARD THE OPTIMIZED REQUEST.
+
+Return to fallback controller.
+
+Preferred outcome:
+NO_OP / raw original request when original route is permitted.
+
+If raw route is forbidden:
+STOP.
+
+Add a distinct reason code if needed, such as:
+
+POST_EXEC_NET_VALUE_NEGATIVE
+POST_EXEC_SAVING_BELOW_THRESHOLD
+TRANSFORMATION_EXPANDED_INPUT
+
+Do not double-count destroyed cache value.
+
+Tests:
+
+- predicted compression, actual expansion
+- predicted positive value becomes negative
+- predicted positive remains positive
+- actual token reduction but cache destruction makes result negative
+- tiny positive saving below absolute threshold
+- positive absolute saving below percentage threshold
+- compressor latency pushes revised value negative
+- compressor cost pushes revised value negative
+- raw fallback forbidden → STOP
+
+==================================================
+P2-1: NUMERIC OVERFLOW / NON-FINITE VALUES
+==================================================
+
+Reject unsafe numeric values throughout:
+
+- NaN
+- +Infinity
+- -Infinity
+- extreme values beyond configured sane bounds
+- Decimal overflow
+- absurd token counts
+- negative token counts
+- negative latency
+- negative prices where invalid
+- probabilities outside [0,1]
+
+All cost/economic calculations must fail closed into an invalid-estimate result rather than propagating non-finite math.
+
+Never allow NaN comparison behavior to accidentally approve a strategy.
+
+Add helper functions for finite/sane numeric validation.
+
+Add fuzz/property tests.
+
+==================================================
+P2-2: MALFORMED TOOL-CALL VALIDATION
+==================================================
+
+Validate tool structures before any strategy manipulates them.
+
+Reject or safely bypass optimization when encountering:
+
+- missing tool_call_id
+- non-string IDs
+- duplicate IDs
+- missing function/tool name
+- invalid arguments structure where provider schema requires a string/object
+- tool response referring to nonexistent call
+- malformed nested tool_calls arrays
+- unexpected nulls
+- unsupported role/tool combinations
+
+Malformed tool structures must never be "cleaned up" by lossy optimization.
+
+Use existing fallback semantics.
+
+==================================================
+PERFORMANCE HARDENING
+==================================================
+
+Do not undertake a broad rewrite.
+
+Fix only clearly demonstrated hazards.
+
+1. Quadratic scans
+
+Inspect duplicate detection, historical-context traversal, tool-call matching, anchor checks, and validators.
+
+Replace avoidable repeated full-list/full-string scans with:
+- dictionaries
+- sets
+- indexed lookups
+- single-pass traversal
+
+Document remaining O(n²) behavior if fundamentally unavoidable.
+
+Add large synthetic test cases.
+
+2. Event-loop blocking
+
+Identify synchronous CPU-heavy operations in async request paths.
+
+For expensive tokenizer/compression/validation work:
+- use bounded thread offloading where appropriate
+OR
+- keep work synchronous only if verified below configured threshold.
+
+Do not create unbounded thread pools.
+
+3. Execution budgets
+
+Introduce configurable per-stage budgets:
+
+- analyzer_max_ms
+- planner_max_ms
+- optimizer_max_ms
+- evaluator_max_ms
+- total_optimization_max_ms
+
+When optimization budget is exceeded:
+
+- cancel/abandon optimization safely
+- RAW_FORWARD only if original route is privacy permitted
+- otherwise STOP
+
+Never allow a timeout handler to bypass privacy policy.
+
+Do not apply a timeout that can corrupt an in-flight shared object.
+
+==================================================
+INVARIANTS THAT MUST REMAIN TRUE
+==================================================
+
+1. Privacy block → STOP.
+2. Forbidden provider route → STOP.
+3. Quality failure → optimized request never forwarded.
+4. Raw fallback only if original route is privacy permitted.
+5. Unknown quality disables lossy optimization by default.
+6. Negative expected net value → no optimization.
+7. Negative revised post-execution net value → no optimized forwarding.
+8. Raw content never enters telemetry.
+9. Authorization/API keys never enter logs.
+10. SSE fragmentation remains correct.
+11. Unicode remains intact.
+12. No test suppression or weakening.
+
+==================================================
+RE-AUDIT
+==================================================
+
+After implementation:
+
+1. Run the original full suite.
+2. Run all 270 adversarial tests.
+3. Run newly added regression tests.
+4. Run browser checks.
+5. Run performance-focused tests.
+
+Update AUDIT.md.
+
+Report:
+
+- total tests
+- passed
+- failed
+- P0 blockers
+- P1 blockers
+- P2 issues
+- privacy/security findings
+- performance findings
+- files changed
+- reason each change was necessary
+
+PRODUCTION READINESS RULE:
+
+Do not declare production-ready unless:
+
+- 0 failing tests
+- 0 P0 blockers
+- 0 P1 blockers
+- all privacy invariants pass
+- post-execution economic revalidation passes
+- tool-call structural integrity passes
+
+If any P1 remains, STOP and report it rather than proceeding to deployment.

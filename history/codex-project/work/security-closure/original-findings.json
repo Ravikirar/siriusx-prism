@@ -1,0 +1,3325 @@
+[
+  {
+    "VulnerabilityID": "CVE-2026-53613",
+    "PkgID": "bsdutils@1:2.38.1-5+deb12u3",
+    "PkgName": "bsdutils",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/bsdutils@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&epoch=1",
+      "UID": "af5a434542493ff"
+    },
+    "InstalledVersion": "1:2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-53613",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:30524c44cf3ae100fc5d90b712d748a50cf13bbf334d0b9b11bcc21ca57a2616",
+    "Title": "util-linux: util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+    "Description": "When an /etc/fstab entry is configured with the user or users option, mount(8) validates the target path before performing the mount syscall, creating a Time-of-Check-Time-of-Use (TOCTOU) window. A local unprivileged user with write access to an ancestor directory of the mount target can swap that directory to redirect the mount to an arbitrary root-owned location, potentially escalating privileges to root.",
+    "Severity": "HIGH",
+    "VendorSeverity": {
+      "redhat": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-53613",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
+      "https://ubuntu.com/security/notices/USN-8702-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-53613"
+    ]
+  },
+  {
+    "VulnerabilityID": "CVE-2026-76642",
+    "PkgID": "bsdutils@1:2.38.1-5+deb12u3",
+    "PkgName": "bsdutils",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/bsdutils@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&epoch=1",
+      "UID": "af5a434542493ff"
+    },
+    "InstalledVersion": "1:2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:0681ccbe576e8e1fc67dc15185a7428f2cdf0734b98e286d222bd46f38bc09f8",
+    "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+    "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-390"
+    ],
+    "VendorSeverity": {
+      "azure": 2,
+      "photon": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-76642",
+      "https://github.com/util-linux/util-linux",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
+      "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
+      "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
+      "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+      "https://www.cve.org/CVERecord?id=CVE-2026-76642",
+      "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
+    ],
+    "PublishedDate": "2026-09-03T13:06:08.44Z",
+    "LastModifiedDate": "2026-09-24T20:28:01.78Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78408",
+    "PkgID": "bsdutils@1:2.38.1-5+deb12u3",
+    "PkgName": "bsdutils",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/bsdutils@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&epoch=1",
+      "UID": "af5a434542493ff"
+    },
+    "InstalledVersion": "1:2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:96d44b5f7e2a5885e5d1c71fc4a6effb1150e91e70bc1786a6e35ef185f65ba0",
+    "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+    "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-775"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
+        "V3Score": 7.9
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/09/05/2",
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78408",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78408"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.687Z",
+    "LastModifiedDate": "2026-09-05T14:17:23.727Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78409",
+    "PkgID": "bsdutils@1:2.38.1-5+deb12u3",
+    "PkgName": "bsdutils",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/bsdutils@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&epoch=1",
+      "UID": "af5a434542493ff"
+    },
+    "InstalledVersion": "1:2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:44c616530efe2c04bb7bdb240e35e71edabbeacd0fbc8c4d0592b2d109b9710f",
+    "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+    "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-59"
+    ],
+    "VendorSeverity": {
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78409",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522607",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8f2p-47x3-43mv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78409",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78409"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.833Z",
+    "LastModifiedDate": "2026-09-03T18:12:56.407Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78410",
+    "PkgID": "bsdutils@1:2.38.1-5+deb12u3",
+    "PkgName": "bsdutils",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/bsdutils@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&epoch=1",
+      "UID": "af5a434542493ff"
+    },
+    "InstalledVersion": "1:2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:5acf8fff339fd2d50aa13d22263e0e66e612eefef827403d405926d157c7053a",
+    "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+    "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-367"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78410",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78410"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.983Z",
+    "LastModifiedDate": "2026-09-04T19:17:27.567Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-41992",
+    "PkgID": "gzip@1.12-1",
+    "PkgName": "gzip",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/gzip@1.12-1?arch=amd64&distro=debian-12.15",
+      "UID": "e6df36a0bee4727c"
+    },
+    "InstalledVersion": "1.12-1",
+    "Status": "fix_deferred",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-41992",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:990205def7eecda95292faab7f8edece6482dfcc18975587c708af8dbeeced0d",
+    "Title": "gzip: gzip: Information disclosure via global buffer overflow in LZH decompression",
+    "Description": "GNU gzip contains a global buffer overflow vulnerability in the LZH decompression logic caused by improper reuse of shared global state between different decompression formats within a single execution. GNU gzip maintains a global array that is shared across the LZ77, LZW, and LZH decompression routines and is not reinitialized between files processed in the same invocation.\nBy decompressing a specially crafted LZW file followed by a specially crafted LZH file in a single gzip -d command, an attacker can poison the shared global state and subsequently trigger an out\u2011of\u2011bounds read in the LZH decoder. The LZH decompression logic follows stale values left in the shared array, causing reads past the end of the allocated global buffer.\n\nThis issue has been fixed in commits 63dbf6b3b9e6e781df1a6a64e609b10e23969681 and\u00a0e7378c2d421be6a286922374425680bbe9ad8b7d.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-126"
+    ],
+    "VendorSeverity": {
+      "alma": 2,
+      "azure": 2,
+      "julia": 2,
+      "nvd": 3,
+      "oracle-oval": 2,
+      "photon": 3,
+      "redhat": 1,
+      "rocky": 2,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "julia": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "V3Score": 7.5,
+        "V40Score": 6.9
+      },
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "V3Score": 7.5
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:L",
+        "V3Score": 3.6
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/08/23/1",
+      "http://www.openwall.com/lists/oss-security/2026/08/25/1",
+      "http://www.openwall.com/lists/oss-security/2026/08/27/2",
+      "https://access.redhat.com/errata/RHSA-2026:61623",
+      "https://access.redhat.com/security/cve/CVE-2026-41992",
+      "https://bugzilla.redhat.com/2494158",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2494158",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2494159",
+      "https://cert.pl/en/posts/2026/04/CVE-2026-41991",
+      "https://cert.pl/en/posts/2026/04/CVE-2026-41991/",
+      "https://cgit.git.savannah.gnu.org/cgit/gzip.git/commit/?id=63dbf6b3b9e6e781df1a6a64e609b10e23969681",
+      "https://cgit.git.savannah.gnu.org/cgit/gzip.git/commit/?id=e7378c2d421be6a286922374425680bbe9ad8b7d",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-41991",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-41992",
+      "https://errata.almalinux.org/9/ALSA-2026-61623.html",
+      "https://errata.rockylinux.org/RLSA-2026:61623",
+      "https://github.com/advisories/GHSA-qxh4-rprf-2mmj",
+      "https://linux.oracle.com/cve/CVE-2026-41992.html",
+      "https://linux.oracle.com/errata/ELSA-2026-65998-0.html",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-41992",
+      "https://ubuntu.com/security/notices/USN-8512-1",
+      "https://ubuntu.com/security/notices/USN-8733-1",
+      "https://ubuntu.com/security/notices/USN-8733-2",
+      "https://www.cve.org/CVERecord?id=CVE-2026-41992",
+      "https://www.gnu.org/software/gzip",
+      "https://www.gnu.org/software/gzip/"
+    ],
+    "PublishedDate": "2026-06-29T12:16:29.94Z",
+    "LastModifiedDate": "2026-08-27T13:17:57.967Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-54369",
+    "PkgID": "libacl1@2.3.1-3",
+    "PkgName": "libacl1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libacl1@2.3.1-3?arch=amd64&distro=debian-12.15",
+      "UID": "7231f68d66ac38b5"
+    },
+    "InstalledVersion": "2.3.1-3",
+    "Status": "fix_deferred",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54369",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:576585351b06f1ca57ce5a9d1129bbfcbddba90465b72fa0720cb39c34758ff3",
+    "Title": "acl: Symlink traversal privilege escalation via libacl functions",
+    "Description": "acl before version 2.4.0 contains a symlink traversal vulnerability in the libacl pathname-based functions acl_get_file(), acl_set_file(), acl_extended_file(), and acl_delete_def_file() that allows local attackers to escalate privileges by replacing any pathname component with a symbolic link. Attackers who control any component of a pathname processed by a privileged caller can redirect ACL read or write operations to arbitrary files or directories, enabling unauthorized manipulation of access control lists and local privilege escalation.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-59"
+    ],
+    "VendorSeverity": {
+      "alma": 3,
+      "amazon": 3,
+      "azure": 3,
+      "oracle-oval": 3,
+      "photon": 3,
+      "redhat": 3,
+      "rocky": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "V3Score": 7.1
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:34351",
+      "https://access.redhat.com/errata/RHSA-2026:42736",
+      "https://access.redhat.com/errata/RHSA-2026:42739",
+      "https://access.redhat.com/errata/RHSA-2026:43420",
+      "https://access.redhat.com/errata/RHSA-2026:44481",
+      "https://access.redhat.com/errata/RHSA-2026:46836",
+      "https://access.redhat.com/errata/RHSA-2026:50205",
+      "https://access.redhat.com/errata/RHSA-2026:53371",
+      "https://access.redhat.com/errata/RHSA-2026:54769",
+      "https://access.redhat.com/errata/RHSA-2026:58981",
+      "https://access.redhat.com/errata/RHSA-2026:64805",
+      "https://access.redhat.com/errata/RHSA-2026:67140",
+      "https://access.redhat.com/errata/RHSA-2026:67142",
+      "https://access.redhat.com/errata/RHSA-2026:67144",
+      "https://access.redhat.com/security/cve/CVE-2026-54369",
+      "https://bugzilla.redhat.com/2490277",
+      "https://bugzilla.redhat.com/2490279",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2490277",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2490279",
+      "https://cgit.git.savannah.nongnu.org/cgit/acl.git/commit/?id=24a227d0ab8576612194f8a56c2314389adc74a5",
+      "https://cgit.git.savannah.nongnu.org/cgit/acl.git/commit/?id=3589787cd589b34bdd9265936e17190b6d3f17d1",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54369",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54370",
+      "https://errata.almalinux.org/9/ALSA-2026-42736.html",
+      "https://errata.rockylinux.org/RLSA-2026:42736",
+      "https://linux.oracle.com/cve/CVE-2026-54369.html",
+      "https://linux.oracle.com/errata/ELSA-2026-43420.html",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-54369",
+      "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-54369.json",
+      "https://www.cve.org/CVERecord?id=CVE-2026-54369",
+      "https://www.vulncheck.com/advisories/acl-symlink-traversal-privilege-escalation-via-libacl-functions"
+    ],
+    "PublishedDate": "2026-06-29T14:16:57.487Z",
+    "LastModifiedDate": "2026-09-14T13:18:40.197Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-53613",
+    "PkgID": "libblkid1@2.38.1-5+deb12u3",
+    "PkgName": "libblkid1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "ef2ef32fd8f1c6bb"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-53613",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:6dc217d8ff804dec9648c9eab7e57b557299e7499aab5a25ec85b95ecfc8221c",
+    "Title": "util-linux: util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+    "Description": "When an /etc/fstab entry is configured with the user or users option, mount(8) validates the target path before performing the mount syscall, creating a Time-of-Check-Time-of-Use (TOCTOU) window. A local unprivileged user with write access to an ancestor directory of the mount target can swap that directory to redirect the mount to an arbitrary root-owned location, potentially escalating privileges to root.",
+    "Severity": "HIGH",
+    "VendorSeverity": {
+      "redhat": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-53613",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
+      "https://ubuntu.com/security/notices/USN-8702-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-53613"
+    ]
+  },
+  {
+    "VulnerabilityID": "CVE-2026-76642",
+    "PkgID": "libblkid1@2.38.1-5+deb12u3",
+    "PkgName": "libblkid1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "ef2ef32fd8f1c6bb"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:f7db031466654b74bf2831ed5a43661ec1fd022f3d0eeb9bedc63924f0715302",
+    "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+    "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-390"
+    ],
+    "VendorSeverity": {
+      "azure": 2,
+      "photon": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-76642",
+      "https://github.com/util-linux/util-linux",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
+      "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
+      "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
+      "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+      "https://www.cve.org/CVERecord?id=CVE-2026-76642",
+      "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
+    ],
+    "PublishedDate": "2026-09-03T13:06:08.44Z",
+    "LastModifiedDate": "2026-09-24T20:28:01.78Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78408",
+    "PkgID": "libblkid1@2.38.1-5+deb12u3",
+    "PkgName": "libblkid1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "ef2ef32fd8f1c6bb"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:03c5629c6a37c37c8ce1dcadcf18618949b38d5806ac7aeda0a59c77d58aad89",
+    "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+    "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-775"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
+        "V3Score": 7.9
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/09/05/2",
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78408",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78408"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.687Z",
+    "LastModifiedDate": "2026-09-05T14:17:23.727Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78409",
+    "PkgID": "libblkid1@2.38.1-5+deb12u3",
+    "PkgName": "libblkid1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "ef2ef32fd8f1c6bb"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:237da259102df8113448d09cf12d6c2e8608d387c5f89f2bbfa5c7358f85c54b",
+    "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+    "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-59"
+    ],
+    "VendorSeverity": {
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78409",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522607",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8f2p-47x3-43mv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78409",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78409"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.833Z",
+    "LastModifiedDate": "2026-09-03T18:12:56.407Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78410",
+    "PkgID": "libblkid1@2.38.1-5+deb12u3",
+    "PkgName": "libblkid1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "ef2ef32fd8f1c6bb"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:88963c4c310f84532a76c170ee58078f5700d161b377f15515a9420001d30e8f",
+    "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+    "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-367"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78410",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78410"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.983Z",
+    "LastModifiedDate": "2026-09-04T19:17:27.567Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-53613",
+    "PkgID": "libmount1@2.38.1-5+deb12u3",
+    "PkgName": "libmount1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "1c28517f3a673db4"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-53613",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:f919fac707feab98d3f951bc2b9be53fe9771066c108e7d413131f0c10c7db2d",
+    "Title": "util-linux: util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+    "Description": "When an /etc/fstab entry is configured with the user or users option, mount(8) validates the target path before performing the mount syscall, creating a Time-of-Check-Time-of-Use (TOCTOU) window. A local unprivileged user with write access to an ancestor directory of the mount target can swap that directory to redirect the mount to an arbitrary root-owned location, potentially escalating privileges to root.",
+    "Severity": "HIGH",
+    "VendorSeverity": {
+      "redhat": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-53613",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
+      "https://ubuntu.com/security/notices/USN-8702-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-53613"
+    ]
+  },
+  {
+    "VulnerabilityID": "CVE-2026-76642",
+    "PkgID": "libmount1@2.38.1-5+deb12u3",
+    "PkgName": "libmount1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "1c28517f3a673db4"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:57c47d30b6ac7b7b4f4bb67fc1bd660b46d2321d7ad218fc0d638352cf509c6b",
+    "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+    "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-390"
+    ],
+    "VendorSeverity": {
+      "azure": 2,
+      "photon": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-76642",
+      "https://github.com/util-linux/util-linux",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
+      "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
+      "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
+      "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+      "https://www.cve.org/CVERecord?id=CVE-2026-76642",
+      "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
+    ],
+    "PublishedDate": "2026-09-03T13:06:08.44Z",
+    "LastModifiedDate": "2026-09-24T20:28:01.78Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78408",
+    "PkgID": "libmount1@2.38.1-5+deb12u3",
+    "PkgName": "libmount1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "1c28517f3a673db4"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:6ce6075f2e6c60f025b69019808e4c7643463d2f8176dba3d07ca68f2d8a2841",
+    "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+    "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-775"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
+        "V3Score": 7.9
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/09/05/2",
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78408",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78408"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.687Z",
+    "LastModifiedDate": "2026-09-05T14:17:23.727Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78409",
+    "PkgID": "libmount1@2.38.1-5+deb12u3",
+    "PkgName": "libmount1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "1c28517f3a673db4"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:b4839da5eb079a9fd30df58d0c9ed761c03bf32a3aa6ae4d6acce4076661685d",
+    "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+    "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-59"
+    ],
+    "VendorSeverity": {
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78409",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522607",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8f2p-47x3-43mv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78409",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78409"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.833Z",
+    "LastModifiedDate": "2026-09-03T18:12:56.407Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78410",
+    "PkgID": "libmount1@2.38.1-5+deb12u3",
+    "PkgName": "libmount1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "1c28517f3a673db4"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:d1b3525d059837c3d87eabcedec2f00b644008de9a917fef2296fdbceb9580b9",
+    "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+    "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-367"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78410",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78410"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.983Z",
+    "LastModifiedDate": "2026-09-04T19:17:27.567Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2025-69720",
+    "PkgID": "libncursesw6@6.4-4",
+    "PkgName": "libncursesw6",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libncursesw6@6.4-4?arch=amd64&distro=debian-12.15",
+      "UID": "5834ee5318950104"
+    },
+    "InstalledVersion": "6.4-4",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:a2e58067964fcd8f46a6b5992975e9c8ab34e7620d96204e08e99bf0fdf4dab8",
+      "DiffID": "sha256:9639007baab8a136bc468bd5d757fdf79cf5d77b6ff2a87889071252e334fab3"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:f2a8b8f112303f54bf5a9d87faf4e2d404be796f2695a04c5aee71d523a4fa16",
+    "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+    "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-121",
+      "CWE-120"
+    ],
+    "VendorSeverity": {
+      "alma": 2,
+      "azure": 4,
+      "cbl-mariner": 4,
+      "julia": 3,
+      "nvd": 3,
+      "oracle-oval": 2,
+      "photon": 3,
+      "redhat": 2,
+      "rocky": 2,
+      "ubuntu": 1
+    },
+    "CVSS": {
+      "julia": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      },
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:5913",
+      "https://access.redhat.com/security/cve/CVE-2025-69720",
+      "https://bugzilla.redhat.com/2449037",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2449037",
+      "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-69720",
+      "https://errata.almalinux.org/10/ALSA-2026-5913.html",
+      "https://errata.rockylinux.org/RLSA-2026:5913",
+      "https://github.com/Cao-Wuhui/CVE-2025-69720",
+      "https://github.com/advisories/GHSA-9952-mrqj-h4jh",
+      "https://invisible-island.net/archives/ncurses/6.5",
+      "https://invisible-island.net/archives/ncurses/6.5/",
+      "https://invisible-island.net/ncurses",
+      "https://invisible-island.net/ncurses/",
+      "https://linux.oracle.com/cve/CVE-2025-69720.html",
+      "https://linux.oracle.com/errata/ELSA-2026-5913.html",
+      "https://marc.info/?l=ncurses-bug&m=176539968328570&w=2",
+      "https://marc.info/?l=ncurses-bug&m=176540731801330&w=2",
+      "https://marc.info/?l=ncurses-bug&m=176545557728083&w=2",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-69720",
+      "https://ubuntu.com/security/notices/USN-8503-1",
+      "https://www.cve.org/CVERecord?id=CVE-2025-69720"
+    ],
+    "PublishedDate": "2026-03-19T15:16:21.293Z",
+    "LastModifiedDate": "2026-06-17T10:00:50.423Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-53613",
+    "PkgID": "libsmartcols1@2.38.1-5+deb12u3",
+    "PkgName": "libsmartcols1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "5724e02241dee022"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-53613",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:0b7cfb636cbb0a460f86da6d4e643401b315cf09e422d11c492306015ae89396",
+    "Title": "util-linux: util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+    "Description": "When an /etc/fstab entry is configured with the user or users option, mount(8) validates the target path before performing the mount syscall, creating a Time-of-Check-Time-of-Use (TOCTOU) window. A local unprivileged user with write access to an ancestor directory of the mount target can swap that directory to redirect the mount to an arbitrary root-owned location, potentially escalating privileges to root.",
+    "Severity": "HIGH",
+    "VendorSeverity": {
+      "redhat": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-53613",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
+      "https://ubuntu.com/security/notices/USN-8702-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-53613"
+    ]
+  },
+  {
+    "VulnerabilityID": "CVE-2026-76642",
+    "PkgID": "libsmartcols1@2.38.1-5+deb12u3",
+    "PkgName": "libsmartcols1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "5724e02241dee022"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:9f909d7928714693aceadcf07acaafc5ba875678df47b1804c728794c46f3045",
+    "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+    "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-390"
+    ],
+    "VendorSeverity": {
+      "azure": 2,
+      "photon": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-76642",
+      "https://github.com/util-linux/util-linux",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
+      "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
+      "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
+      "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+      "https://www.cve.org/CVERecord?id=CVE-2026-76642",
+      "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
+    ],
+    "PublishedDate": "2026-09-03T13:06:08.44Z",
+    "LastModifiedDate": "2026-09-24T20:28:01.78Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78408",
+    "PkgID": "libsmartcols1@2.38.1-5+deb12u3",
+    "PkgName": "libsmartcols1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "5724e02241dee022"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:12eafa73da2623cc6c1c2d00562bf125145e48b0bccd2f48ce58154f83a90cf4",
+    "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+    "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-775"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
+        "V3Score": 7.9
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/09/05/2",
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78408",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78408"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.687Z",
+    "LastModifiedDate": "2026-09-05T14:17:23.727Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78409",
+    "PkgID": "libsmartcols1@2.38.1-5+deb12u3",
+    "PkgName": "libsmartcols1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "5724e02241dee022"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:30450d020ba796ad4dc4a235a3b32bd887246fc10d405477382196d940ef1da4",
+    "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+    "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-59"
+    ],
+    "VendorSeverity": {
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78409",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522607",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8f2p-47x3-43mv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78409",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78409"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.833Z",
+    "LastModifiedDate": "2026-09-03T18:12:56.407Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78410",
+    "PkgID": "libsmartcols1@2.38.1-5+deb12u3",
+    "PkgName": "libsmartcols1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "5724e02241dee022"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:13100d0988e9dd56fb1f6fc13fe339f97353caa65d93191cf7481a630a334e15",
+    "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+    "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-367"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78410",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78410"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.983Z",
+    "LastModifiedDate": "2026-09-04T19:17:27.567Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2025-7458",
+    "PkgID": "libsqlite3-0@3.40.1-2+deb12u2",
+    "PkgName": "libsqlite3-0",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libsqlite3-0@3.40.1-2%2Bdeb12u2?arch=amd64&distro=debian-12.15",
+      "UID": "55657b4335516ac6"
+    },
+    "InstalledVersion": "3.40.1-2+deb12u2",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:a2e58067964fcd8f46a6b5992975e9c8ab34e7620d96204e08e99bf0fdf4dab8",
+      "DiffID": "sha256:9639007baab8a136bc468bd5d757fdf79cf5d77b6ff2a87889071252e334fab3"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-7458",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:bf1af371e43c8175bc907951e782568106ee6944adb87334eb699314504dcf39",
+    "Title": "sqlite: SQLite integer overflow",
+    "Description": "An integer overflow in the sqlite3KeyInfoFromExprList function in SQLite versions 3.39.2 through 3.41.1 allows an attacker with the ability to execute arbitrary SQL statements to cause a denial of service or disclose sensitive information from process memory via a crafted SELECT statement with a large number of expressions in the ORDER BY clause.",
+    "Severity": "CRITICAL",
+    "CweIDs": [
+      "CWE-190"
+    ],
+    "VendorSeverity": {
+      "bitnami": 4,
+      "cbl-mariner": 2,
+      "nvd": 4,
+      "redhat": 2
+    },
+    "CVSS": {
+      "bitnami": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+        "V3Score": 9.1
+      },
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+        "V3Score": 9.1
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:L",
+        "V3Score": 6.1
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2025-7458",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-7458",
+      "https://sqlite.org/forum/forumpost/16ce2bb7a639e29b",
+      "https://sqlite.org/src/info/12ad822d9b827777",
+      "https://www.cve.org/CVERecord?id=CVE-2025-7458"
+    ],
+    "PublishedDate": "2025-07-29T13:15:28.953Z",
+    "LastModifiedDate": "2026-06-17T10:04:59.89Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-11822",
+    "PkgID": "libsqlite3-0@3.40.1-2+deb12u2",
+    "PkgName": "libsqlite3-0",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libsqlite3-0@3.40.1-2%2Bdeb12u2?arch=amd64&distro=debian-12.15",
+      "UID": "55657b4335516ac6"
+    },
+    "InstalledVersion": "3.40.1-2+deb12u2",
+    "Status": "fix_deferred",
+    "Layer": {
+      "Digest": "sha256:a2e58067964fcd8f46a6b5992975e9c8ab34e7620d96204e08e99bf0fdf4dab8",
+      "DiffID": "sha256:9639007baab8a136bc468bd5d757fdf79cf5d77b6ff2a87889071252e334fab3"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-11822",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:e80ae754cce07619c477b84830a8214a64a1fe2bfe74c9df6734c37d08fa5fdb",
+    "Title": "sqlite: SQLite: Arbitrary code execution via crafted FTS5 full-text search data",
+    "Description": "SQLite before 3.53.2 contains memory corruption vulnerabilities in the FTS5 full-text search extension that allow attackers to cause process crashes, memory exhaustion, or arbitrary code execution by supplying a crafted database with malformed FTS5 page data. Attackers can trigger an out-of-bounds read in fts5LeafSeek() via an attacker-controlled loop bound and a heap buffer overflow write in fts5ChunkIterate() through a crafted continuation page causing an integer underflow, exploitable when an FTS5 MATCH query is executed against the malicious database.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-122"
+    ],
+    "VendorSeverity": {
+      "alma": 3,
+      "amazon": 3,
+      "azure": 3,
+      "bitnami": 3,
+      "oracle-oval": 3,
+      "photon": 3,
+      "redhat": 3,
+      "rocky": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "bitnami": {
+        "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "V40Score": 8.5
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:58936",
+      "https://access.redhat.com/security/cve/CVE-2026-11822",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2487258",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2487269",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11822",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11824",
+      "https://errata.almalinux.org/9/ALSA-2026-58936.html",
+      "https://errata.rockylinux.org/RLSA-2026:58936",
+      "https://linux.oracle.com/cve/CVE-2026-11822.html",
+      "https://linux.oracle.com/errata/ELSA-2026-61242-0.html",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-11822",
+      "https://sqlite.org/releaselog/3_53_2.html",
+      "https://sqlite.org/src/info/061febcf41ca",
+      "https://sqlite.org/src/info/4a5ad516ea93",
+      "https://ubuntu.com/security/notices/USN-8480-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-11822",
+      "https://www.vulncheck.com/advisories/sqlite-before-memory-corruption-in-fts5-extension"
+    ],
+    "PublishedDate": "2026-06-09T20:16:32.15Z",
+    "LastModifiedDate": "2026-07-23T09:10:00.113Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-11824",
+    "PkgID": "libsqlite3-0@3.40.1-2+deb12u2",
+    "PkgName": "libsqlite3-0",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libsqlite3-0@3.40.1-2%2Bdeb12u2?arch=amd64&distro=debian-12.15",
+      "UID": "55657b4335516ac6"
+    },
+    "InstalledVersion": "3.40.1-2+deb12u2",
+    "Status": "fix_deferred",
+    "Layer": {
+      "Digest": "sha256:a2e58067964fcd8f46a6b5992975e9c8ab34e7620d96204e08e99bf0fdf4dab8",
+      "DiffID": "sha256:9639007baab8a136bc468bd5d757fdf79cf5d77b6ff2a87889071252e334fab3"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-11824",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:4f84f8d11a0fd54438e31e8b99a3400e64adf4c69de5bb53ab5b91b48570ce32",
+    "Title": "sqlite: SQLite: Arbitrary code execution and crash via heap-based buffer overflow in FTS5",
+    "Description": "SQLite before 3.53.2 contains a heap-based buffer overflow vulnerability in the FTS5 full-text search extension that allows attackers to cause a crash or execute arbitrary code by supplying a crafted database with malicious continuation page metadata specifying a szLeaf value smaller than 4. Attackers can trigger an integer underflow in fts5ChunkIterate() causing an inflated remaining byte count during FTS5 MATCH query processing, leading to a heap buffer overflow of attacker-controlled data in applications compiled with SQLITE_ENABLE_FTS5.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-122"
+    ],
+    "VendorSeverity": {
+      "alma": 3,
+      "amazon": 3,
+      "azure": 3,
+      "bitnami": 3,
+      "oracle-oval": 3,
+      "photon": 3,
+      "redhat": 3,
+      "rocky": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "bitnami": {
+        "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "V40Score": 8.5
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:58936",
+      "https://access.redhat.com/security/cve/CVE-2026-11824",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2487258",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2487269",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11822",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11824",
+      "https://errata.almalinux.org/9/ALSA-2026-58936.html",
+      "https://errata.rockylinux.org/RLSA-2026:58936",
+      "https://linux.oracle.com/cve/CVE-2026-11824.html",
+      "https://linux.oracle.com/errata/ELSA-2026-58938.html",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-11824",
+      "https://sqlite.org/releaselog/3_53_2.html",
+      "https://sqlite.org/src/info/061febcf41ca",
+      "https://sqlite.org/src/info/4a5ad516ea93",
+      "https://ubuntu.com/security/notices/USN-8480-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-11824",
+      "https://www.vulncheck.com/advisories/sqlite-before-heap-buffer-overflow-via-fts5-fts5chunkiterate"
+    ],
+    "PublishedDate": "2026-06-09T20:16:32.3Z",
+    "LastModifiedDate": "2026-07-23T09:10:00.113Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-16742",
+    "PkgID": "libsystemd0@252.39-1~deb12u2",
+    "PkgName": "libsystemd0",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libsystemd0@252.39-1~deb12u2?arch=amd64&distro=debian-12.15",
+      "UID": "b17b1605ea6e3b2c"
+    },
+    "InstalledVersion": "252.39-1~deb12u2",
+    "Status": "fix_deferred",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:93d735bfe0ff5ea6c39ef67d02d6eec5c7a909b73fb31cf5e37f48d1ec78e05f",
+    "Title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+    "Description": "systemd-homed contains a local privilege escalation bug via arbitrary system group addition to a local, logged in, homed-managed user",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-269",
+      "CWE-347"
+    ],
+    "VendorSeverity": {
+      "azure": 2,
+      "redhat": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "V3Score": 8.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-16742",
+      "https://github.com/systemd/systemd/security/advisories/GHSA-jm29-p7hh-vjhv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-16742",
+      "https://ubuntu.com/security/notices/USN-8626-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-16742"
+    ],
+    "PublishedDate": "2026-08-10T14:17:21.277Z",
+    "LastModifiedDate": "2026-09-01T20:54:51.287Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2025-69720",
+    "PkgID": "libtinfo6@6.4-4",
+    "PkgName": "libtinfo6",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libtinfo6@6.4-4?arch=amd64&distro=debian-12.15",
+      "UID": "35a440edb17e1ce3"
+    },
+    "InstalledVersion": "6.4-4",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:a05bc27b1b49f8f278df56d66a199029b4e962a797e161fb6d6c89052374c5c1",
+    "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+    "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-121",
+      "CWE-120"
+    ],
+    "VendorSeverity": {
+      "alma": 2,
+      "azure": 4,
+      "cbl-mariner": 4,
+      "julia": 3,
+      "nvd": 3,
+      "oracle-oval": 2,
+      "photon": 3,
+      "redhat": 2,
+      "rocky": 2,
+      "ubuntu": 1
+    },
+    "CVSS": {
+      "julia": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      },
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:5913",
+      "https://access.redhat.com/security/cve/CVE-2025-69720",
+      "https://bugzilla.redhat.com/2449037",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2449037",
+      "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-69720",
+      "https://errata.almalinux.org/10/ALSA-2026-5913.html",
+      "https://errata.rockylinux.org/RLSA-2026:5913",
+      "https://github.com/Cao-Wuhui/CVE-2025-69720",
+      "https://github.com/advisories/GHSA-9952-mrqj-h4jh",
+      "https://invisible-island.net/archives/ncurses/6.5",
+      "https://invisible-island.net/archives/ncurses/6.5/",
+      "https://invisible-island.net/ncurses",
+      "https://invisible-island.net/ncurses/",
+      "https://linux.oracle.com/cve/CVE-2025-69720.html",
+      "https://linux.oracle.com/errata/ELSA-2026-5913.html",
+      "https://marc.info/?l=ncurses-bug&m=176539968328570&w=2",
+      "https://marc.info/?l=ncurses-bug&m=176540731801330&w=2",
+      "https://marc.info/?l=ncurses-bug&m=176545557728083&w=2",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-69720",
+      "https://ubuntu.com/security/notices/USN-8503-1",
+      "https://www.cve.org/CVERecord?id=CVE-2025-69720"
+    ],
+    "PublishedDate": "2026-03-19T15:16:21.293Z",
+    "LastModifiedDate": "2026-06-17T10:00:50.423Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-16742",
+    "PkgID": "libudev1@252.39-1~deb12u2",
+    "PkgName": "libudev1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libudev1@252.39-1~deb12u2?arch=amd64&distro=debian-12.15",
+      "UID": "3c4724c0041c8265"
+    },
+    "InstalledVersion": "252.39-1~deb12u2",
+    "Status": "fix_deferred",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:3409cf8f8337b710a66b6351b6dc4ad1d1d1dc5ba819c52e30a97bb701de4280",
+    "Title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+    "Description": "systemd-homed contains a local privilege escalation bug via arbitrary system group addition to a local, logged in, homed-managed user",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-269",
+      "CWE-347"
+    ],
+    "VendorSeverity": {
+      "azure": 2,
+      "redhat": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "V3Score": 8.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-16742",
+      "https://github.com/systemd/systemd/security/advisories/GHSA-jm29-p7hh-vjhv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-16742",
+      "https://ubuntu.com/security/notices/USN-8626-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-16742"
+    ],
+    "PublishedDate": "2026-08-10T14:17:21.277Z",
+    "LastModifiedDate": "2026-09-01T20:54:51.287Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-53613",
+    "PkgID": "libuuid1@2.38.1-5+deb12u3",
+    "PkgName": "libuuid1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "d649adb64a1fff7d"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-53613",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:2ef0c8033676fc6caabe4272080fb24abc62a40fb3da50c415c9cdbf03f477ba",
+    "Title": "util-linux: util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+    "Description": "When an /etc/fstab entry is configured with the user or users option, mount(8) validates the target path before performing the mount syscall, creating a Time-of-Check-Time-of-Use (TOCTOU) window. A local unprivileged user with write access to an ancestor directory of the mount target can swap that directory to redirect the mount to an arbitrary root-owned location, potentially escalating privileges to root.",
+    "Severity": "HIGH",
+    "VendorSeverity": {
+      "redhat": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-53613",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
+      "https://ubuntu.com/security/notices/USN-8702-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-53613"
+    ]
+  },
+  {
+    "VulnerabilityID": "CVE-2026-76642",
+    "PkgID": "libuuid1@2.38.1-5+deb12u3",
+    "PkgName": "libuuid1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "d649adb64a1fff7d"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:27556a4a11f8a7d9bbf1e43e47149869fa88067756dde906826d3f849d10e1ad",
+    "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+    "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-390"
+    ],
+    "VendorSeverity": {
+      "azure": 2,
+      "photon": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-76642",
+      "https://github.com/util-linux/util-linux",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
+      "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
+      "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
+      "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+      "https://www.cve.org/CVERecord?id=CVE-2026-76642",
+      "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
+    ],
+    "PublishedDate": "2026-09-03T13:06:08.44Z",
+    "LastModifiedDate": "2026-09-24T20:28:01.78Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78408",
+    "PkgID": "libuuid1@2.38.1-5+deb12u3",
+    "PkgName": "libuuid1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "d649adb64a1fff7d"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:ae8bd0d687d53ee7f1b809ec1fb031456abc280ad75e7b0c1fa66644e5560654",
+    "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+    "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-775"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
+        "V3Score": 7.9
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/09/05/2",
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78408",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78408"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.687Z",
+    "LastModifiedDate": "2026-09-05T14:17:23.727Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78409",
+    "PkgID": "libuuid1@2.38.1-5+deb12u3",
+    "PkgName": "libuuid1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "d649adb64a1fff7d"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:36621e56823a158f72337097869d80b645ba0d5f72c98948a4e01bcfa7c824a6",
+    "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+    "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-59"
+    ],
+    "VendorSeverity": {
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78409",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522607",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8f2p-47x3-43mv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78409",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78409"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.833Z",
+    "LastModifiedDate": "2026-09-03T18:12:56.407Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78410",
+    "PkgID": "libuuid1@2.38.1-5+deb12u3",
+    "PkgName": "libuuid1",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "d649adb64a1fff7d"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:18813ef990d905068e313fa2d9c22c39dcf355059093b6be898597974a4ba0a5",
+    "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+    "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-367"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78410",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78410"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.983Z",
+    "LastModifiedDate": "2026-09-04T19:17:27.567Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-53613",
+    "PkgID": "mount@2.38.1-5+deb12u3",
+    "PkgName": "mount",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "db6b596e9b2c0272"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-53613",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:b346dc009c81aaf450e56030d539c1a604a10c3a7f0ef910ee84cb9afda31af9",
+    "Title": "util-linux: util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+    "Description": "When an /etc/fstab entry is configured with the user or users option, mount(8) validates the target path before performing the mount syscall, creating a Time-of-Check-Time-of-Use (TOCTOU) window. A local unprivileged user with write access to an ancestor directory of the mount target can swap that directory to redirect the mount to an arbitrary root-owned location, potentially escalating privileges to root.",
+    "Severity": "HIGH",
+    "VendorSeverity": {
+      "redhat": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-53613",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
+      "https://ubuntu.com/security/notices/USN-8702-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-53613"
+    ]
+  },
+  {
+    "VulnerabilityID": "CVE-2026-76642",
+    "PkgID": "mount@2.38.1-5+deb12u3",
+    "PkgName": "mount",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "db6b596e9b2c0272"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:eda53a1c1093f6b75a52487f9d2bdc8179f47f34c7ced2500a00b69430fb0fbf",
+    "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+    "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-390"
+    ],
+    "VendorSeverity": {
+      "azure": 2,
+      "photon": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-76642",
+      "https://github.com/util-linux/util-linux",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
+      "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
+      "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
+      "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+      "https://www.cve.org/CVERecord?id=CVE-2026-76642",
+      "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
+    ],
+    "PublishedDate": "2026-09-03T13:06:08.44Z",
+    "LastModifiedDate": "2026-09-24T20:28:01.78Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78408",
+    "PkgID": "mount@2.38.1-5+deb12u3",
+    "PkgName": "mount",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "db6b596e9b2c0272"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:d799a9a9417b423ecf82ca8fa2bffb4e4337443b6fe8c0a78e4b2b3b1d9ac8b6",
+    "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+    "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-775"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
+        "V3Score": 7.9
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/09/05/2",
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78408",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78408"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.687Z",
+    "LastModifiedDate": "2026-09-05T14:17:23.727Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78409",
+    "PkgID": "mount@2.38.1-5+deb12u3",
+    "PkgName": "mount",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "db6b596e9b2c0272"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:c11fdb0f8dfbc94193a4c3ffafd1f2a3983f800121e76cebd8cfbab4f92b1444",
+    "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+    "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-59"
+    ],
+    "VendorSeverity": {
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78409",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522607",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8f2p-47x3-43mv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78409",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78409"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.833Z",
+    "LastModifiedDate": "2026-09-03T18:12:56.407Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78410",
+    "PkgID": "mount@2.38.1-5+deb12u3",
+    "PkgName": "mount",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "db6b596e9b2c0272"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:553eefe8b8d946a1d3392f460248e90664dd90863c8ae2dbd8f5b84aee6fb721",
+    "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+    "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-367"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78410",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78410"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.983Z",
+    "LastModifiedDate": "2026-09-04T19:17:27.567Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2025-69720",
+    "PkgID": "ncurses-base@6.4-4",
+    "PkgName": "ncurses-base",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/ncurses-base@6.4-4?arch=all&distro=debian-12.15",
+      "UID": "8e69deb4f19b17b3"
+    },
+    "InstalledVersion": "6.4-4",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:d498af30831c4033fb43f1dababcd9c0ff9998e386576d1e8c61075e61f25306",
+    "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+    "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-121",
+      "CWE-120"
+    ],
+    "VendorSeverity": {
+      "alma": 2,
+      "azure": 4,
+      "cbl-mariner": 4,
+      "julia": 3,
+      "nvd": 3,
+      "oracle-oval": 2,
+      "photon": 3,
+      "redhat": 2,
+      "rocky": 2,
+      "ubuntu": 1
+    },
+    "CVSS": {
+      "julia": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      },
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:5913",
+      "https://access.redhat.com/security/cve/CVE-2025-69720",
+      "https://bugzilla.redhat.com/2449037",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2449037",
+      "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-69720",
+      "https://errata.almalinux.org/10/ALSA-2026-5913.html",
+      "https://errata.rockylinux.org/RLSA-2026:5913",
+      "https://github.com/Cao-Wuhui/CVE-2025-69720",
+      "https://github.com/advisories/GHSA-9952-mrqj-h4jh",
+      "https://invisible-island.net/archives/ncurses/6.5",
+      "https://invisible-island.net/archives/ncurses/6.5/",
+      "https://invisible-island.net/ncurses",
+      "https://invisible-island.net/ncurses/",
+      "https://linux.oracle.com/cve/CVE-2025-69720.html",
+      "https://linux.oracle.com/errata/ELSA-2026-5913.html",
+      "https://marc.info/?l=ncurses-bug&m=176539968328570&w=2",
+      "https://marc.info/?l=ncurses-bug&m=176540731801330&w=2",
+      "https://marc.info/?l=ncurses-bug&m=176545557728083&w=2",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-69720",
+      "https://ubuntu.com/security/notices/USN-8503-1",
+      "https://www.cve.org/CVERecord?id=CVE-2025-69720"
+    ],
+    "PublishedDate": "2026-03-19T15:16:21.293Z",
+    "LastModifiedDate": "2026-06-17T10:00:50.423Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2025-69720",
+    "PkgID": "ncurses-bin@6.4-4",
+    "PkgName": "ncurses-bin",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/ncurses-bin@6.4-4?arch=amd64&distro=debian-12.15",
+      "UID": "e3f559220e0fbad1"
+    },
+    "InstalledVersion": "6.4-4",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:892d558e745be1479a13c4d3c8dcb6b67bf7d10d29f657581311143086ac854d",
+    "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+    "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-121",
+      "CWE-120"
+    ],
+    "VendorSeverity": {
+      "alma": 2,
+      "azure": 4,
+      "cbl-mariner": 4,
+      "julia": 3,
+      "nvd": 3,
+      "oracle-oval": 2,
+      "photon": 3,
+      "redhat": 2,
+      "rocky": 2,
+      "ubuntu": 1
+    },
+    "CVSS": {
+      "julia": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      },
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:5913",
+      "https://access.redhat.com/security/cve/CVE-2025-69720",
+      "https://bugzilla.redhat.com/2449037",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2449037",
+      "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-69720",
+      "https://errata.almalinux.org/10/ALSA-2026-5913.html",
+      "https://errata.rockylinux.org/RLSA-2026:5913",
+      "https://github.com/Cao-Wuhui/CVE-2025-69720",
+      "https://github.com/advisories/GHSA-9952-mrqj-h4jh",
+      "https://invisible-island.net/archives/ncurses/6.5",
+      "https://invisible-island.net/archives/ncurses/6.5/",
+      "https://invisible-island.net/ncurses",
+      "https://invisible-island.net/ncurses/",
+      "https://linux.oracle.com/cve/CVE-2025-69720.html",
+      "https://linux.oracle.com/errata/ELSA-2026-5913.html",
+      "https://marc.info/?l=ncurses-bug&m=176539968328570&w=2",
+      "https://marc.info/?l=ncurses-bug&m=176540731801330&w=2",
+      "https://marc.info/?l=ncurses-bug&m=176545557728083&w=2",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-69720",
+      "https://ubuntu.com/security/notices/USN-8503-1",
+      "https://www.cve.org/CVERecord?id=CVE-2025-69720"
+    ],
+    "PublishedDate": "2026-03-19T15:16:21.293Z",
+    "LastModifiedDate": "2026-06-17T10:00:50.423Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-13221",
+    "PkgID": "perl-base@5.36.0-7+deb12u3",
+    "PkgName": "perl-base",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "4d96814618e564ec"
+    },
+    "InstalledVersion": "5.36.0-7+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-13221",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:2d9d53cdb5faa0c15853add2989e4a14ba962ed81eca38357c50ca3a496c82f4",
+    "Title": "perl: Perl: Incorrect regular expression processing via large regular expressions",
+    "Description": "Perl versions before 5.40.5-RC1, from 5.41.0 before 5.42.3-RC1, from 5.43.0 before 5.43.10 produce silently incorrect regular expression matches when an alternation of more than 65535 fixed string branches is compiled into a trie in Perl_study_chunk.\n\nWhen such branches are combined into a trie, the delta between the first branch and the shared tail is stored in a 16-bit field. A branch count above 65535 overflows the field, and the trie's match decision table is truncated with no warning or error.\n\nA pattern of this shape produces false positive matches (matching strings it should not) and false negative matches (failing to match strings it should). When such a pattern gates an access or filtering decision, the result is wrong.",
+    "Severity": "CRITICAL",
+    "CweIDs": [
+      "CWE-190"
+    ],
+    "VendorSeverity": {
+      "alma": 2,
+      "azure": 2,
+      "nvd": 4,
+      "oracle-oval": 2,
+      "photon": 4,
+      "redhat": 2,
+      "rocky": 2,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+        "V3Score": 9.1
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:H/A:N",
+        "V3Score": 5.9
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/07/13/5",
+      "https://access.redhat.com/errata/RHSA-2026:67155",
+      "https://access.redhat.com/security/cve/CVE-2026-13221",
+      "https://bugzilla.redhat.com/2499727",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2499727",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13221",
+      "https://errata.almalinux.org/9/ALSA-2026-67155.html",
+      "https://errata.rockylinux.org/RLSA-2026:67155",
+      "https://github.com/Perl/perl5/commit/03f74bbbd3a68350d926ee93d56ee4808c28c4c7.patch",
+      "https://github.com/Perl/perl5/issues/23388",
+      "https://linux.oracle.com/cve/CVE-2026-13221.html",
+      "https://linux.oracle.com/errata/ELSA-2026-67278-0.html",
+      "https://lists.security.metacpan.org/cve-announce/msg/41780104/",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-13221",
+      "https://ubuntu.com/security/notices/USN-8675-1",
+      "https://ubuntu.com/security/notices/USN-8675-2",
+      "https://ubuntu.com/security/notices/USN-8684-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-13221"
+    ],
+    "PublishedDate": "2026-07-13T17:16:48.923Z",
+    "LastModifiedDate": "2026-09-08T22:17:37.217Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-42496",
+    "PkgID": "perl-base@5.36.0-7+deb12u3",
+    "PkgName": "perl-base",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "4d96814618e564ec"
+    },
+    "InstalledVersion": "5.36.0-7+deb12u3",
+    "Status": "fix_deferred",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42496",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:b6d621e91e5d77a7861e98f1cc05b1b001ec7447bc1c77c8542f06decf3e4eb4",
+    "Title": "perl-archive-tar: perl-archive-tar: Path traversal via crafted symlinks allows arbitrary file access",
+    "Description": "Archive::Tar versions before 3.08 for Perl extract symlinks with attacker controlled targets outside the extraction directory.\n\n_make_special_file() passes the tar header's linkname to symlink() without validating it against absolute paths or .. segments. The secure-extract mode check that guards regular file extraction does not cover the symlink target.\n\nA subsequent open through the extracted name reads or writes the attacker chosen path.",
+    "Severity": "CRITICAL",
+    "CweIDs": [
+      "CWE-59",
+      "CWE-22"
+    ],
+    "VendorSeverity": {
+      "alma": 3,
+      "amazon": 3,
+      "azure": 3,
+      "nvd": 4,
+      "oracle-oval": 3,
+      "redhat": 3,
+      "rocky": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "V3Score": 9.1
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H",
+        "V3Score": 8.2
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:30851",
+      "https://access.redhat.com/errata/RHSA-2026:30852",
+      "https://access.redhat.com/errata/RHSA-2026:30856",
+      "https://access.redhat.com/errata/RHSA-2026:30857",
+      "https://access.redhat.com/security/cve/CVE-2026-42496",
+      "https://bugzilla.redhat.com/2481314",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2481314",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42496",
+      "https://errata.almalinux.org/9/ALSA-2026-30856.html",
+      "https://errata.rockylinux.org/RLSA-2026:30856",
+      "https://github.com/jib/archive-tar-new/commit/17c873492a05eddc0de18c1485e0b2cccd5a9158.patch",
+      "https://linux.oracle.com/cve/CVE-2026-42496.html",
+      "https://linux.oracle.com/errata/ELSA-2026-30857.html",
+      "https://lists.security.metacpan.org/cve-announce/msg/40396459/",
+      "https://metacpan.org/release/BINGOS/Archive-Tar-3.08/changes",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-42496",
+      "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-42496.json",
+      "https://ubuntu.com/security/notices/USN-8467-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-42496",
+      "https://www.cve.org/CVERecord?id=CVE-2026-42497"
+    ],
+    "PublishedDate": "2026-05-26T02:16:40.13Z",
+    "LastModifiedDate": "2026-07-24T10:10:00.197Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-8376",
+    "PkgID": "perl-base@5.36.0-7+deb12u3",
+    "PkgName": "perl-base",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "4d96814618e564ec"
+    },
+    "InstalledVersion": "5.36.0-7+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-8376",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:2fbd0e15609002c899b28e656b2782c7f8e1e4be551645656dc84e146594723c",
+    "Title": "perl: Perl: Heap buffer overflow when compiling regular expressions on 32-bit builds",
+    "Description": "Perl versions before 5.40.5-RC1, from 5.41.0 before 5.42.3-RC1, from 5.43.0 before 5.43.11 have a heap buffer overflow when compiling regular expressions with a repeated fixed string on 32-bit builds.\n\nPerl_study_chunk in regcomp_study.c checked the size of the joined substring buffer in characters rather than bytes. For a quantified fixed substring with a large minimum count, the byte length mincount * l could overflow SSize_t, producing an undersized SvGROW allocation; the subsequent copy writes past the end of the buffer.\n\nA caller that compiles an attacker-controlled regular expression on a 32-bit perl build triggers a heap buffer overflow at compile time.",
+    "Severity": "CRITICAL",
+    "CweIDs": [
+      "CWE-680"
+    ],
+    "VendorSeverity": {
+      "amazon": 2,
+      "azure": 2,
+      "nvd": 4,
+      "photon": 4,
+      "redhat": 2,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 9.8
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+        "V3Score": 5.7
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/05/26/1",
+      "https://access.redhat.com/security/cve/CVE-2026-8376",
+      "https://github.com/Perl/perl5/commit/5e7f119eb2bb1181be908701f22bf7068e722f1c.patch",
+      "https://github.com/Perl/perl5/pull/24433",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-8376",
+      "https://ubuntu.com/security/notices/USN-8467-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-8376"
+    ],
+    "PublishedDate": "2026-05-26T00:16:57.15Z",
+    "LastModifiedDate": "2026-09-08T22:19:18.373Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-42497",
+    "PkgID": "perl-base@5.36.0-7+deb12u3",
+    "PkgName": "perl-base",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "4d96814618e564ec"
+    },
+    "InstalledVersion": "5.36.0-7+deb12u3",
+    "Status": "fix_deferred",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42497",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:2c7408a98afe526de38d4c06f64edcde379d0eb073ba338eea389376bbcd4b30",
+    "Title": "perl-Archive-Tar: perl-Archive-Tar: Arbitrary file modification via crafted hardlinks during archive extraction",
+    "Description": "Archive::Tar versions before 3.08 for Perl extract hardlinks to attacker controlled paths outside the extraction directory.\n\n_make_special_file() passes the tar header's linkname to link() without validating it against absolute paths or .. segments, creating a hardlink that shares the victim file's inode.\n\nA subsequent write through the extracted name modifies the victim file, and the post-extraction chmod, chown, and utime block in _extract_file() (guarded only against symlinks via -l) applies the tar header's mode, owner, and timestamps to the shared inode during extraction alone.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-59",
+      "CWE-732"
+    ],
+    "VendorSeverity": {
+      "amazon": 3,
+      "azure": 2,
+      "nvd": 3,
+      "redhat": 2,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "V3Score": 7.5
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:H/A:H",
+        "V3Score": 6.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-42497",
+      "https://github.com/jib/archive-tar-new/commit/17c873492a05eddc0de18c1485e0b2cccd5a9158.patch",
+      "https://lists.security.metacpan.org/cve-announce/msg/40396457/",
+      "https://metacpan.org/release/BINGOS/Archive-Tar-3.08/changes",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-42497",
+      "https://www.cve.org/CVERecord?id=CVE-2026-42496",
+      "https://www.cve.org/CVERecord?id=CVE-2026-42497"
+    ],
+    "PublishedDate": "2026-05-26T02:16:40.25Z",
+    "LastModifiedDate": "2026-07-24T11:10:00.17Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-48962",
+    "PkgID": "perl-base@5.36.0-7+deb12u3",
+    "PkgName": "perl-base",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "4d96814618e564ec"
+    },
+    "InstalledVersion": "5.36.0-7+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-48962",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:ed40457cbda33acf3ca3d37ee9177bddde2e6e6c1f6cdb3b2fa927d41bd268e3",
+    "Title": "perl-IO-Compress: perl-IO-Compress: Arbitrary code execution via attacker-controlled output glob",
+    "Description": "IO::Compress versions before 2.220 for Perl can execute arbitrary code in File::GlobMapper via an attacker-controlled output glob.\n\n_parseOutputGlob() wraps the caller-supplied output glob string in double quotes and stores it in the parser state; _getFiles() then runs the stored expression through eval STRING. A literal double quote in the output glob closes the dquote wrapper, and the characters that follow are evaluated as Perl.\n\nArbitrary Perl in the output glob executes at the calling process's privilege.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-95",
+      "CWE-94"
+    ],
+    "VendorSeverity": {
+      "alma": 3,
+      "amazon": 3,
+      "azure": 3,
+      "oracle-oval": 3,
+      "redhat": 3,
+      "rocky": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/05/27/4",
+      "https://access.redhat.com/errata/RHSA-2026:29182",
+      "https://access.redhat.com/errata/RHSA-2026:29210",
+      "https://access.redhat.com/errata/RHSA-2026:29867",
+      "https://access.redhat.com/errata/RHSA-2026:29941",
+      "https://access.redhat.com/errata/RHSA-2026:30085",
+      "https://access.redhat.com/errata/RHSA-2026:30086",
+      "https://access.redhat.com/errata/RHSA-2026:30115",
+      "https://access.redhat.com/errata/RHSA-2026:30843",
+      "https://access.redhat.com/errata/RHSA-2026:30851",
+      "https://access.redhat.com/errata/RHSA-2026:30858",
+      "https://access.redhat.com/errata/RHSA-2026:30859",
+      "https://access.redhat.com/errata/RHSA-2026:30860",
+      "https://access.redhat.com/errata/RHSA-2026:50262",
+      "https://access.redhat.com/security/cve/CVE-2026-48962",
+      "https://bugzilla.redhat.com/2481767",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2481767",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-48962",
+      "https://errata.almalinux.org/9/ALSA-2026-30859.html",
+      "https://errata.rockylinux.org/RLSA-2026:30859",
+      "https://github.com/pmqs/IO-Compress/commit/f2db247bf90d4cc7ee2710be384946081f3b4610.patch",
+      "https://linux.oracle.com/cve/CVE-2026-48962.html",
+      "https://linux.oracle.com/errata/ELSA-2026-30860.html",
+      "https://lists.security.metacpan.org/cve-announce/msg/40434385/",
+      "https://metacpan.org/release/PMQS/IO-Compress-2.220/changes",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-48962",
+      "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-48962.json",
+      "https://ubuntu.com/security/notices/USN-8684-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-48962"
+    ],
+    "PublishedDate": "2026-05-27T04:16:31.333Z",
+    "LastModifiedDate": "2026-08-05T13:23:22.46Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-57432",
+    "PkgID": "perl-base@5.36.0-7+deb12u3",
+    "PkgName": "perl-base",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "4d96814618e564ec"
+    },
+    "InstalledVersion": "5.36.0-7+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-57432",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:fea6d4679b566ec193e2240a2c3e45f76f8e0d6a0ed9e49ebe677c31078599ba",
+    "Title": "perl: Perl: Information disclosure via integer overflow in pack/unpack operations",
+    "Description": "Perl versions before 5.40.5-RC1, from 5.41.0 before 5.42.3-RC1, from 5.43.0 before 5.43.11 have an integer overflow in S_measure_struct leading to an out-of-bounds heap read in pack and unpack.\n\nS_measure_struct adds each item's size times its repeat count to a running total with no overflow check, so a large repeat count in a pack or unpack template wraps the signed SSize_t total negative. The @, X, and x position codes then guard their moves with a signed length comparison that passes when the length is negative, advancing the buffer pointer out of bounds.\n\nA template derived from untrusted input can read heap memory past the buffer and return it to the caller.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-125",
+      "CWE-190"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "nvd": 3,
+      "photon": 3,
+      "redhat": 2,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 8.4
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:N/A:N",
+        "V3Score": 5
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/07/13/6",
+      "https://access.redhat.com/security/cve/CVE-2026-57432",
+      "https://github.com/Perl/perl5/commit/40754edc72dd3e513d758153c0e2f0215897740e.patch",
+      "https://github.com/Perl/perl5/commit/5f7eb6bbbe0510964e3fb1d6bb691e5445913e55.patch",
+      "https://lists.security.metacpan.org/cve-announce/msg/41780102/",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-57432",
+      "https://ubuntu.com/security/notices/USN-8675-1",
+      "https://ubuntu.com/security/notices/USN-8675-2",
+      "https://ubuntu.com/security/notices/USN-8684-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-57432"
+    ],
+    "PublishedDate": "2026-07-13T17:17:55.67Z",
+    "LastModifiedDate": "2026-09-08T22:18:30.64Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-57433",
+    "PkgID": "perl-base@5.36.0-7+deb12u3",
+    "PkgName": "perl-base",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "4d96814618e564ec"
+    },
+    "InstalledVersion": "5.36.0-7+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-57433",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:bfb7adbf6b4a028f57748a8136b80005fc2900c851b1c39d76ce353decd5839e",
+    "Title": "Storable: Storable: Denial of Service via signed integer overflow in deserialization",
+    "Description": "Storable versions before 3.41 for Perl have a signed integer overflow when deserializing a crafted SX_HOOK record.\n\nretrieve_hook_common reads a signed 32-bit item count from an SX_HOOK record and calls av_extend with that count plus one. A count of I32_MAX wraps the addition to a negative value.\n\nA crafted blob passed to thaw or retrieve triggers the overflow; av_extend receives the negative count and dies with a panic, terminating the deserialization.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-190"
+    ],
+    "VendorSeverity": {
+      "azure": 4,
+      "redhat": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "V3Score": 7.5
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/07/13/7",
+      "https://access.redhat.com/security/cve/CVE-2026-57433",
+      "https://github.com/Perl/perl5/commit/e4f681784bcdeaa91ff02a2fa4cdcae5c46779d7.patch",
+      "https://lists.security.metacpan.org/cve-announce/msg/41780100/",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-57433",
+      "https://ubuntu.com/security/notices/USN-8675-1",
+      "https://ubuntu.com/security/notices/USN-8675-2",
+      "https://ubuntu.com/security/notices/USN-8684-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-57433"
+    ],
+    "PublishedDate": "2026-07-13T17:17:55.783Z",
+    "LastModifiedDate": "2026-07-14T17:47:20.473Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-9538",
+    "PkgID": "perl-base@5.36.0-7+deb12u3",
+    "PkgName": "perl-base",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "4d96814618e564ec"
+    },
+    "InstalledVersion": "5.36.0-7+deb12u3",
+    "Status": "fix_deferred",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-9538",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:d1599b0fae91271addee81e5a1e72536cfabfd04f4ba6b2e852795b0bf61c9e4",
+    "Title": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
+    "Description": "Archive::Tar versions before 3.10 for Perl allow memory exhaustion via attacker controlled entry size field in tar header.\n\n_read_tar() reads each entry's payload with $handle->read($$data, $block), where $block is derived from the entry's 12-byte size field in the tar header with no upper bound on that value.\n\nA crafted header declaring a multi-gigabyte size causes Perl to allocate a scalar of that size.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-789"
+    ],
+    "VendorSeverity": {
+      "alma": 3,
+      "amazon": 3,
+      "nvd": 3,
+      "oracle-oval": 3,
+      "redhat": 3,
+      "rocky": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "V3Score": 7.5
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "V3Score": 7.5
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/05/26/4",
+      "https://access.redhat.com/errata/RHSA-2026:49525",
+      "https://access.redhat.com/security/cve/CVE-2026-9538",
+      "https://bugzilla.redhat.com/2481315",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2481315",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-9538",
+      "https://errata.almalinux.org/9/ALSA-2026-49525.html",
+      "https://errata.rockylinux.org/RLSA-2026:49525",
+      "https://github.com/jib/archive-tar-new/commit/f9af01426038e29d9578825a0cd3626946ab08c7.patch",
+      "https://linux.oracle.com/cve/CVE-2026-9538.html",
+      "https://linux.oracle.com/errata/ELSA-2026-49525.html",
+      "https://lists.security.metacpan.org/cve-announce/msg/40396448/",
+      "https://metacpan.org/release/BINGOS/Archive-Tar-3.10/changes",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-9538",
+      "https://ubuntu.com/security/notices/USN-8684-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-9538"
+    ],
+    "PublishedDate": "2026-05-26T02:16:41.15Z",
+    "LastModifiedDate": "2026-07-23T11:10:00.12Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-53613",
+    "PkgID": "util-linux@2.38.1-5+deb12u3",
+    "PkgName": "util-linux",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "c50a1829816b9d94"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-53613",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:25ec611f6baf1feeef655df1c93bd3500ce1ef71173abf33781e653f6b5ef801",
+    "Title": "util-linux: util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+    "Description": "When an /etc/fstab entry is configured with the user or users option, mount(8) validates the target path before performing the mount syscall, creating a Time-of-Check-Time-of-Use (TOCTOU) window. A local unprivileged user with write access to an ancestor directory of the mount target can swap that directory to redirect the mount to an arbitrary root-owned location, potentially escalating privileges to root.",
+    "Severity": "HIGH",
+    "VendorSeverity": {
+      "redhat": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-53613",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
+      "https://ubuntu.com/security/notices/USN-8702-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-53613"
+    ]
+  },
+  {
+    "VulnerabilityID": "CVE-2026-76642",
+    "PkgID": "util-linux@2.38.1-5+deb12u3",
+    "PkgName": "util-linux",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "c50a1829816b9d94"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:85b0e6f82648ca44de8c9f7f6c7f07de9aa78bc0adf3c4d473d076f5c89523cd",
+    "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+    "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-390"
+    ],
+    "VendorSeverity": {
+      "azure": 2,
+      "photon": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-76642",
+      "https://github.com/util-linux/util-linux",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
+      "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
+      "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
+      "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+      "https://www.cve.org/CVERecord?id=CVE-2026-76642",
+      "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
+    ],
+    "PublishedDate": "2026-09-03T13:06:08.44Z",
+    "LastModifiedDate": "2026-09-24T20:28:01.78Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78408",
+    "PkgID": "util-linux@2.38.1-5+deb12u3",
+    "PkgName": "util-linux",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "c50a1829816b9d94"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:2332543f803bbb0760652949c678aea1c82e2edc99d0ab8097364e97ae79aa66",
+    "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+    "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-775"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
+        "V3Score": 7.9
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/09/05/2",
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78408",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78408"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.687Z",
+    "LastModifiedDate": "2026-09-05T14:17:23.727Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78409",
+    "PkgID": "util-linux@2.38.1-5+deb12u3",
+    "PkgName": "util-linux",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "c50a1829816b9d94"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:e0f09b014f89b7cc3397889877fc381bd6d25aa4dc9f08f623a878967adc7948",
+    "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+    "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-59"
+    ],
+    "VendorSeverity": {
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78409",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522607",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8f2p-47x3-43mv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78409",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78409"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.833Z",
+    "LastModifiedDate": "2026-09-03T18:12:56.407Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78410",
+    "PkgID": "util-linux@2.38.1-5+deb12u3",
+    "PkgName": "util-linux",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "c50a1829816b9d94"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:cd1a608fbed6babb45c9163d282b5b14362e5499bd89c51602b18d20bfcf3935",
+    "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+    "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-367"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78410",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78410"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.983Z",
+    "LastModifiedDate": "2026-09-04T19:17:27.567Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-53613",
+    "PkgID": "util-linux-extra@2.38.1-5+deb12u3",
+    "PkgName": "util-linux-extra",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "ec22fa64ac4832d8"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-53613",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:53d60a028f537cc11ebcd9cc4be175822a481ba637ae56a87830eb636c889f5c",
+    "Title": "util-linux: util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+    "Description": "When an /etc/fstab entry is configured with the user or users option, mount(8) validates the target path before performing the mount syscall, creating a Time-of-Check-Time-of-Use (TOCTOU) window. A local unprivileged user with write access to an ancestor directory of the mount target can swap that directory to redirect the mount to an arbitrary root-owned location, potentially escalating privileges to root.",
+    "Severity": "HIGH",
+    "VendorSeverity": {
+      "redhat": 3,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-53613",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
+      "https://ubuntu.com/security/notices/USN-8702-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-53613"
+    ]
+  },
+  {
+    "VulnerabilityID": "CVE-2026-76642",
+    "PkgID": "util-linux-extra@2.38.1-5+deb12u3",
+    "PkgName": "util-linux-extra",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "ec22fa64ac4832d8"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:8666094f0e2ddb0c0223e771de23d01f8b656f671043b77df842063b4a84b9dd",
+    "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+    "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-390"
+    ],
+    "VendorSeverity": {
+      "azure": 2,
+      "photon": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-76642",
+      "https://github.com/util-linux/util-linux",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
+      "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
+      "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
+      "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
+      "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
+      "https://www.cve.org/CVERecord?id=CVE-2026-76642",
+      "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
+    ],
+    "PublishedDate": "2026-09-03T13:06:08.44Z",
+    "LastModifiedDate": "2026-09-24T20:28:01.78Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78408",
+    "PkgID": "util-linux-extra@2.38.1-5+deb12u3",
+    "PkgName": "util-linux-extra",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "ec22fa64ac4832d8"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:ff18e0fa88d011042135819c9504b1f285ab45750487f49267e7ef80d7f4ad5d",
+    "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+    "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-775"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
+        "V3Score": 7.9
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2026/09/05/2",
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78408",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78408"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.687Z",
+    "LastModifiedDate": "2026-09-05T14:17:23.727Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78409",
+    "PkgID": "util-linux-extra@2.38.1-5+deb12u3",
+    "PkgName": "util-linux-extra",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "ec22fa64ac4832d8"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:57041fcf56fc00f454e8f69b44bb78f9301878efaaf2281e279a275f0577e3e0",
+    "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+    "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-59"
+    ],
+    "VendorSeverity": {
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78409",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522607",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-8f2p-47x3-43mv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78409",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78409"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.833Z",
+    "LastModifiedDate": "2026-09-03T18:12:56.407Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2026-78410",
+    "PkgID": "util-linux-extra@2.38.1-5+deb12u3",
+    "PkgName": "util-linux-extra",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "UID": "ec22fa64ac4832d8"
+    },
+    "InstalledVersion": "2.38.1-5+deb12u3",
+    "Status": "affected",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:8547b45e92def7f649a33c922fe763c638db599870347747b40e838ca6361f8c",
+    "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+    "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+    "Severity": "HIGH",
+    "CweIDs": [
+      "CWE-367"
+    ],
+    "VendorSeverity": {
+      "azure": 3,
+      "redhat": 3
+    },
+    "CVSS": {
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 7.8
+      }
+    },
+    "References": [
+      "https://access.redhat.com/errata/RHSA-2026:63162",
+      "https://access.redhat.com/security/cve/CVE-2026-78410",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+      "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
+      "https://www.cve.org/CVERecord?id=CVE-2026-78410"
+    ],
+    "PublishedDate": "2026-09-02T16:17:23.983Z",
+    "LastModifiedDate": "2026-09-04T19:17:27.567Z"
+  },
+  {
+    "VulnerabilityID": "CVE-2023-45853",
+    "PkgID": "zlib1g@1:1.2.13.dfsg-1",
+    "PkgName": "zlib1g",
+    "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/zlib1g@1.2.13.dfsg-1?arch=amd64&distro=debian-12.15&epoch=1",
+      "UID": "c3a50d0cd388a7b8"
+    },
+    "InstalledVersion": "1:1.2.13.dfsg-1",
+    "Status": "will_not_fix",
+    "Layer": {
+      "Digest": "sha256:774043ccc8ccd0d0833a9ee0792142ab7ad93df971e59dd248fbf82db16d0150",
+      "DiffID": "sha256:34467cc93912af891dfee8a3902adf9b4f355a9bca4eaa46f658d1181a21de0d"
+    },
+    "SeveritySource": "nvd",
+    "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-45853",
+    "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+    },
+    "Fingerprint": "sha256:7729e329a50155af1ecae76ef0e350b395422c03cf315f3f727dc0678aa762c4",
+    "Title": "zlib: integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_6",
+    "Description": "MiniZip in zlib through 1.3 has an integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_64 via a long filename, comment, or extra field. NOTE: MiniZip is not a supported part of the zlib product. NOTE: pyminizip through 0.2.6 is also vulnerable because it bundles an affected zlib version, and exposes the applicable MiniZip code through its compress API.",
+    "Severity": "CRITICAL",
+    "CweIDs": [
+      "CWE-190"
+    ],
+    "VendorSeverity": {
+      "amazon": 2,
+      "azure": 3,
+      "cbl-mariner": 4,
+      "ghsa": 4,
+      "julia": 4,
+      "nvd": 4,
+      "photon": 4,
+      "redhat": 2,
+      "ubuntu": 2
+    },
+    "CVSS": {
+      "ghsa": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 9.8
+      },
+      "julia": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 9.8
+      },
+      "nvd": {
+        "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "V3Score": 9.8
+      },
+      "redhat": {
+        "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L",
+        "V3Score": 5.3
+      }
+    },
+    "References": [
+      "http://www.openwall.com/lists/oss-security/2023/10/20/9",
+      "http://www.openwall.com/lists/oss-security/2024/01/24/10",
+      "https://access.redhat.com/security/cve/CVE-2023-45853",
+      "https://cert-portal.siemens.com/productcert/html/ssa-398330.html",
+      "https://cert-portal.siemens.com/productcert/html/ssa-470355.html",
+      "https://cert-portal.siemens.com/productcert/html/ssa-769027.html",
+      "https://chromium.googlesource.com/chromium/src/+/d709fb23806858847131027da95ef4c548813356",
+      "https://chromium.googlesource.com/chromium/src/+/de29dd6c7151d3cd37cb4cf0036800ddfb1d8b61",
+      "https://github.com/madler/zlib/blob/ac8f12c97d1afd9bafa9c710f827d40a407d3266/contrib/README.contrib#L1-L4",
+      "https://github.com/madler/zlib/commit/73331a6a0481067628f065ffe87bb1d8f787d10c",
+      "https://github.com/madler/zlib/pull/843",
+      "https://github.com/smihica/pyminizip",
+      "https://github.com/smihica/pyminizip/blob/master/zlib-1.2.11/contrib/minizip/zip.c",
+      "https://lists.debian.org/debian-lts-announce/2023/11/msg00026.html",
+      "https://nvd.nist.gov/vuln/detail/CVE-2023-45853",
+      "https://pypi.org/project/pyminizip/#history",
+      "https://security.gentoo.org/glsa/202401-18",
+      "https://security.netapp.com/advisory/ntap-20231130-0009",
+      "https://security.netapp.com/advisory/ntap-20231130-0009/",
+      "https://ubuntu.com/security/notices/USN-7107-1",
+      "https://www.cve.org/CVERecord?id=CVE-2023-45853",
+      "https://www.winimage.com/zLibDll/minizip.html"
+    ],
+    "PublishedDate": "2023-10-14T02:15:09.323Z",
+    "LastModifiedDate": "2026-07-14T13:17:02.983Z"
+  }
+]

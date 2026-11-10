@@ -1,0 +1,12 @@
+{
+  "collection_only": false,
+  "gate": "NOT_PASSED",
+  "economic_calibration": "UNVERIFIED",
+  "optimization_enabled": false,
+  "outgoing_body_checks": 14,
+  "outgoing_body_checks_passed": 14,
+  "requests_in_this_run": 14,
+  "phase": "NO_OP_PARITY",
+  "stop_reason": "PARITY_FAIL",
+  "billing_basis": "Usage from provider responses at configured rates; account/invoice reconciliation unverified"
+}

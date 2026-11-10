@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiriusX Prism — My beta activity</title><link rel="stylesheet" href="/beta-static/styles.css"></head>
+<body><main><h1>SiriusX Prism <small>Private beta — free testing</small></h1>
+<p class="banner">Only request counts, token counts, savings estimates, and latency are retained here. Prompts, responses, and keys are not stored.</p>
+<form id="auth"><label>Invitation token <input id="token" type="password" autocomplete="off" required></label><button>View my activity</button></form>
+<p id="status" role="status">Enter your invitation token.</p>
+<section id="metrics" hidden><h2>My requests</h2><p id="totals"></p>
+<table><thead><tr><th>Time</th><th>Strategy</th><th>Tokens before</th><th>Tokens after</th><th>Tokens saved</th><th>Estimated provider saving</th><th>Optimization latency</th></tr></thead><tbody id="rows"></tbody></table></section>
+</main><script type="module" src="/beta-static/app.mjs"></script></body></html>

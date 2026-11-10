@@ -1,0 +1,29 @@
+{
+  "provider": "GEMINI",
+  "model": "gemini-3.1-flash-lite",
+  "active_strategy": "DEDUPLICATE",
+  "maximum_total_attempts": 145,
+  "total_spend_ceiling_usd": "1.00",
+  "per_request_spend_ceiling_usd": "0.02",
+  "count_request_reservation_usd": "0.001",
+  "input_cost_per_million_usd": "0.25",
+  "output_cost_per_million_usd": "1.50",
+  "maximum_input_tokens": 72000,
+  "maximum_output_tokens": 512,
+  "maximum_body_bytes": 900000,
+  "timeout_seconds": 30,
+  "minimum_interval_seconds": 12,
+  "reference_compute": {
+    "basis": "MODELLED_WARM_MARGINAL_NOT_ACTUAL_LOCAL_OR_FULL_GATEWAY_COST",
+    "source": "https://cloud.google.com/run/pricing",
+    "checked_date": "2026-09-27",
+    "region": "us-central1",
+    "billing_model": "REQUEST_BASED_ACTIVE_LIST_PRICES_NO_FREE_TIER_OR_DISCOUNTS",
+    "vcpu": 1,
+    "gib": 2,
+    "cpu_usd_per_vcpu_second": "0.000024",
+    "memory_usd_per_gib_second": "0.0000025",
+    "request_fee_usd": "0.0000004"
+  },
+  "latency_sensitivity_usd_per_second": ["0", "0.001", "0.01", "0.10"]
+}

@@ -1,0 +1,14 @@
+$ErrorActionPreference = 'Stop'
+$taskWorkspace = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$taskPython = Join-Path $taskWorkspace 'work\windows-gate-20260926\.venv\Scripts\python.exe'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$taskPaths = @('work/beta2-crypto-deps', 'outputs/siriusx-optimized-mini-tranche-resume', 'outputs/siriusx-optimized-mini-tranche', 'outputs/siriusx-beta2-final-preflight', 'outputs/siriusx-beta2-gemini38-economics-correction', 'outputs/siriusx-beta2-gemini38-profile', 'outputs/siriusx-beta2-integrity-remediation', 'outputs/siriusx', 'outputs/siriusx-beta2', 'outputs/siriusx-beta')
+$env:PYTHONPATH = ($taskPaths | ForEach-Object { Join-Path $taskWorkspace $_ }) -join ';'
+Write-Host 'MANUAL START: ONE replacement Pair A DIRECT; original 503 retained. No automatic retries.'
+Write-Host 'Six completed / seven attempted generations combined; existing $1 cap. No deployment.'
+$taskAnswer = Read-Host 'Type START to begin the approved continuation (anything else exits)'
+if ($taskAnswer -cne 'START') { exit 1 }
+& $taskPython -B (Join-Path $PSScriptRoot 'launch_resume.py')
+$taskCode = $LASTEXITCODE
+Read-Host 'Sequence ended. Press Enter to close'
+exit $taskCode

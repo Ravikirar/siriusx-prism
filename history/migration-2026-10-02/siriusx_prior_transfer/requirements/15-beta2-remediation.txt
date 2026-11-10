@@ -1,0 +1,350 @@
+Continue SiriusX Prism Beta.2 remediation.
+
+DO NOT deploy Beta.2.
+DO NOT run live provider calls.
+DO NOT modify frozen RC1.
+DO NOT approve Tranche 2.
+DO NOT raise the 500 ms latency limit merely to make the gate pass.
+DO NOT weaken UNKNOWN cache semantics.
+
+CURRENT STATUS
+
+- Beta.2 prepared, not deployed
+- RC1 unchanged
+- 1,654 tests passed
+- 0 failed
+- local P95 improved:
+  935 ms -> 516 ms
+- optimization latency limit:
+  500 ms
+- no new live provider calls
+- lifetime reservations:
+  $0.30568923
+
+BLOCKERS
+
+1. OPTIMIZATION BETA: BLOCKED BY LATENCY
+2. OPTIMIZATION BETA: STILL BLOCKED BY CACHE ACCOUNTING
+
+MISSION
+
+Close both blockers OFFLINE before approving any more live beta traffic.
+
+==================================================
+PART A — CLOSE THE 516 MS LATENCY GAP
+==================================================
+
+Do not perform another broad optimization rewrite.
+
+Profile the current Beta.2 request path at stage-level resolution.
+
+Measure separately:
+
+- authentication
+- request validation
+- serialization/deserialization
+- provider capability lookup
+- pricing lookup
+- token counting
+- request analysis
+- duplicate detection
+- planner
+- policy checks
+- economic estimation
+- post-transform repricing
+- integrity evaluation
+- telemetry write
+- dashboard/event publication
+- process/IPC overhead where applicable
+
+For each stage report:
+
+median
+P90
+P95
+P99
+CPU time where practical
+
+Run enough offline repetitions to distinguish stable cost from noise.
+
+==================================================
+1. FIND THE REMAINING BOTTLENECK
+==================================================
+
+Identify the smallest number of stages responsible for the majority of the remaining 516 ms P95.
+
+Look specifically for:
+
+- repeated tokenization
+- repeated JSON serialization
+- duplicated validation passes
+- repeated schema traversal
+- O(n²) duplicate comparisons
+- blocking telemetry
+- lock contention
+- process IPC
+- unnecessary evaluator work
+- provider/pricing registry reparsing
+- cold caches
+- object copying
+- excessive hashing
+
+Do not optimize code that is not materially contributing to P95.
+
+==================================================
+2. SAFE PERFORMANCE CHANGES
+==================================================
+
+Allowed optimizations include:
+
+- reuse immutable provider/pricing configuration
+- cache safe derived configuration
+- replace repeated scans with indexed lookups
+- eliminate duplicate tokenization
+- avoid redundant serialization
+- batch metadata writes
+- move non-critical telemetry off the critical request path
+- reuse safe tokenizer resources
+- precompute immutable schema metadata
+
+Do NOT cache customer content.
+
+Do NOT weaken integrity checks.
+
+Do NOT defer any privacy/security decision until after dispatch.
+
+==================================================
+3. LATENCY GATE
+==================================================
+
+After each meaningful change run:
+
+100 small requests
+100 medium requests
+100 large requests
+100 dedupe-eligible synthetic requests
+
+Report local-only P95.
+
+Target:
+
+P95 <= 500 ms
+
+Also report margin below threshold.
+
+Do not declare success from a single lucky run.
+
+Run the qualifying benchmark multiple times.
+
+==================================================
+PART B — RESOLVE CACHE ELIGIBILITY WITHOUT INVENTING ACCOUNTING
+==================================================
+
+Keep:
+
+UNKNOWN CACHE IMPACT
+=> NO DEDUPLICATION
+
+Do not weaken this.
+
+Instead build a formal CacheApplicability classifier.
+
+Allowed states:
+
+CACHE_BENEFIT_KNOWN
+CACHE_ELIGIBLE
+CACHE_INELIGIBLE
+NOT_APPLICABLE
+UNKNOWN
+
+Only CACHE_INELIGIBLE or NOT_APPLICABLE requests may bypass the missing-cache-accounting blocker.
+
+==================================================
+4. DEFINE EVIDENCE-BASED CACHE-INELIGIBLE CONDITIONS
+==================================================
+
+Use provider-documented capabilities and deterministic request structure.
+
+A classification must have a reason code and evidence.
+
+Examples of evidence categories to investigate:
+
+- request below provider cache eligibility requirements
+- no reusable stable prefix
+- explicitly non-cacheable request mode
+- provider/model does not support applicable cache mechanism
+- request shape incompatible with provider caching rules
+- unique one-shot synthetic workload where no prior reusable prefix exists
+- cache explicitly disabled using a provider-supported control
+
+Do NOT assume that adding a random nonce automatically makes arbitrary production traffic cache-ineligible.
+
+If evidence is insufficient:
+
+UNKNOWN.
+
+==================================================
+5. CACHE CLASSIFIER OUTPUT
+==================================================
+
+For every request emit metadata such as:
+
+cache_state
+cache_reason_code
+cache_evidence_source
+cache_confidence
+
+No raw content.
+
+Example reason codes:
+
+CACHE_UNSUPPORTED_BY_MODEL
+BELOW_CACHE_MINIMUM
+NO_REUSABLE_PREFIX
+CACHE_EXPLICITLY_DISABLED
+ONE_SHOT_SYNTHETIC
+CACHE_STATUS_UNKNOWN
+
+==================================================
+6. OFFLINE ELIGIBILITY MATRIX
+==================================================
+
+Create synthetic cases covering:
+
+Request size:
+- small
+- medium
+- large
+- very large
+
+Duplicate density:
+- 0%
+- 5%
+- 10%
+- 20%
+- 30%
+- 40%
+
+Cache state:
+- eligible
+- ineligible
+- not applicable
+- unknown
+
+Verify:
+
+UNKNOWN
+=> NO_OP
+
+CACHE_ELIGIBLE with unknown economics
+=> NO_OP
+
+CACHE_INELIGIBLE + positive economics + quality PASS
+=> DEDUPLICATE eligible
+
+NOT_APPLICABLE + positive economics + quality PASS
+=> DEDUPLICATE eligible
+
+==================================================
+7. ECONOMIC CHECK
+==================================================
+
+For cache-ineligible cases, use the already verified Gemini uncached accounting.
+
+Calculate:
+
+baseline provider cost
+optimized provider cost
+provider gross saving
+dedupe execution cost
+latency penalty
+modelled net saving
+
+Require positive net value.
+
+Do not claim cache savings.
+
+==================================================
+8. RE-RUN QUALITY / SAFETY MATRIX
+==================================================
+
+For all newly eligible dedupe cases verify:
+
+- numeric integrity
+- negation integrity
+- constraints
+- tool calls/results
+- JSON/schema structure
+- provenance
+- protected anchors
+- fallback behavior
+- privacy STOP behavior
+
+No regression is acceptable.
+
+==================================================
+9. BETA.2 VERSIONING
+==================================================
+
+If runtime code changes:
+
+keep them in 0.1.0-beta.2.
+
+Do not alter RC1.
+
+Update:
+
+PRIVATE_BETA_REMEDIATION_REPORT.md
+
+with:
+
+Local P95 before:
+Local P95 after:
+
+Primary latency bottleneck:
+Changes made:
+Safety semantics changed: NO
+
+Cache classifier implemented:
+Provably cache-ineligible cohorts:
+Unknown-cache cohorts:
+
+Dedupe-eligible offline cases:
+Rejected cases:
+
+Expected provider gross saving:
+Expected modeled net saving:
+
+Tests:
+Passed:
+Failed:
+
+==================================================
+10. PRE-FLIGHT GATE
+==================================================
+
+Print:
+
+PRIVATE BETA TRANCHE 2 PRE-FLIGHT: READY
+
+only if ALL are true:
+
+- local P95 <= 500 ms in repeated benchmark runs
+- 0 test failures
+- RC1 unchanged
+- no privacy/quality/tool-integrity regression
+- at least one evidence-backed CACHE_INELIGIBLE or NOT_APPLICABLE cohort can safely run DEDUPLICATE
+- unknown cache remains NO_OP
+- economic gate remains positive for eligible cases
+
+Then STOP.
+
+DO NOT run live Tranche 2 traffic.
+
+If latency remains >500 ms:
+
+OPTIMIZATION BETA: BLOCKED BY LATENCY
+
+If no safe cache-ineligible cohort can be established:
+
+OPTIMIZATION BETA: BLOCKED BY CACHE ACCOUNTING

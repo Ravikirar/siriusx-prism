@@ -1,0 +1,28 @@
+{
+  "dist_sha256": {
+    "siriusx_prism_beta4_overlay-0.1.0b4-py3-none-any.whl": "e6f93ba70dc274c7815aa207e41cc11b9e54b5a96034f5926055d89dca603653",
+    "siriusx_prism_beta4_overlay-0.1.0b4.tar.gz": "db6e7700b96a449a29cc1c66fea9a79d313db9cc47fe7317127468aae6014178"
+  },
+  "gate_result_sha256": "f91d44e579c9fd2c4bda5a2c23bbc9c1ad47d971781cd74e38f6d3a39ceea2a5",
+  "kind": "PRIVATE_USER_BETA_NOT_DEPLOYED",
+  "provider_calls": 0,
+  "rc1_beta2_beta3_unchanged": true,
+  "source_sha256": {
+    "README.md": "70c0fcaa4eaca4b38be98a06640d5ae781caa0bd4c0154f9b3a8fa3071a60ce6",
+    "finalize_gate.py": "49756cc18bdff152bc8ed2181b9e965bf71936aee52d358a2dce889ddf040066",
+    "packaged_smoke.py": "43cb70ae22f2aa8266062db9f2b0beb0ac76be264d7ae25a4af9ac90cd7850d0",
+    "pyproject.toml": "c54ac0a177fd7ae2bf1f492fcca5d03c535dae9b577df4e8e3e297e2e0cb2283",
+    "release_gate.py": "e536bedb964f3138c943f17b7b588c2f13746a7efceefb707a4e1c8ff23ca543",
+    "siriusx_beta4/__init__.py": "9b9fccacbe59ec14de0b90195a150a81991bf563efbb67d2c6fec4598a91e145",
+    "siriusx_beta4/app.py": "d9cbd3c85ae4e5667a58dcda12c91c664228879851a8640efbb5509ce92d8cb6",
+    "siriusx_beta4/dashboard/app.mjs": "d2f30f1d681b63e71702a1d603f6e3b1badfb8d4a1e56cc500eada31beb64db8",
+    "siriusx_beta4/dashboard/index.html": "1c294cee8c4f274c6e6b51802b825ed02a6c250a49c9b4a35f1a6233f1389080",
+    "siriusx_beta4/dashboard/styles.css": "3c08fa072aff6a44e8519a5c7f4f8a6f5490be7ae14739db7ce1042cf33b33ca",
+    "siriusx_beta4/ops.py": "f4490cce5d07883c6693780ba0939e47e68b2c29474ff36eec8bfefb89a185c7",
+    "siriusx_beta4/ops_cli.py": "c5ddd71e411126930046503cdada23e00b40b059f1a50a7adce7041d0335c497",
+    "siriusx_beta4/service.py": "963bf05c905dad57bbedeccbb1f4c878fae40b3673cbe61325b3d1a184774b09",
+    "tests/dashboard.test.mjs": "f0eac7994dc52df86cf0007990d5c52e2b67e33c398b588152ec16e1fd73df5a",
+    "tests/test_private_beta.py": "af1cf9d3a2710bde29c44893b2da6aa4e2476f79a668d467868a791d4a52e354"
+  },
+  "version": "0.1.0-beta.4"
+}

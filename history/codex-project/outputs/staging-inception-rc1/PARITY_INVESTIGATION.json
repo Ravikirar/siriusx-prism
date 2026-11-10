@@ -1,0 +1,40 @@
+{
+  "provider": "INCEPTION",
+  "model": "mercury-2.5",
+  "observed_live_run": {
+    "requests": 13,
+    "quality_pass": 13,
+    "direct_requests": 11,
+    "gateway_requests": 2,
+    "http_failures": 0,
+    "gate": "NOT_PASSED",
+    "phase": "NO_OP_PARITY",
+    "stop_reason": "PARITY_FAIL",
+    "case": "B",
+    "direct_input_tokens": 2272,
+    "gateway_input_tokens": 2312,
+    "direct_cached_tokens": 0,
+    "gateway_cached_tokens": 0,
+    "direct_completion_tokens": 3,
+    "gateway_completion_tokens": 5,
+    "configured_rate_cost_usd": "0.00139595",
+    "cumulative_attempts_including_prior_profile": 14,
+    "cumulative_charged_or_reserved_usd": "0.00815435"
+  },
+  "offline_wire_verification": {
+    "image_digest": "sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe",
+    "scope": "Exact frozen RC1 image with Inception registry and synthetic corpus, mocked upstream, networking disabled",
+    "total_request_body_checks": 22,
+    "byte_identical": 22,
+    "successful_gateway_responses": 22,
+    "real_provider_calls": 0,
+    "test_only_worker_execution_allowance_ms": 3000,
+    "note": "Two initial disposable test startups with four warm workers timed out; final verification used the existing artifact-test allowance and two warm workers. Production configuration was not changed. This is body-preservation evidence, not production latency validation or a live upstream capture."
+  },
+  "conclusion": "Live provider usage-count parity remains unresolved. Offline tests confirm original request bytes are preserved by the configured NO_OP path, but do not establish why the live provider reports different input counts.",
+  "application_changed": false,
+  "privacy_or_fallback_semantics_changed": false,
+  "parity_check_relaxed": false,
+  "additional_authenticated_provider_calls_during_investigation": 0,
+  "next_requirement": "Resolve provider usage accounting with a bounded repeatability investigation before clearing parity, enabling optimization, or making token-saving claims. Requires a fresh key entry locally; no credential is retained."
+}

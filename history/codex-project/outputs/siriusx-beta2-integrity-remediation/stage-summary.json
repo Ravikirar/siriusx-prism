@@ -1,0 +1,3539 @@
+[
+  {
+    "run": 1,
+    "cohort": "MEDIUM",
+    "version": "OLD_ISOLATED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.558399981353432,
+        "p90": 3.550700028426945,
+        "p95": 3.7042999174445868,
+        "p99": 3.9490999188274145
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 187.2045500203967,
+        "p90": 479.54750002827495,
+        "p95": 519.844499998726,
+        "p99": 559.907800052315
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.27645000955089927,
+        "p90": 0.6599000189453363,
+        "p95": 0.7761999731883407,
+        "p99": 1.4761000638827682
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.9722000686451793,
+        "p90": 1.2379999971017241,
+        "p95": 1.3388998340815306,
+        "p99": 1.4848000137135386
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 201.89360005315393,
+        "p90": 509.4399998197332,
+        "p95": 533.6740000639111,
+        "p99": 577.5408998597413
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 86.02854999480769,
+        "p90": 104.30779994931072,
+        "p95": 113.2402999792248,
+        "p99": 130.3930999711156
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 24.443550035357475,
+        "p90": 28.908399981446564,
+        "p95": 31.569399987347424,
+        "p99": 35.88760003913194
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 135.31354995211586,
+        "p90": 156.18399996310472,
+        "p95": 170.64329993445426,
+        "p99": 186.96769990492612
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 15.68730000872165,
+        "p90": 27.077199891209602,
+        "p95": 29.928900068625808,
+        "p99": 31.876299995929003
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.153999985661358,
+        "p90": 16.322400071658194,
+        "p95": 18.32739997189492,
+        "p99": 20.93789994250983
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 107.44450002675876,
+        "p90": 129.38739999663085,
+        "p95": 134.20050009153783,
+        "p99": 146.93779998924583
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 12.319450033828616,
+        "p90": 14.68259992543608,
+        "p95": 15.442999894730747,
+        "p99": 16.049699974246323
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.4979999870993197,
+        "p90": 3.447099938057363,
+        "p95": 3.525999956764281,
+        "p99": 4.352599964477122
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 579.5177500112914,
+        "p90": 801.6979999374598,
+        "p95": 840.5952999601141,
+        "p99": 964.821899891831
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 582.4851000215858,
+        "p90": 804.0618998929858,
+        "p95": 843.6079999664798,
+        "p99": 967.8224998060614
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 1,
+    "cohort": "MEDIUM",
+    "version": "NEW_ISOLATED_GUARDED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.299249987117946,
+        "p90": 3.9153998950496316,
+        "p95": 4.397099954076111,
+        "p99": 4.968299996107817
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 292.76894993381575,
+        "p90": 967.7214999683201,
+        "p95": 1013.5850999504328,
+        "p99": 1074.239099980332
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.033999945037067,
+        "p90": 17.92330003809184,
+        "p95": 19.778399961069226,
+        "p99": 23.349500028416514
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.9402000578120351,
+        "p90": 1.3542998349294066,
+        "p95": 1.6065000090748072,
+        "p99": 1.9560999935492873
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 318.28299997141585,
+        "p90": 994.1547000780702,
+        "p95": 1042.572099948302,
+        "p99": 1100.2814000239596
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 24.11235001636669,
+        "p90": 31.059399945661426,
+        "p95": 33.89579989016056,
+        "p99": 37.21809992566705
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 22.417299915105104,
+        "p90": 29.185799998231232,
+        "p95": 32.45129995048046,
+        "p99": 35.268699983134866
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 72.86864996422082,
+        "p90": 90.38830001372844,
+        "p95": 94.25730002112687,
+        "p99": 100.30370007734746
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 11.381500051356852,
+        "p90": 13.372000074014068,
+        "p95": 14.761399943381548,
+        "p99": 16.32439997047186
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 8.07179999537766,
+        "p90": 11.409100028686225,
+        "p95": 12.870099977590144,
+        "p99": 14.084700029343367
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 75.99574996856973,
+        "p90": 91.81449993047863,
+        "p95": 98.09819993097335,
+        "p99": 105.55909993126988
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 8.66944994777441,
+        "p90": 10.896699968725443,
+        "p95": 11.411599931307137,
+        "p99": 13.209299882873893
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.7986500170081854,
+        "p90": 2.4127999786287546,
+        "p95": 2.5689000030979514,
+        "p99": 2.893799915909767
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 519.9345999862999,
+        "p90": 1220.0335999950767,
+        "p95": 1281.6496000159532,
+        "p99": 1375.0614000018686
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 521.9105499563739,
+        "p90": 1221.7902999836951,
+        "p95": 1284.1940000653267,
+        "p99": 1376.9496999448165
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 1,
+    "cohort": "MEDIUM",
+    "version": "PRELIMINARY_PREBINDING",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.346950011793524,
+        "p90": 2.319500083103776,
+        "p95": 2.469100058078766,
+        "p99": 2.6777000166475773
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 272.56715000839904,
+        "p90": 466.4026000536978,
+        "p95": 486.8449999485165,
+        "p99": 574.0660999435931
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 8.236700028646737,
+        "p90": 10.598900029435754,
+        "p95": 11.042300029657781,
+        "p99": 16.733000054955482
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.6566999363712966,
+        "p90": 0.9846999309957027,
+        "p95": 1.0162999387830496,
+        "p99": 1.0646999580785632
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 288.8150000362657,
+        "p90": 484.4636000925675,
+        "p95": 506.9732000119984,
+        "p99": 588.4888999862596
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.862249965313822,
+        "p90": 17.783700139261782,
+        "p95": 18.99379992391914,
+        "p99": 22.27930014487356
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.593000010587275,
+        "p90": 18.648599972948432,
+        "p95": 19.175599911250174,
+        "p99": 22.02529995702207
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 43.027999985497445,
+        "p90": 51.83949996717274,
+        "p95": 54.08430006355047,
+        "p99": 59.24950004555285
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 7.916649919934571,
+        "p90": 9.253900148905814,
+        "p95": 9.857299970462918,
+        "p99": 11.798799969255924
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 5.452650017105043,
+        "p90": 9.201399981975555,
+        "p95": 10.01710002310574,
+        "p99": 11.211899924091995
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 45.08229997009039,
+        "p90": 62.35749996267259,
+        "p95": 67.14209995698184,
+        "p99": 72.38480006344616
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 6.389099988155067,
+        "p90": 8.524099946953356,
+        "p95": 9.705300093628466,
+        "p99": 10.172200039960444
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.3404000201262534,
+        "p90": 2.3156999377533793,
+        "p95": 2.5470999535173178,
+        "p99": 3.0391999753192067
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 422.9145999997854,
+        "p90": 617.3205999657512,
+        "p95": 658.7212999584153,
+        "p99": 738.5777999879792
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 424.01254997821525,
+        "p90": 618.5993000399321,
+        "p95": 659.9043000023812,
+        "p99": 739.7319000447169
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 1,
+    "cohort": "LARGE",
+    "version": "OLD_ISOLATED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 6.131900008767843,
+        "p90": 8.787799975834787,
+        "p95": 9.549699956551194,
+        "p99": 11.985299992375076
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.20645000040531158,
+        "p90": 107.05830005463213,
+        "p95": 128.2644000602886,
+        "p99": 138.96390004083514
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.3984499489888549,
+        "p90": 0.7252000505104661,
+        "p95": 0.7908000843599439,
+        "p99": 1.6290000639855862
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.445750065613538,
+        "p90": 2.2057000314816833,
+        "p95": 2.43310013320297,
+        "p99": 2.737000002525747
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 18.645400006789714,
+        "p90": 121.6343998676166,
+        "p95": 143.88720004353672,
+        "p99": 153.53790007065982
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 228.27474999940023,
+        "p90": 255.86779997684062,
+        "p95": 261.8538000388071,
+        "p99": 281.160100013949
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 49.77184993913397,
+        "p90": 60.488399933092296,
+        "p95": 64.89509996026754,
+        "p99": 75.69019997026771
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 331.259049999062,
+        "p90": 367.62179993093014,
+        "p95": 383.6519999895245,
+        "p99": 404.6464000130072
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 19.35229991795495,
+        "p90": 24.021599907428026,
+        "p95": 26.854500058107078,
+        "p99": 29.457699973136187
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 12.746700027491897,
+        "p90": 16.67560008354485,
+        "p95": 17.522200010716915,
+        "p99": 19.248299882747233
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 101.2462000362575,
+        "p90": 125.39910001214594,
+        "p95": 128.17169993650168,
+        "p99": 187.34920001588762
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 11.268400005064905,
+        "p90": 13.79080000333488,
+        "p95": 14.137500082142651,
+        "p99": 15.61589993070811
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.498549991287291,
+        "p90": 3.3975999103859067,
+        "p95": 3.5215000389143825,
+        "p99": 3.9331000298261642
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 626.0951000149362,
+        "p90": 688.8770000077784,
+        "p95": 711.8319999426603,
+        "p99": 737.15409997385
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 629.394149989821,
+        "p90": 691.4301000069827,
+        "p95": 714.766199933365,
+        "p99": 739.6379000274464
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 1,
+    "cohort": "LARGE",
+    "version": "NEW_ISOLATED_GUARDED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 6.761499971617013,
+        "p90": 9.3848000979051,
+        "p95": 9.694900014437735,
+        "p99": 10.880600078962743
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 382.621550001204,
+        "p90": 714.3544000573456,
+        "p95": 760.6152000371367,
+        "p99": 797.9583999840543
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 14.713099983055145,
+        "p90": 20.1245000353083,
+        "p95": 21.77950006444007,
+        "p99": 23.613500059582293
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.7179499263875186,
+        "p90": 2.6948997983708978,
+        "p95": 2.8626001439988613,
+        "p99": 3.2853001030161977
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 412.61739999754354,
+        "p90": 739.7631999338046,
+        "p95": 789.2593999858946,
+        "p99": 824.563300004229
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 61.21130002429709,
+        "p90": 69.99860005453229,
+        "p95": 73.26939993072301,
+        "p99": 89.51399999205023
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 52.09329997887835,
+        "p90": 66.81929994374514,
+        "p95": 69.8289000429213,
+        "p99": 80.57079999707639
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 168.94585004774854,
+        "p90": 194.92140004877,
+        "p95": 204.83970001805574,
+        "p99": 225.81269999500364
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 15.592549985740334,
+        "p90": 18.663600087165833,
+        "p95": 20.26509994175285,
+        "p99": 21.938699996098876
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 8.395749900955707,
+        "p90": 11.015999945811927,
+        "p95": 11.809999938122928,
+        "p99": 12.954600155353546
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 84.53110000118613,
+        "p90": 95.33180005382746,
+        "p95": 98.43669994734228,
+        "p99": 106.9663999369368
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 9.381350013427436,
+        "p90": 10.809200000949204,
+        "p95": 11.06040005106479,
+        "p99": 11.705200071446598
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.9606000278145075,
+        "p90": 2.5415999116376042,
+        "p95": 2.7551999082788825,
+        "p99": 3.048500046133995
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 804.2243999661878,
+        "p90": 1077.8274000622332,
+        "p95": 1120.500999968499,
+        "p99": 1279.8737999983132
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 807.0513000129722,
+        "p90": 1079.6004000585526,
+        "p95": 1122.2349999006838,
+        "p99": 1282.9803000204265
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 29
+  },
+  {
+    "run": 1,
+    "cohort": "LARGE",
+    "version": "PRELIMINARY_PREBINDING",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.684750059619546,
+        "p90": 5.754900048486888,
+        "p95": 6.099100108258426,
+        "p99": 6.727100000716746
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 158.30935002304614,
+        "p90": 342.1046999283135,
+        "p95": 353.0163000104949,
+        "p99": 487.78930003754795
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 8.362699998542666,
+        "p90": 10.659300023689866,
+        "p95": 12.447700020857155,
+        "p99": 14.038600027561188
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.2092000106349587,
+        "p90": 1.778600038960576,
+        "p95": 1.9088999833911657,
+        "p99": 1.9805000629276037
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 177.7701500686817,
+        "p90": 360.4570999741554,
+        "p95": 374.81450010091066,
+        "p99": 512.5622999621555
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 35.5938000138849,
+        "p90": 43.16080012358725,
+        "p95": 46.37879994697869,
+        "p99": 53.55750001035631
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 30.397199967410415,
+        "p90": 36.80900007020682,
+        "p95": 40.8612999599427,
+        "p99": 54.86869998276234
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 98.79444993566722,
+        "p90": 115.81320001278073,
+        "p95": 127.90880003012717,
+        "p99": 141.05650002602488
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 11.149249970912933,
+        "p90": 14.494800008833408,
+        "p95": 15.34779998473823,
+        "p99": 16.580100054852664
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 6.769950035959482,
+        "p90": 8.475599926896393,
+        "p95": 9.157099993899465,
+        "p99": 10.569999925792217
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 60.17810001503676,
+        "p90": 70.84879989270121,
+        "p95": 73.06980004068464,
+        "p99": 97.19639993272722
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 7.018399948719889,
+        "p90": 8.63479997497052,
+        "p95": 8.921099943108857,
+        "p99": 9.617300005629659
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.6144500114023685,
+        "p90": 2.349599963054061,
+        "p95": 2.5466999504715204,
+        "p99": 3.189300070516765
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 417.9920500610024,
+        "p90": 585.9918999485672,
+        "p95": 642.0766999945045,
+        "p99": 812.3151999898255
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 420.1076500467025,
+        "p90": 587.9468999337405,
+        "p95": 643.6144000617787,
+        "p99": 813.7744000414386
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 73
+  },
+  {
+    "run": 1,
+    "cohort": "VERY_LARGE",
+    "version": "OLD_ISOLATED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 10.148900037165731,
+        "p90": 13.89900001231581,
+        "p95": 14.810599968768656,
+        "p99": 16.721300082281232
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.04310003714635968,
+        "p90": 0.049200025387108326,
+        "p95": 0.0545999500900507,
+        "p99": 0.8315999293699861
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.533349986653775,
+        "p90": 0.9458999847993255,
+        "p95": 1.4293999411165714,
+        "p99": 1.6766999615356326
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.828349893912673,
+        "p90": 2.9654999962076545,
+        "p95": 3.3037998946383595,
+        "p99": 4.833499784581363
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 18.089600023813546,
+        "p90": 21.988200023770332,
+        "p95": 27.217700029723346,
+        "p99": 35.50500015262514
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 336.4170500426553,
+        "p90": 386.46199996583164,
+        "p95": 405.27380001731217,
+        "p99": 455.22880007047206
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 87.67290000105277,
+        "p90": 112.84869990777224,
+        "p95": 124.06439997721463,
+        "p99": 148.63720000721514
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 503.49070003721863,
+        "p90": 572.8431000607088,
+        "p95": 607.7410000143573,
+        "p99": 675.9753000224009
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 24.784599954728037,
+        "p90": 29.88430007826537,
+        "p95": 31.84249997138977,
+        "p99": 49.42299996037036
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 15.55904996348545,
+        "p90": 17.39519997499883,
+        "p95": 19.408600055612624,
+        "p99": 21.503700059838593
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 127.3590000346303,
+        "p90": 144.18489998206496,
+        "p95": 151.8141000997275,
+        "p99": 181.0142999747768
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.85685004061088,
+        "p90": 16.54070010408759,
+        "p95": 19.4435000885278,
+        "p99": 53.15090005751699
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.1679500243626535,
+        "p90": 3.987699979916215,
+        "p95": 4.221900017000735,
+        "p99": 4.736799979582429
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 880.009800021071,
+        "p90": 959.6033999696374,
+        "p95": 989.2435999354348,
+        "p99": 1123.0418999912217
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 883.0289500183426,
+        "p90": 962.8028998849913,
+        "p95": 992.5358998589218,
+        "p99": 1126.3875999720767
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 1,
+    "cohort": "VERY_LARGE",
+    "version": "NEW_ISOLATED_GUARDED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 14.014049957040697,
+        "p90": 19.489499973133206,
+        "p95": 22.32470002491027,
+        "p99": 26.79619996342808
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 299.4073000154458,
+        "p90": 664.211199968122,
+        "p95": 751.9524999661371,
+        "p99": 1363.2873999886215
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 19.223400042392313,
+        "p90": 25.571799953468144,
+        "p95": 26.34740003850311,
+        "p99": 31.510200002230704
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.1572500010952353,
+        "p90": 4.9766001757234335,
+        "p95": 5.615799920633435,
+        "p99": 6.87930011190474
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 351.1690499726683,
+        "p90": 703.7613999564201,
+        "p95": 793.248200090602,
+        "p99": 1412.5693999230862
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 122.10345006315038,
+        "p90": 161.32059996016324,
+        "p95": 180.12459995225072,
+        "p99": 252.03259999398142
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 122.09239997901022,
+        "p90": 152.32590003870428,
+        "p95": 179.0159000083804,
+        "p99": 212.13210001587868
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 350.1035500667058,
+        "p90": 450.96080005168915,
+        "p95": 503.06429993361235,
+        "p99": 666.0173999844119
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 26.006100000813603,
+        "p90": 32.70400001201779,
+        "p95": 35.18509992863983,
+        "p99": 44.58579991478473
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.405899924691767,
+        "p90": 18.698199884966016,
+        "p95": 20.075000007636845,
+        "p99": 24.817800032906234
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 115.15699996380135,
+        "p90": 146.13809995353222,
+        "p95": 152.36179996281862,
+        "p99": 221.3000999763608
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 12.987299996893853,
+        "p90": 15.815200051292777,
+        "p95": 17.061699996702373,
+        "p99": 18.62529991194606
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.9371000127866864,
+        "p90": 3.667499986477196,
+        "p95": 4.202799987979233,
+        "p99": 5.005200044251978
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1068.4451499255374,
+        "p90": 1444.0572999883443,
+        "p95": 1517.495600041002,
+        "p99": 2004.518699948676
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1071.672799938824,
+        "p90": 1447.797500062734,
+        "p95": 1520.8249000133947,
+        "p99": 2006.6455999622121
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 1,
+    "cohort": "VERY_LARGE",
+    "version": "PRELIMINARY_PREBINDING",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 6.292549951467663,
+        "p90": 10.004699928686023,
+        "p95": 10.87670004926622,
+        "p99": 15.784199931658804
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 116.0880999523215,
+        "p90": 220.2151999808848,
+        "p95": 257.2611999930814,
+        "p99": 278.5278999945149
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 9.740499954205006,
+        "p90": 12.205200036987662,
+        "p95": 12.823900091461837,
+        "p99": 14.217699994333088
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.9114500028081238,
+        "p90": 2.7884000446647406,
+        "p95": 2.887000096961856,
+        "p99": 3.4152999287471175
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 137.99559994367883,
+        "p90": 243.13670012634248,
+        "p95": 279.98550003394485,
+        "p99": 301.50389997288585
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 58.365499950014055,
+        "p90": 75.77540015336126,
+        "p95": 83.18640000652522,
+        "p99": 111.8824000004679
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 57.00975004583597,
+        "p90": 72.72980001289397,
+        "p95": 76.53060008306056,
+        "p99": 87.96489995438606
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 169.1458999994211,
+        "p90": 211.15490002557635,
+        "p95": 228.86220004875213,
+        "p99": 295.9384999703616
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 14.629899989813566,
+        "p90": 17.745599965564907,
+        "p95": 18.82990007288754,
+        "p99": 24.371400009840727
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 7.60339992120862,
+        "p90": 10.190800065174699,
+        "p95": 11.3163999048993,
+        "p99": 13.77910003066063
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 66.82915007695556,
+        "p90": 80.685899942182,
+        "p95": 82.93060003779829,
+        "p99": 128.84220003616065
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 8.12519999453798,
+        "p90": 9.827199974097311,
+        "p95": 10.393499978818,
+        "p99": 11.17419998627156
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.803249935619533,
+        "p90": 2.536299987696111,
+        "p95": 2.6432001031935215,
+        "p99": 3.108799923211336
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 477.6667999685742,
+        "p90": 623.6679999856278,
+        "p95": 671.7882999219,
+        "p99": 743.4132000198588
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 479.5361999422312,
+        "p90": 625.755799934268,
+        "p95": 673.5865998780355,
+        "p99": 745.2551999595016
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 60
+  },
+  {
+    "run": 2,
+    "cohort": "MEDIUM",
+    "version": "OLD_ISOLATED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.5950000272132456,
+        "p90": 3.4082999918609858,
+        "p95": 3.4603000385686755,
+        "p99": 3.5659000277519226
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 186.91440002294257,
+        "p90": 276.20500000193715,
+        "p95": 296.745500061661,
+        "p99": 366.9805000536144
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.25394995464012027,
+        "p90": 0.7913999725133181,
+        "p95": 1.2944999616593122,
+        "p99": 1.6891000559553504
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.9779499960131943,
+        "p90": 1.6953999875113368,
+        "p95": 1.860200078226626,
+        "p99": 2.562299952842295
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 201.5441499534063,
+        "p90": 291.13869997672737,
+        "p95": 312.3935000039637,
+        "p99": 380.8751000324264
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 85.48160002101213,
+        "p90": 95.70710000116378,
+        "p95": 98.36359997279942,
+        "p99": 102.90549998171628
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 25.35385004011914,
+        "p90": 28.940599993802607,
+        "p95": 29.424200067296624,
+        "p99": 30.326100066304207
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 135.4861999861896,
+        "p90": 149.7520999982953,
+        "p95": 153.81030004937202,
+        "p99": 157.27760002482682
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 15.36409999243915,
+        "p90": 28.038999997079372,
+        "p95": 30.481700086966157,
+        "p99": 53.22939984034747
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.499599997885525,
+        "p90": 15.526199946179986,
+        "p95": 16.162200132384896,
+        "p99": 16.993700060993433
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 110.35435000667349,
+        "p90": 125.35949994344264,
+        "p95": 129.42649994511157,
+        "p99": 140.17409994266927
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 12.249999970663339,
+        "p90": 14.203900005668402,
+        "p95": 14.913199935108423,
+        "p99": 15.55979996919632
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.960150013677776,
+        "p90": 3.372599952854216,
+        "p95": 3.521700040437281,
+        "p99": 4.050499992445111
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 557.7053499873728,
+        "p90": 654.3329999549314,
+        "p95": 693.5383999953046,
+        "p99": 740.7733000582084
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 561.0862000030465,
+        "p90": 656.9425999186933,
+        "p95": 696.0365000413731,
+        "p99": 743.4644000604749
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 2,
+    "cohort": "MEDIUM",
+    "version": "NEW_ISOLATED_GUARDED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.4469999955035746,
+        "p90": 5.593299982137978,
+        "p95": 6.021899986080825,
+        "p99": 6.940299994312227
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 508.44344997312874,
+        "p90": 1272.4347999319434,
+        "p95": 1369.9756999267265,
+        "p99": 1597.8238000534475
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 17.994399997405708,
+        "p90": 23.84070004336536,
+        "p95": 25.61969996895641,
+        "p99": 26.732899947091937
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.2934000114910305,
+        "p90": 1.9420001190155745,
+        "p95": 2.1148999221622944,
+        "p99": 2.386000123806298
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 555.5823999457061,
+        "p90": 1313.436400028877,
+        "p95": 1404.7642000950873,
+        "p99": 1642.3537000082433
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 33.27884996542707,
+        "p90": 48.025099909864366,
+        "p95": 49.66020002029836,
+        "p99": 58.36040002759546
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 30.73055000277236,
+        "p90": 43.75319997780025,
+        "p95": 49.66050002258271,
+        "p99": 55.271599907428026
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 98.90295006334782,
+        "p90": 142.24030007608235,
+        "p95": 153.31910003442317,
+        "p99": 169.27310009486973
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 14.961750013753772,
+        "p90": 20.338600035756826,
+        "p95": 21.2461999617517,
+        "p99": 21.950199850834906
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 11.934200010728091,
+        "p90": 17.422899953089654,
+        "p95": 18.847999977879226,
+        "p99": 19.925300031900406
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 106.0124000068754,
+        "p90": 140.3259999351576,
+        "p95": 145.64950007479638,
+        "p99": 157.95070002786815
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 11.738700035493821,
+        "p90": 14.977999962866306,
+        "p95": 15.908199828118086,
+        "p99": 18.243500031530857
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.4945500190369785,
+        "p90": 3.297799965366721,
+        "p95": 3.851999994367361,
+        "p99": 4.775999928824604
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 936.1969499150291,
+        "p90": 1653.7970999488607,
+        "p95": 1750.5538000259548,
+        "p99": 2050.15539994929
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 939.6614999277517,
+        "p90": 1657.775399973616,
+        "p95": 1753.5864000674337,
+        "p99": 2052.5024000089616
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 2,
+    "cohort": "MEDIUM",
+    "version": "PRELIMINARY_PREBINDING",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.5516499988734722,
+        "p90": 2.5600999360904098,
+        "p95": 2.8403999749571085,
+        "p99": 2.9947999864816666
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 235.91360001591966,
+        "p90": 527.5563999311998,
+        "p95": 550.9799000574276,
+        "p99": 682.9681999515742
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 8.877999964170158,
+        "p90": 12.29580002836883,
+        "p95": 13.821000000461936,
+        "p99": 16.30690007004887
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.6634998717345297,
+        "p90": 1.045699929818511,
+        "p95": 1.111100078560412,
+        "p99": 1.3756001135334373
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 256.6090499749407,
+        "p90": 546.961099957116,
+        "p95": 569.5120999589562,
+        "p99": 706.424199976027
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 15.38404996972531,
+        "p90": 20.33469988964498,
+        "p95": 22.20060001127422,
+        "p99": 25.10750002693385
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 16.007250000257045,
+        "p90": 21.4640999911353,
+        "p95": 23.114099982194602,
+        "p99": 25.188500061631203
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 47.711300023365766,
+        "p90": 60.84030005149543,
+        "p95": 63.3871000027284,
+        "p99": 72.84720009192824
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 9.690199920441955,
+        "p90": 11.801099986769259,
+        "p95": 12.145799933932722,
+        "p99": 13.186399941332638
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 7.702800037804991,
+        "p90": 10.725900065153837,
+        "p95": 11.43159985076636,
+        "p99": 11.669900035485625
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 67.52910005161539,
+        "p90": 81.80970000103116,
+        "p95": 82.51300000119954,
+        "p99": 88.65070005413145
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 8.22600000537932,
+        "p90": 10.148599976673722,
+        "p95": 11.00100006442517,
+        "p99": 11.973199900239706
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.8555500428192317,
+        "p90": 2.5858000153675675,
+        "p95": 2.7444999432191253,
+        "p99": 3.0115999979898334
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 434.59215003531426,
+        "p90": 729.9740000162274,
+        "p95": 749.6176999993622,
+        "p99": 971.1738999467343
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 436.6714000934735,
+        "p90": 731.9727999856696,
+        "p95": 751.6957999905571,
+        "p99": 972.5623999256641
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 2,
+    "cohort": "LARGE",
+    "version": "OLD_ISOLATED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 99,
+        "missing": 1,
+        "median": 15.586999943479896,
+        "p90": 21.724199992604554,
+        "p95": 23.48620002157986,
+        "p99": 24.172900011762977
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.21315005142241716,
+        "p90": 101.14919999614358,
+        "p95": 126.64679996669292,
+        "p99": 225.54350004065782
+      },
+      "Worker module import": {
+        "measured": 99,
+        "missing": 1,
+        "median": 0.6492000538855791,
+        "p90": 1.1320000048726797,
+        "p95": 1.220499980263412,
+        "p99": 1.7592000076547265
+      },
+      "Serialization + IPC": {
+        "measured": 99,
+        "missing": 1,
+        "median": 3.222299739718437,
+        "p90": 4.649700131267309,
+        "p95": 4.8726999666541815,
+        "p99": 5.382800009101629
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 24.146800045855343,
+        "p90": 122.68009991385043,
+        "p95": 152.09530002903193,
+        "p99": 248.66599997039884
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 99,
+        "missing": 1,
+        "median": 551.5233000041917,
+        "p90": 620.2803999185562,
+        "p95": 635.3415000485256,
+        "p99": 684.8580999067053
+      },
+      "Worker context construction": {
+        "measured": 99,
+        "missing": 1,
+        "median": 119.38819999340922,
+        "p90": 144.7297999402508,
+        "p95": 149.81440000701696,
+        "p99": 157.7452999772504
+      },
+      "Worker execution (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 797.5585999665782,
+        "p90": 884.1519000707194,
+        "p95": 927.129999967292,
+        "p99": 1001.9031999399886
+      },
+      "Token recount": {
+        "measured": 99,
+        "missing": 1,
+        "median": 31.432800111360848,
+        "p90": 37.67869994044304,
+        "p95": 40.25479999836534,
+        "p99": 79.82380001340061
+      },
+      "Post-transform repricing": {
+        "measured": 99,
+        "missing": 1,
+        "median": 20.217200042679906,
+        "p90": 25.540899951010942,
+        "p95": 27.74890000000596,
+        "p99": 139.15239996276796
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 163.54325000429526,
+        "p90": 177.89170006290078,
+        "p95": 183.68220003321767,
+        "p99": 186.65319995488971
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 16.596100060269237,
+        "p90": 19.577800063416362,
+        "p95": 20.410900004208088,
+        "p99": 21.627599955536425
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.974249993916601,
+        "p90": 4.767599981278181,
+        "p95": 4.869599943049252,
+        "p99": 5.127800046466291
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1222.517349931877,
+        "p90": 1354.7306000255048,
+        "p95": 1411.8054999271408,
+        "p99": 1572.0473000546917
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1226.812099921517,
+        "p90": 1358.3825000096112,
+        "p95": 1416.8759000021964,
+        "p99": 1576.8539999844506
+      }
+    },
+    "quality_pass": 99,
+    "quality_unknown": 1,
+    "child_measurement_absent": 1,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 2,
+    "cohort": "LARGE",
+    "version": "NEW_ISOLATED_GUARDED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 9.01174999307841,
+        "p90": 13.347500003874302,
+        "p95": 14.905999996699393,
+        "p99": 15.46200003940612
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 492.8149000625126,
+        "p90": 932.7583000995219,
+        "p95": 1111.9308000197634,
+        "p99": 1576.9013999961317
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 19.40309995552525,
+        "p90": 25.00179992057383,
+        "p95": 26.485900045372546,
+        "p99": 30.32850008457899
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.210599952377379,
+        "p90": 3.321100026369095,
+        "p95": 3.762700012885034,
+        "p99": 4.746000049635768
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 536.8013500701636,
+        "p90": 969.0458999248222,
+        "p95": 1156.9567000260577,
+        "p99": 1651.526700006798
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 79.23765009036288,
+        "p90": 104.55859987996519,
+        "p95": 107.8837999375537,
+        "p99": 120.9395999321714
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 70.46965003246441,
+        "p90": 89.94600002188236,
+        "p95": 95.9112000418827,
+        "p99": 101.93830006755888
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 220.2174499980174,
+        "p90": 286.8268000893295,
+        "p95": 300.95339997205883,
+        "p99": 318.28939996194094
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 19.765649980399758,
+        "p90": 26.017099851742387,
+        "p95": 28.102100011892617,
+        "p99": 29.534800094552338
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 12.297600042074919,
+        "p90": 17.59669987950474,
+        "p95": 19.87880002707243,
+        "p99": 21.916899946518242
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 107.52995003713295,
+        "p90": 139.51110001653433,
+        "p95": 145.2956999419257,
+        "p99": 173.72119997162372
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 12.232650013174862,
+        "p90": 15.557899954728782,
+        "p95": 16.242500045336783,
+        "p99": 19.123299978673458
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.5474000722169876,
+        "p90": 3.3678000327199697,
+        "p95": 4.056600038893521,
+        "p99": 5.008599953725934
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1079.855400021188,
+        "p90": 1463.550899992697,
+        "p95": 1742.5123000284657,
+        "p99": 2116.0819000797346
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1083.7560499785468,
+        "p90": 1466.6647999547422,
+        "p95": 1745.3798999777064,
+        "p99": 2124.363200040534
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 18
+  },
+  {
+    "run": 2,
+    "cohort": "LARGE",
+    "version": "PRELIMINARY_PREBINDING",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 6.003250018693507,
+        "p90": 10.17740007955581,
+        "p95": 10.731999995186925,
+        "p99": 14.20420000795275
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 353.1495500355959,
+        "p90": 545.7350000506267,
+        "p95": 664.1476000659168,
+        "p99": 1050.9571000002325
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.003650004975498,
+        "p90": 17.63090002350509,
+        "p95": 19.562299945391715,
+        "p99": 23.237799992784858
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.651699945796281,
+        "p90": 2.4351999163627625,
+        "p95": 2.7240997878834605,
+        "p99": 2.93960003182292
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 377.81770003493875,
+        "p90": 575.4729999462143,
+        "p95": 698.527800035663,
+        "p99": 1073.1522000860423
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 55.037450045347214,
+        "p90": 78.76760000362992,
+        "p95": 101.95959988050163,
+        "p99": 124.08480001613498
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 46.49604996666312,
+        "p90": 74.91960003972054,
+        "p95": 89.01510003488511,
+        "p99": 95.91159992851317
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 148.1645000167191,
+        "p90": 223.44460000749677,
+        "p95": 266.7352999560535,
+        "p99": 328.30910000484437
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 14.771149959415197,
+        "p90": 19.913399941287935,
+        "p95": 22.749399999156594,
+        "p99": 25.32670006621629
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 9.390999970491976,
+        "p90": 14.107499970123172,
+        "p95": 15.236199949868023,
+        "p99": 17.904400010593235
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 82.42280001286417,
+        "p90": 98.90069998800755,
+        "p95": 102.74929995648563,
+        "p99": 114.43890002556145
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 9.419100009836257,
+        "p90": 11.451799888163805,
+        "p95": 12.822500080801547,
+        "p99": 15.429399907588959
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.0511499606072903,
+        "p90": 2.66669993288815,
+        "p95": 2.9004999669268727,
+        "p99": 3.106200019828975
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 703.4965999773704,
+        "p90": 964.954899973236,
+        "p95": 1180.5817999411374,
+        "p99": 1323.7514999927953
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 705.6047000223771,
+        "p90": 967.0058999909088,
+        "p95": 1183.1154999090359,
+        "p99": 1327.0896000321954
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 28
+  },
+  {
+    "run": 2,
+    "cohort": "VERY_LARGE",
+    "version": "OLD_ISOLATED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 97,
+        "missing": 3,
+        "median": 23.248899960890412,
+        "p90": 31.21289995033294,
+        "p95": 32.908700057305396,
+        "p99": 35.24570004083216
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.049600028432905674,
+        "p90": 0.07189996540546417,
+        "p95": 0.2161999000236392,
+        "p99": 1793.144299997948
+      },
+      "Worker module import": {
+        "measured": 99,
+        "missing": 1,
+        "median": 0.5627999780699611,
+        "p90": 1.4158000703901052,
+        "p95": 1.6807999927550554,
+        "p99": 1.9939999328926206
+      },
+      "Serialization + IPC": {
+        "measured": 97,
+        "missing": 3,
+        "median": 3.6620000610128045,
+        "p90": 5.480000050738454,
+        "p95": 6.150600034743547,
+        "p99": 26.788600138388574
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 97,
+        "missing": 3,
+        "median": 23.80930003710091,
+        "p90": 27.096399920992553,
+        "p95": 28.66780001204461,
+        "p99": 204.03179991990328
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 97,
+        "missing": 3,
+        "median": 766.9587000273168,
+        "p90": 841.2283000070602,
+        "p95": 862.4763999832794,
+        "p99": 1060.0362999830395
+      },
+      "Worker context construction": {
+        "measured": 97,
+        "missing": 3,
+        "median": 196.83430006261915,
+        "p90": 222.7833999786526,
+        "p95": 228.47019997425377,
+        "p99": 263.22490000166
+      },
+      "Worker execution (inclusive)": {
+        "measured": 97,
+        "missing": 3,
+        "median": 1136.1213000491261,
+        "p90": 1221.8894999241456,
+        "p95": 1291.5009999414906,
+        "p99": 1502.3242000024766
+      },
+      "Token recount": {
+        "measured": 97,
+        "missing": 3,
+        "median": 37.24059998057783,
+        "p90": 42.61110001243651,
+        "p95": 45.738799846731126,
+        "p99": 72.72689999081194
+      },
+      "Post-transform repricing": {
+        "measured": 97,
+        "missing": 3,
+        "median": 18.862599972635508,
+        "p90": 24.023300036787987,
+        "p95": 25.936300167813897,
+        "p99": 29.044199967756867
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 155.58855002745986,
+        "p90": 170.31570000108331,
+        "p95": 175.5303000099957,
+        "p99": 191.95429992396384
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 15.70919994264841,
+        "p90": 18.418899970129132,
+        "p95": 18.91999994404614,
+        "p99": 20.774399978108704
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.655900014564395,
+        "p90": 4.531300044618547,
+        "p95": 4.747400060296059,
+        "p99": 5.0882999785244465
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1574.3407999980263,
+        "p90": 1733.508100034669,
+        "p95": 1827.6193999918178,
+        "p99": 2347.668700036593
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1578.7939499714412,
+        "p90": 1737.0717000449076,
+        "p95": 1831.5699000377208,
+        "p99": 2351.1947999941185
+      }
+    },
+    "quality_pass": 97,
+    "quality_unknown": 3,
+    "child_measurement_absent": 3,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 2,
+    "cohort": "VERY_LARGE",
+    "version": "NEW_ISOLATED_GUARDED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.698399998247623,
+        "p90": 19.977499963715672,
+        "p95": 21.984799997881055,
+        "p99": 24.42999999038875
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 268.32764997379854,
+        "p90": 537.6756999175996,
+        "p95": 605.9380000224337,
+        "p99": 671.1223999736831
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 18.544949998613447,
+        "p90": 24.480200023390353,
+        "p95": 27.3149999557063,
+        "p99": 29.56259995698929
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.382700029760599,
+        "p90": 4.937200108543038,
+        "p95": 5.38239988964051,
+        "p99": 5.885899881832302
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 313.5465499944985,
+        "p90": 583.67870002985,
+        "p95": 656.0615999624133,
+        "p99": 720.7233000081033
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 115.9124500118196,
+        "p90": 161.39060002751648,
+        "p95": 172.23270004615188,
+        "p99": 182.1805000072345
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 117.30770004214719,
+        "p90": 157.43700007442385,
+        "p95": 170.3414999647066,
+        "p99": 205.63460001721978
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 329.7298999968916,
+        "p90": 457.7467000344768,
+        "p95": 479.1804999113083,
+        "p99": 527.4984000716358
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 26.46344999084249,
+        "p90": 34.33030005544424,
+        "p95": 37.65919990837574,
+        "p99": 45.965599827468395
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 14.288950012996793,
+        "p90": 20.985200069844723,
+        "p95": 21.96189993992448,
+        "p99": 27.544000069610775
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 123.202949995175,
+        "p90": 148.63179996609688,
+        "p95": 161.11510002519935,
+        "p99": 178.21020004339516
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.60775000648573,
+        "p90": 16.827299958094954,
+        "p95": 17.164200078696012,
+        "p99": 18.474500044248998
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.9866500408388674,
+        "p90": 3.6765000550076365,
+        "p95": 4.064799984917045,
+        "p99": 4.274500068277121
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 968.1773500633426,
+        "p90": 1330.646499991417,
+        "p95": 1485.4999999515712,
+        "p99": 1534.7851000260562
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 970.8421000977978,
+        "p90": 1334.711299976334,
+        "p95": 1489.012899925001,
+        "p99": 1537.867300095968
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 2,
+    "cohort": "VERY_LARGE",
+    "version": "PRELIMINARY_PREBINDING",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 90,
+        "missing": 10,
+        "median": 16.277149959933013,
+        "p90": 24.048699997365475,
+        "p95": 30.09280003607273,
+        "p99": 64.28950000554323
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 534.0566500090063,
+        "p90": 1036.740900017321,
+        "p95": 1513.2482000626624,
+        "p99": 1908.0414000200108
+      },
+      "Worker module import": {
+        "measured": 99,
+        "missing": 1,
+        "median": 22.08060002885759,
+        "p90": 29.002700001001358,
+        "p95": 35.312000080011785,
+        "p99": 56.24569999054074
+      },
+      "Serialization + IPC": {
+        "measured": 90,
+        "missing": 10,
+        "median": 4.053650132846087,
+        "p90": 5.729799857363105,
+        "p95": 6.12629996612668,
+        "p99": 25.58989985845983
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 90,
+        "missing": 10,
+        "median": 281.2279000063427,
+        "p90": 747.4857001798227,
+        "p95": 929.254800081253,
+        "p99": 1545.0225000968203
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 90,
+        "missing": 10,
+        "median": 134.12359997164458,
+        "p90": 180.08179997559637,
+        "p95": 240.70250010117888,
+        "p99": 392.7506998879835
+      },
+      "Worker context construction": {
+        "measured": 90,
+        "missing": 10,
+        "median": 137.28094997350127,
+        "p90": 184.0630000224337,
+        "p95": 223.3919999562204,
+        "p99": 792.5464999862015
+      },
+      "Worker execution (inclusive)": {
+        "measured": 90,
+        "missing": 10,
+        "median": 391.2834000075236,
+        "p90": 503.15839995164424,
+        "p95": 646.2040999904275,
+        "p99": 1576.3399000279605
+      },
+      "Token recount": {
+        "measured": 90,
+        "missing": 10,
+        "median": 28.461549954954535,
+        "p90": 35.13380000367761,
+        "p95": 49.17679994832724,
+        "p99": 61.168899992480874
+      },
+      "Post-transform repricing": {
+        "measured": 90,
+        "missing": 10,
+        "median": 14.798699994571507,
+        "p90": 21.52039995416999,
+        "p95": 22.973999963141978,
+        "p99": 32.42909989785403
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 120.58444996364415,
+        "p90": 172.63289995025843,
+        "p95": 185.84620009642094,
+        "p99": 259.053299902007
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 14.156949997413903,
+        "p90": 19.44730000104755,
+        "p95": 20.603800076059997,
+        "p99": 33.189000096172094
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.1647999421693385,
+        "p90": 4.754699999466538,
+        "p95": 5.365599994547665,
+        "p99": 8.229300030507147
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1247.749600035604,
+        "p90": 2240.9725000616163,
+        "p95": 2388.4986999910325,
+        "p99": 2537.162799970247
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1250.3817499964498,
+        "p90": 2246.661600074731,
+        "p95": 2391.8018999975175,
+        "p99": 2541.1529999691993
+      }
+    },
+    "quality_pass": 90,
+    "quality_unknown": 10,
+    "child_measurement_absent": 10,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 3,
+    "cohort": "MEDIUM",
+    "version": "OLD_ISOLATED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 99,
+        "missing": 1,
+        "median": 5.358200054615736,
+        "p90": 9.171799989417195,
+        "p95": 9.57410002592951,
+        "p99": 10.146499960683286
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 501.228449982591,
+        "p90": 961.5631999913603,
+        "p95": 1004.9634999595582,
+        "p99": 1044.0733999712393
+      },
+      "Worker module import": {
+        "measured": 99,
+        "missing": 1,
+        "median": 0.45819999650120735,
+        "p90": 1.3333000242710114,
+        "p95": 1.63569999858737,
+        "p99": 6.77669991273433
+      },
+      "Serialization + IPC": {
+        "measured": 99,
+        "missing": 1,
+        "median": 1.7970999469980597,
+        "p90": 2.7913000667467713,
+        "p95": 3.063600044697523,
+        "p99": 8.185199927538633
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 266.2273000460118,
+        "p90": 980.5574000347406,
+        "p95": 1024.1093001095578,
+        "p99": 1078.402099898085
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 99,
+        "missing": 1,
+        "median": 211.0421999823302,
+        "p90": 232.2243000380695,
+        "p95": 237.97679995186627,
+        "p99": 268.00179993733764
+      },
+      "Worker context construction": {
+        "measured": 99,
+        "missing": 1,
+        "median": 57.368700043298304,
+        "p90": 67.41789996158332,
+        "p95": 69.78799996431917,
+        "p99": 76.19540009181947
+      },
+      "Worker execution (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 321.876100031659,
+        "p90": 356.3559999456629,
+        "p95": 372.2686000401154,
+        "p99": 396.91489993128926
+      },
+      "Token recount": {
+        "measured": 99,
+        "missing": 1,
+        "median": 24.650400038808584,
+        "p90": 29.734000097960234,
+        "p95": 37.549100001342595,
+        "p99": 112.41210007574409
+      },
+      "Post-transform repricing": {
+        "measured": 99,
+        "missing": 1,
+        "median": 19.92320001590997,
+        "p90": 25.87319992017001,
+        "p95": 27.198399882763624,
+        "p99": 28.345400001853704
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 151.76679997239262,
+        "p90": 171.68389994185418,
+        "p95": 173.7260000081733,
+        "p99": 181.74339993856847
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 15.629449975676835,
+        "p90": 18.2722999015823,
+        "p95": 19.74530005827546,
+        "p99": 21.33659995160997
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.627050027716905,
+        "p90": 4.575100028887391,
+        "p95": 4.7082999954000115,
+        "p99": 5.445399903692305
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1175.819399941247,
+        "p90": 1616.3977000396699,
+        "p95": 1672.283700085245,
+        "p99": 1850.8316000225022
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1179.4894999475218,
+        "p90": 1620.175200048834,
+        "p95": 1675.102400011383,
+        "p99": 1855.2863000659272
+      }
+    },
+    "quality_pass": 99,
+    "quality_unknown": 1,
+    "child_measurement_absent": 1,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 3,
+    "cohort": "MEDIUM",
+    "version": "NEW_ISOLATED_GUARDED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 99,
+        "missing": 1,
+        "median": 3.306299913674593,
+        "p90": 5.586399929597974,
+        "p95": 6.297099986113608,
+        "p99": 8.701399900019169
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 577.5350000476465,
+        "p90": 1144.412299967371,
+        "p95": 1449.396700016223,
+        "p99": 1643.9385999692604
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 17.85020000534132,
+        "p90": 25.08649998344481,
+        "p95": 27.40060002543032,
+        "p99": 32.51259995158762
+      },
+      "Serialization + IPC": {
+        "measured": 99,
+        "missing": 1,
+        "median": 1.2519999872893095,
+        "p90": 2.0186997717246413,
+        "p95": 2.4017997784540057,
+        "p99": 3.8208001060411334
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 357.3424998903647,
+        "p90": 1175.2968000946566,
+        "p95": 1489.2166000790894,
+        "p99": 1683.974599931389
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 99,
+        "missing": 1,
+        "median": 32.37579995766282,
+        "p90": 45.964299933984876,
+        "p95": 57.21420014742762,
+        "p99": 76.70240011066198
+      },
+      "Worker context construction": {
+        "measured": 99,
+        "missing": 1,
+        "median": 31.218099989928305,
+        "p90": 45.47189990989864,
+        "p95": 60.71160000283271,
+        "p99": 173.29459998290986
+      },
+      "Worker execution (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 96.27739991992712,
+        "p90": 139.87010007258505,
+        "p95": 172.88159998133779,
+        "p99": 278.6145000718534
+      },
+      "Token recount": {
+        "measured": 99,
+        "missing": 1,
+        "median": 16.413499950431287,
+        "p90": 21.697300020605326,
+        "p95": 27.318899985402822,
+        "p99": 53.47569985315204
+      },
+      "Post-transform repricing": {
+        "measured": 99,
+        "missing": 1,
+        "median": 14.751899987459183,
+        "p90": 22.426699986681342,
+        "p95": 26.75329998601228,
+        "p99": 51.18080007378012
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 123.95805004052818,
+        "p90": 160.13049997854978,
+        "p95": 179.7499000094831,
+        "p99": 196.61779992748052
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.081500015687197,
+        "p90": 16.002099961042404,
+        "p95": 20.641099894419312,
+        "p99": 30.025499989278615
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.8407000354491174,
+        "p90": 3.8916999474167824,
+        "p95": 4.348800051957369,
+        "p99": 4.893100005574524
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1011.6338000516407,
+        "p90": 1535.381899913773,
+        "p95": 1966.677499935031,
+        "p99": 2148.986699990928
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1014.3806500127539,
+        "p90": 1537.8165999427438,
+        "p95": 1968.0509999161586,
+        "p99": 2152.0319998962805
+      }
+    },
+    "quality_pass": 99,
+    "quality_unknown": 1,
+    "child_measurement_absent": 1,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 3,
+    "cohort": "MEDIUM",
+    "version": "PRELIMINARY_PREBINDING",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.2321499893441796,
+        "p90": 5.102699971757829,
+        "p95": 5.287199979647994,
+        "p99": 6.260900059714913
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 400.15534998383373,
+        "p90": 1315.0470999535173,
+        "p95": 1461.8691999930888,
+        "p99": 1706.4676000736654
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 17.69705000333488,
+        "p90": 23.51179998368025,
+        "p95": 24.3445000378415,
+        "p99": 29.98780005145818
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.2636000756174326,
+        "p90": 2.0528999157249928,
+        "p95": 2.2465999936684966,
+        "p99": 2.534099970944226
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 431.02224997710437,
+        "p90": 1356.1773999826983,
+        "p95": 1501.3488999102265,
+        "p99": 1746.8217000132427
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 31.752049922943115,
+        "p90": 45.12089991476387,
+        "p95": 49.86480006482452,
+        "p99": 53.03150007966906
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 29.747100023087114,
+        "p90": 44.296500040218234,
+        "p95": 47.5683999247849,
+        "p99": 49.55350002273917
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 96.0590000031516,
+        "p90": 131.74240000080317,
+        "p95": 137.1040999656543,
+        "p99": 149.62439995724708
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 14.727349916938692,
+        "p90": 18.916199915111065,
+        "p95": 21.21639985125512,
+        "p99": 23.320000036619604
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 11.035399977117777,
+        "p90": 16.592899919487536,
+        "p95": 17.288199975155294,
+        "p99": 21.597800077870488
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 101.46755003370345,
+        "p90": 127.86230002529919,
+        "p95": 135.80529997125268,
+        "p99": 189.973899978213
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 11.171100020874292,
+        "p90": 14.40570002887398,
+        "p95": 16.11840003170073,
+        "p99": 20.896399859339
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.3270000237971544,
+        "p90": 3.3699999330565333,
+        "p95": 3.477899939753115,
+        "p99": 4.399899975396693
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 687.8078000154346,
+        "p90": 1708.4932000143453,
+        "p95": 1829.5151999918744,
+        "p99": 2095.650399918668
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 689.8120999685489,
+        "p90": 1711.6093001095578,
+        "p95": 1831.661600037478,
+        "p99": 2099.0407000062987
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 3,
+    "cohort": "LARGE",
+    "version": "OLD_ISOLATED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 99,
+        "missing": 1,
+        "median": 14.105799957178533,
+        "p90": 18.463299958966672,
+        "p95": 19.601000007241964,
+        "p99": 23.021700093522668
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1.574349938891828,
+        "p90": 87.04609994310886,
+        "p95": 113.56089997570962,
+        "p99": 212.65410003252327
+      },
+      "Worker module import": {
+        "measured": 99,
+        "missing": 1,
+        "median": 0.5943999858573079,
+        "p90": 1.1180000146850944,
+        "p95": 1.3818000443279743,
+        "p99": 2.570900018326938
+      },
+      "Serialization + IPC": {
+        "measured": 99,
+        "missing": 1,
+        "median": 2.838200074620545,
+        "p90": 4.404100007377565,
+        "p95": 4.816000000573695,
+        "p99": 5.243300111033022
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 27.810300001874566,
+        "p90": 108.84329990949482,
+        "p95": 134.55469999462366,
+        "p99": 235.97829998470843
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 99,
+        "missing": 1,
+        "median": 534.3716000206769,
+        "p90": 579.9943000311032,
+        "p95": 602.3767000297084,
+        "p99": 639.4854999380186
+      },
+      "Worker context construction": {
+        "measured": 99,
+        "missing": 1,
+        "median": 117.95159999746829,
+        "p90": 136.1474998993799,
+        "p95": 143.29240005463362,
+        "p99": 149.87029996700585
+      },
+      "Worker execution (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 767.7635999862105,
+        "p90": 823.8466000184417,
+        "p95": 834.6368999918923,
+        "p99": 894.0826000180095
+      },
+      "Token recount": {
+        "measured": 99,
+        "missing": 1,
+        "median": 30.893199960701168,
+        "p90": 63.96780000068247,
+        "p95": 68.83100001141429,
+        "p99": 74.94610012508929
+      },
+      "Post-transform repricing": {
+        "measured": 99,
+        "missing": 1,
+        "median": 20.90849995147437,
+        "p90": 25.260399910621345,
+        "p95": 26.355499983765185,
+        "p99": 27.37989998422563
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 162.02550003072247,
+        "p90": 172.18470002990216,
+        "p95": 177.82910005189478,
+        "p99": 184.38890005927533
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 16.493449977133423,
+        "p90": 18.682099995203316,
+        "p95": 19.323399988934398,
+        "p99": 19.943500054068863
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.982549998909235,
+        "p90": 4.631799994967878,
+        "p95": 4.826800082810223,
+        "p99": 5.116899963468313
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1200.1373000093736,
+        "p90": 1293.9276000251994,
+        "p95": 1319.9101000791416,
+        "p99": 1459.056399995461
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1204.3269499554299,
+        "p90": 1297.8210999863222,
+        "p95": 1323.543000034988,
+        "p99": 1462.704100064002
+      }
+    },
+    "quality_pass": 99,
+    "quality_unknown": 1,
+    "child_measurement_absent": 1,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 3,
+    "cohort": "LARGE",
+    "version": "NEW_ISOLATED_GUARDED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 7.8851000289432704,
+        "p90": 11.884600040502846,
+        "p95": 13.092199922539294,
+        "p99": 13.342499965801835
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 379.75360004929826,
+        "p90": 686.2710000714287,
+        "p95": 713.675900013186,
+        "p99": 839.7717999760062
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 17.09789998130873,
+        "p90": 20.926900091581047,
+        "p95": 21.54390001669526,
+        "p99": 25.669800001196563
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.081399958115071,
+        "p90": 3.2522998517379165,
+        "p95": 3.464799956418574,
+        "p99": 3.821000107564032
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 414.662349910941,
+        "p90": 721.7952000210062,
+        "p95": 745.5202001146972,
+        "p99": 883.992400020361
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 73.76955001382157,
+        "p90": 85.56960010901093,
+        "p95": 88.35829992312938,
+        "p99": 98.05159992538393
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 63.70269996114075,
+        "p90": 74.32510005310178,
+        "p95": 77.01910007745028,
+        "p99": 85.61650000046939
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 204.4152999878861,
+        "p90": 228.71970001142472,
+        "p95": 236.2136000301689,
+        "p99": 250.30559999868274
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 20.27259999886155,
+        "p90": 23.652200121432543,
+        "p95": 25.48090007621795,
+        "p99": 27.083099936135113
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.982450065668672,
+        "p90": 17.79849990271032,
+        "p95": 19.133999943733215,
+        "p99": 21.379000041633844
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 123.79875004990026,
+        "p90": 137.9018999869004,
+        "p95": 140.69489995017648,
+        "p99": 154.46059999521822
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 12.94824993237853,
+        "p90": 14.287399942986667,
+        "p95": 14.500900055281818,
+        "p99": 15.594099881127477
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.8721499838866293,
+        "p90": 3.3747999696061015,
+        "p95": 3.536400035955012,
+        "p99": 3.7040000315755606
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 869.7111000074074,
+        "p90": 1196.8402999918908,
+        "p95": 1220.685499953106,
+        "p99": 1424.1161999525502
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 872.5163000635803,
+        "p90": 1199.8316999524832,
+        "p95": 1223.7780999857932,
+        "p99": 1427.2280998993665
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 3
+  },
+  {
+    "run": 3,
+    "cohort": "LARGE",
+    "version": "PRELIMINARY_PREBINDING",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 99,
+        "missing": 1,
+        "median": 9.862500010058284,
+        "p90": 14.053600025363266,
+        "p95": 16.04099990800023,
+        "p99": 19.549999968148768
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 498.99410002399236,
+        "p90": 1054.536100011319,
+        "p95": 1193.6282999813557,
+        "p99": 1435.544400010258
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 20.49284998793155,
+        "p90": 25.694299954921007,
+        "p95": 27.24359999410808,
+        "p99": 31.62909997627139
+      },
+      "Serialization + IPC": {
+        "measured": 99,
+        "missing": 1,
+        "median": 2.4120000889524817,
+        "p90": 3.831100184470415,
+        "p95": 5.010899971239269,
+        "p99": 7.248600013554096
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 218.81819982081652,
+        "p90": 1092.454900033772,
+        "p95": 1235.0000999867916,
+        "p99": 1484.231699956581
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 99,
+        "missing": 1,
+        "median": 84.01820005383343,
+        "p90": 119.21889998484403,
+        "p95": 128.2560999970883,
+        "p99": 203.92540015745908
+      },
+      "Worker context construction": {
+        "measured": 99,
+        "missing": 1,
+        "median": 72.7455000160262,
+        "p90": 102.12209995370358,
+        "p95": 117.51530005130917,
+        "p99": 182.00070003513247
+      },
+      "Worker execution (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 234.3642000341788,
+        "p90": 315.1936000213027,
+        "p95": 351.94249998312443,
+        "p99": 520.2227999689057
+      },
+      "Token recount": {
+        "measured": 99,
+        "missing": 1,
+        "median": 21.368299960158765,
+        "p90": 29.15509999729693,
+        "p95": 31.748399836942554,
+        "p99": 49.62079995311797
+      },
+      "Post-transform repricing": {
+        "measured": 99,
+        "missing": 1,
+        "median": 12.480399920605123,
+        "p90": 17.718799994327128,
+        "p95": 21.52479998767376,
+        "p99": 26.949399965815246
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 112.84259997773916,
+        "p90": 145.860799937509,
+        "p95": 155.43919999618083,
+        "p99": 174.33389998041093
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.213099970016629,
+        "p90": 16.458200057968497,
+        "p95": 17.891500145196915,
+        "p99": 18.79079989157617
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.7590999961830676,
+        "p90": 3.6208999808877707,
+        "p95": 3.6980999866500497,
+        "p99": 4.192800028249621
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1093.8799500581808,
+        "p90": 1639.6084000589326,
+        "p95": 1760.9331000130624,
+        "p99": 2233.245899900794
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1096.9173000194132,
+        "p90": 1642.759200069122,
+        "p95": 1764.310900005512,
+        "p99": 2236.572199850343
+      }
+    },
+    "quality_pass": 99,
+    "quality_unknown": 1,
+    "child_measurement_absent": 1,
+    "optimized_forwarding": 7
+  },
+  {
+    "run": 3,
+    "cohort": "VERY_LARGE",
+    "version": "OLD_ISOLATED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 99,
+        "missing": 1,
+        "median": 21.303100045770407,
+        "p90": 29.265500023029745,
+        "p95": 30.743699986487627,
+        "p99": 35.02640000078827
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 0.04824995994567871,
+        "p90": 0.0564999645575881,
+        "p95": 0.060399994254112244,
+        "p99": 0.08519995026290417
+      },
+      "Worker module import": {
+        "measured": 99,
+        "missing": 1,
+        "median": 0.6910000229254365,
+        "p90": 1.2369999894872308,
+        "p95": 1.6154999611899257,
+        "p99": 2.7011000784114003
+      },
+      "Serialization + IPC": {
+        "measured": 99,
+        "missing": 1,
+        "median": 3.8392998976632953,
+        "p90": 5.423000082373619,
+        "p95": 5.988700082525611,
+        "p99": 11.766000068746507
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 24.002900114282966,
+        "p90": 28.493099962361157,
+        "p95": 29.331800062209368,
+        "p99": 35.53470002952963
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 99,
+        "missing": 1,
+        "median": 738.9897999819368,
+        "p90": 810.7524999650195,
+        "p95": 819.1233000252396,
+        "p99": 883.947900030762
+      },
+      "Worker context construction": {
+        "measured": 99,
+        "missing": 1,
+        "median": 190.3903998900205,
+        "p90": 209.9576999899,
+        "p95": 225.00299999956042,
+        "p99": 232.64299996662885
+      },
+      "Worker execution (inclusive)": {
+        "measured": 99,
+        "missing": 1,
+        "median": 1092.737099970691,
+        "p90": 1181.613799999468,
+        "p95": 1193.6295999912545,
+        "p99": 1284.260099986568
+      },
+      "Token recount": {
+        "measured": 99,
+        "missing": 1,
+        "median": 35.78459995333105,
+        "p90": 42.50260011758655,
+        "p95": 43.39800006709993,
+        "p99": 52.72640008479357
+      },
+      "Post-transform repricing": {
+        "measured": 99,
+        "missing": 1,
+        "median": 18.335400032810867,
+        "p90": 23.035399965010583,
+        "p95": 24.475800106301904,
+        "p99": 25.905099930241704
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 153.04050006670877,
+        "p90": 168.55299996677786,
+        "p95": 172.45050007477403,
+        "p99": 177.56460001692176
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 15.724650002084672,
+        "p90": 18.798200064338744,
+        "p95": 19.22390004619956,
+        "p99": 19.79270006995648
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.5545999999158084,
+        "p90": 4.578600055538118,
+        "p95": 4.830699996091425,
+        "p99": 5.303399986587465
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1525.725399958901,
+        "p90": 1616.0571000073105,
+        "p95": 1639.0670000109822,
+        "p99": 1845.3867000062019
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1529.0151499211788,
+        "p90": 1620.234900037758,
+        "p95": 1642.6742000039667,
+        "p99": 1850.2056000288576
+      }
+    },
+    "quality_pass": 99,
+    "quality_unknown": 1,
+    "child_measurement_absent": 1,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 3,
+    "cohort": "VERY_LARGE",
+    "version": "NEW_ISOLATED_GUARDED",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 100,
+        "missing": 0,
+        "median": 12.859849957749248,
+        "p90": 18.41070002410561,
+        "p95": 19.342000014148653,
+        "p99": 23.153500049374998
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 214.70924996538088,
+        "p90": 332.4926000786945,
+        "p95": 406.09559998847544,
+        "p99": 538.9045999618247
+      },
+      "Worker module import": {
+        "measured": 100,
+        "missing": 0,
+        "median": 17.0516999787651,
+        "p90": 21.476399968378246,
+        "p95": 22.962899995036423,
+        "p99": 26.55449998565018
+      },
+      "Serialization + IPC": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.954549971036613,
+        "p90": 4.5264000073075294,
+        "p95": 4.894099896773696,
+        "p99": 5.099299945868552
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 252.01990007190034,
+        "p90": 374.7790999477729,
+        "p95": 448.83530016522855,
+        "p99": 585.6026000110433
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 100,
+        "missing": 0,
+        "median": 108.20240003522485,
+        "p90": 135.13549987692386,
+        "p95": 140.38200012873858,
+        "p99": 173.45450003631413
+      },
+      "Worker context construction": {
+        "measured": 100,
+        "missing": 0,
+        "median": 104.45110005093738,
+        "p90": 133.4656000835821,
+        "p95": 141.9434999115765,
+        "p99": 177.00840008910745
+      },
+      "Worker execution (inclusive)": {
+        "measured": 100,
+        "missing": 0,
+        "median": 309.9226999329403,
+        "p90": 379.2689999099821,
+        "p95": 387.10639998316765,
+        "p99": 502.05649994313717
+      },
+      "Token recount": {
+        "measured": 100,
+        "missing": 0,
+        "median": 23.93959992332384,
+        "p90": 30.67970008123666,
+        "p95": 31.56710008624941,
+        "p99": 34.87600001972169
+      },
+      "Post-transform repricing": {
+        "measured": 100,
+        "missing": 0,
+        "median": 13.464500021655113,
+        "p90": 19.17240011971444,
+        "p95": 21.04360004886985,
+        "p99": 24.453299934975803
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 121.70755001716316,
+        "p90": 145.23450005799532,
+        "p95": 152.5518000125885,
+        "p99": 167.8113000234589
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 12.80560001032427,
+        "p90": 15.052199945785105,
+        "p95": 15.886500128544867,
+        "p99": 28.38599996175617
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 2.9353999998420477,
+        "p90": 3.58079990837723,
+        "p95": 3.931200015358627,
+        "p99": 5.472699995152652
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 855.4886000347324,
+        "p90": 1097.334099933505,
+        "p95": 1198.5201999777928,
+        "p99": 1345.6315000075847
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 858.2053999998607,
+        "p90": 1099.8800999950618,
+        "p95": 1202.545200008899,
+        "p99": 1348.8241999875754
+      }
+    },
+    "quality_pass": 100,
+    "quality_unknown": 0,
+    "child_measurement_absent": 0,
+    "optimized_forwarding": 0
+  },
+  {
+    "run": 3,
+    "cohort": "VERY_LARGE",
+    "version": "PRELIMINARY_PREBINDING",
+    "stages": {
+      "Duplicate transform": {
+        "measured": 98,
+        "missing": 2,
+        "median": 18.777300021611154,
+        "p90": 28.475899947807193,
+        "p95": 29.700899962335825,
+        "p99": 38.56650006491691
+      },
+      "Worker startup/lease": {
+        "measured": 100,
+        "missing": 0,
+        "median": 483.2743499428034,
+        "p90": 840.9146999474615,
+        "p95": 873.1966000050306,
+        "p99": 1737.472099950537
+      },
+      "Worker module import": {
+        "measured": 99,
+        "missing": 1,
+        "median": 23.906600079499185,
+        "p90": 30.816299957223237,
+        "p95": 33.440800034441054,
+        "p99": 45.90479994658381
+      },
+      "Serialization + IPC": {
+        "measured": 98,
+        "missing": 2,
+        "median": 4.3428001226857305,
+        "p90": 6.185200065374374,
+        "p95": 7.011000066995621,
+        "p99": 9.74739994853735
+      },
+      "Process/IPC overhead (inclusive)": {
+        "measured": 98,
+        "missing": 2,
+        "median": 459.7668999340385,
+        "p90": 899.4863000698388,
+        "p95": 919.3642999744043,
+        "p99": 1113.170599914156
+      },
+      "Integrity/evaluation INCLUDING original snapshot": {
+        "measured": 98,
+        "missing": 2,
+        "median": 152.6319999829866,
+        "p90": 227.50839998479933,
+        "p95": 255.31379994936287,
+        "p99": 373.58999985735863
+      },
+      "Worker context construction": {
+        "measured": 98,
+        "missing": 2,
+        "median": 148.9935499848798,
+        "p90": 230.25960009545088,
+        "p95": 309.78619994129986,
+        "p99": 529.1575000155717
+      },
+      "Worker execution (inclusive)": {
+        "measured": 98,
+        "missing": 2,
+        "median": 437.57475004531443,
+        "p90": 647.9589999653399,
+        "p95": 767.7694000303745,
+        "p99": 1207.9763000365347
+      },
+      "Token recount": {
+        "measured": 98,
+        "missing": 2,
+        "median": 31.707299989648163,
+        "p90": 45.79630005173385,
+        "p95": 51.198999979533255,
+        "p99": 232.28500003460795
+      },
+      "Post-transform repricing": {
+        "measured": 98,
+        "missing": 2,
+        "median": 14.82554996619001,
+        "p90": 22.909599938429892,
+        "p95": 26.054699905216694,
+        "p99": 78.4280999796465
+      },
+      "Authentication": {
+        "measured": 100,
+        "missing": 0,
+        "median": 132.51264998689294,
+        "p90": 175.1626000041142,
+        "p95": 185.20840001292527,
+        "p99": 246.12269992940128
+      },
+      "Final policy/pre-dispatch checks": {
+        "measured": 100,
+        "missing": 0,
+        "median": 14.972599921748042,
+        "p90": 21.31569990888238,
+        "p95": 23.515100125223398,
+        "p99": 93.15229998901486
+      },
+      "Durable post-provider telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 3.5268499632366,
+        "p90": 5.2414999809116125,
+        "p95": 6.506099947728217,
+        "p99": 7.951300009153783
+      },
+      "TOTAL pre-provider path": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1307.8492999193259,
+        "p90": 1942.3473000060767,
+        "p95": 2087.5845999689773,
+        "p99": 2716.053899959661
+      },
+      "TOTAL plus durable telemetry": {
+        "measured": 100,
+        "missing": 0,
+        "median": 1310.2157999528572,
+        "p90": 1949.2719999980181,
+        "p95": 2094.9336999328807,
+        "p99": 2726.0331999277696
+      }
+    },
+    "quality_pass": 98,
+    "quality_unknown": 2,
+    "child_measurement_absent": 2,
+    "optimized_forwarding": 0
+  }
+]

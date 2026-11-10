@@ -1,0 +1,122 @@
+[
+  {
+    "attachment_id": "c7b73ddc-2233-4ac5-bca8-49a524e64a2b",
+    "file": "requirements/01-foundation.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "5b10c88e-61d2-42be-b65f-6cab5cb9940e",
+    "file": "requirements/02-remediation.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "2ab4160e-7c51-4b3b-a6e0-f1e4a05443f0",
+    "file": "requirements/03-final-predeployment.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "b7adaf02-59c7-445c-ba61-919ce21164a6",
+    "file": "requirements/04-final-p1.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "d8c00fe3-ab5c-4284-8f61-710d86bc3250",
+    "file": "requirements/05-final-closure.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "9aa9f3f3-a71d-4502-892a-f4b30ed300b5",
+    "file": "requirements/06-cross-platform-release.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "e3fe9724-92b9-40c5-a38a-16c5029d6003",
+    "file": "requirements/07-rc1-launch.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "62264f4b-f441-41d8-86ef-9b4089fd45cc",
+    "file": "requirements/08-staging.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "63e14e3c-a3a6-4533-9d47-8a4127af6e13",
+    "file": "requirements/09-inception-investigation.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "e50fa24c-bbbb-4eaa-8694-e5abbc70796e",
+    "file": "requirements/10-functional-checkpoint.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "72abed9f-f082-40e4-8e64-a529a2c57b3e",
+    "file": "requirements/11-gemini-calibration.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "0cca9539-d8f2-44c4-8a56-9f50a9a05a84",
+    "file": "requirements/12-stage7-private-beta.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "492ded0a-7fde-4f66-896c-7aa48f63c6fa",
+    "file": "requirements/13-approve-tranche1.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "4e7bdebc-be98-4f7c-aba1-79519941837f",
+    "file": "requirements/14-private-beta-remediation.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "d80837e3-03ba-4bd2-85c5-d62df95f49de",
+    "file": "requirements/15-beta2-remediation.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "a08a2e12-60a4-429f-9e87-037cc1122c35",
+    "file": "requirements/16-latency-remediation.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "6d1995ea-42e4-4ed0-9597-8082279b93d0",
+    "file": "requirements/17-p2-cache-eligibility.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "a37cef12-32ff-4c24-9410-c35217270d01",
+    "file": "requirements/18-p2-economics-correction.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "d5a6e029-5a19-4331-9bd9-bcdd72755c8c",
+    "file": "requirements/19-p2-final-preflight.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  },
+  {
+    "attachment_id": "64242707-22fa-40f5-a7b5-d95d0ddf104d",
+    "file": "requirements/20-approve-optimized-mini-tranche.txt",
+    "status": "COPIED",
+    "credential_redactions": 0
+  }
+]

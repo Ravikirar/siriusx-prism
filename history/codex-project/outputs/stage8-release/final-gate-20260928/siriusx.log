@@ -1,0 +1,955 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+..................................................................E..... [ 14%]
+............F...............E........................................... [ 19%]
+........................................................................ [ 24%]
+............................................EEEEEEEEEEEEEEEEEEEEEEEEEEE. [ 29%]
+............................................E........................... [ 34%]
+.................................................................E...... [ 39%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+..........................................................E............. [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 82%]
+E....................E.................................................. [ 87%]
+......................................................................EE [ 92%]
+E....E.......................EEEEEEEEEEEEEEEEEEE....................EEE. [ 97%]
+....................................                                     [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_secrets_absent_from_logs_failures_command_line_and_files _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+__ ERROR at setup of test_secrets_never_leave_fixed_failure_metadata_or_logs __
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[0] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[1] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[2] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[3] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[4] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[5] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[6] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[7] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[8] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[9] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[10] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[11] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[12] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[13] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[14] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[15] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[16] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[17] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[18] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[19] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[20] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[21] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[22] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[23] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_telemetry_recursion_and_budget_attacks_fail_before_file_creation[cycle] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_telemetry_recursion_and_budget_attacks_fail_before_file_creation[too_deep] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_telemetry_recursion_and_budget_attacks_fail_before_file_creation[too_large] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_raw_plan_is_not_telemetry_and_metadata_cannot_reproduce_secrets _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_raw_execution_result_is_refused_by_all_telemetry_sinks _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_____ ERROR at setup of test_no_content_in_serialized_result_or_telemetry _____
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_provenance_is_content_bearing_and_refused_by_telemetry _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+__ ERROR at setup of test_telemetry_disabled_requires_no_destination_or_file __
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+___ ERROR at setup of test_json_sink_appends_valid_metadata_and_can_reopen ____
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+________ ERROR at setup of test_thousands_of_writes_remain_schema_only ________
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+____ ERROR at setup of test_single_sink_threaded_writes_do_not_interleave _____
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_upstream_prompt_keys_outputs_and_unicode_never_enter_telemetry _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[prompt-null] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[prompt-memory] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[prompt-json] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[messages-null] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[messages-memory] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[messages-json] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[authorization-null] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[authorization-memory] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[authorization-json] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[api_key-null] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[api_key-memory] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[api_key-json] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[embedding-null] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[embedding-memory] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[embedding-json] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[response_body-null] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[response_body-memory] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejected_writes_are_atomic_and_never_silently_sanitized[response_body-json] _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_rejection_occurs_before_opening_or_creating_any_file _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_json_sink_refuses_preexisting_sensitive_data_without_rewriting _
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_storage_errors_never_echo_path_or_underlying_secret __
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+__ ERROR at setup of test_tampered_records_are_revalidated_and_not_retained ___
+
+self = WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/final-gate-20260928/temp/siriusx')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\stage8-release\\final-gate-20260928\\temp\\siriusx'
+
+C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+================================== FAILURES ===================================
+____________ test_generated_worker_command_line_contains_no_input _____________
+
+    def test_generated_worker_command_line_contains_no_input():
+        secret = 'TEST_ONLY_COMMAND_\u79d8\u5bc6_\u0917\u0941\u092a\u094d\u0924'
+        with PluginSupervisor(PluginLimits(plugin_execution_timeout_ms=10000)) as supervisor:
+            cancel = Event()
+            with ThreadPoolExecutor(max_workers=1) as caller:
+                task = caller.submit(supervisor.call, spec('sleep_forever'), {'value': secret}, cancelled=cancel)
+                wait_for(lambda: supervisor.stats()['started'] == 1)
+                pid = supervisor.stats()['live_worker_pids'][0]
+                try:
+                    if os.name == 'nt':
+                        command = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-Command', f"(Get-CimInstance Win32_Process -Filter 'ProcessId = {pid}').CommandLine"], capture_output=True, text=True, timeout=8, check=True).stdout
+                    else:
+                        # GNU ps truncates args to the display width unless -ww is
+                        # used. Inspect the full argv so both marker and secret
+                        # assertions cover the complete worker command line.
+                        command = subprocess.run(['ps', '-ww', '-p', str(pid), '-o', 'args='], capture_output=True, text=True, timeout=3, check=True).stdout
+>                   assert command.strip() and secret not in command and ('sleep_forever' not in command)
+E                   AssertionError: assert ('')
+E                    +  where '' = <built-in method strip of str object at 0x00007FFB7AFF2CA0>()
+E                    +    where <built-in method strip of str object at 0x00007FFB7AFF2CA0> = ''.strip
+
+tests\adversarial\test_plugin_gateway.py:165: AssertionError
+============================== warnings summary ===============================
+..\..\work\windows-gate-20260926\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\windows-gate-20260926\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/adversarial/test_plugin_gateway.py::test_generated_worker_command_line_contains_no_input
+ERROR tests/adversarial/test_legacy_callbacks.py::test_secrets_absent_from_logs_failures_command_line_and_files
+ERROR tests/adversarial/test_plugin_isolation.py::test_secrets_never_leave_fixed_failure_metadata_or_logs
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[0]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[1]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[2]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[3]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[4]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[5]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[6]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[7]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[8]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[9]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[10]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[11]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[12]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[13]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[14]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[15]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[16]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[17]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[18]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[19]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[20]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[21]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[22]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_nested_sensitive_telemetry_smuggling_is_rejected_atomically[23]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_telemetry_recursion_and_budget_attacks_fail_before_file_creation[cycle]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_telemetry_recursion_and_budget_attacks_fail_before_file_creation[too_deep]
+ERROR tests/adversarial/test_telemetry_and_quality.py::test_telemetry_recursion_and_budget_attacks_fail_before_file_creation[too_large]
+ERROR tests/context/test_privacy.py::test_raw_plan_is_not_telemetry_and_metadata_cannot_reproduce_secrets
+ERROR tests/strategies/test_controller_and_privacy.py::test_raw_execution_result_is_refused_by_all_telemetry_sinks
+ERROR tests/test_evaluation.py::test_no_content_in_serialized_result_or_telemetry
+ERROR tests/test_provenance.py::test_provenance_is_content_bearing_and_refused_by_telemetry
+ERROR tests/test_release_runtime.py::test_telemetry_disabled_requires_no_destination_or_file
+ERROR tests/test_telemetry.py::test_json_sink_appends_valid_metadata_and_can_reopen
+ERROR tests/test_telemetry.py::test_thousands_of_writes_remain_schema_only - ...
+ERROR tests/test_telemetry.py::test_single_sink_threaded_writes_do_not_interleave
+ERROR tests/test_telemetry_privacy.py::test_upstream_prompt_keys_outputs_and_unicode_never_enter_telemetry
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[prompt-null]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[prompt-memory]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[prompt-json]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[messages-null]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[messages-memory]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[messages-json]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[authorization-null]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[authorization-memory]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[authorization-json]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[api_key-null]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[api_key-memory]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[api_key-json]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[embedding-null]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[embedding-memory]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[embedding-json]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[response_body-null]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[response_body-memory]
+ERROR tests/test_telemetry_privacy.py::test_rejected_writes_are_atomic_and_never_silently_sanitized[response_body-json]
+ERROR tests/test_telemetry_privacy.py::test_rejection_occurs_before_opening_or_creating_any_file
+ERROR tests/test_telemetry_privacy.py::test_json_sink_refuses_preexisting_sensitive_data_without_rewriting
+ERROR tests/test_telemetry_privacy.py::test_storage_errors_never_echo_path_or_underlying_secret
+ERROR tests/test_telemetry_privacy.py::test_tampered_records_are_revalidated_and_not_retained

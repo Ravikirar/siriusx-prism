@@ -1,0 +1,113 @@
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> outputs\siriusx-beta4\packaged_smoke.py:18:23
+   |
+16 | os.environ['SIRIUSX_PARENT_LEDGER_PATH'] = str(ROOT / 'outputs/STAGING_BUDGET_LEDGER.json')
+17 |
+18 | import siriusx_beta4  # noqa: E402
+   |                       ^^^^^^^^^^^^
+19 | from siriusx_beta4.app import create_app  # noqa: E402
+20 | from siriusx_beta4.service import PrivateBetaService  # noqa: E402
+   |
+help: Remove unused `noqa` directive
+   |
+17 |
+   - import siriusx_beta4  # noqa: E402
+18 + import siriusx_beta4
+19 | from siriusx_beta4.app import create_app  # noqa: E402
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> outputs\siriusx-beta4\packaged_smoke.py:19:43
+   |
+18 | import siriusx_beta4  # noqa: E402
+19 | from siriusx_beta4.app import create_app  # noqa: E402
+   |                                           ^^^^^^^^^^^^
+20 | from siriusx_beta4.service import PrivateBetaService  # noqa: E402
+   |
+help: Remove unused `noqa` directive
+   |
+18 | import siriusx_beta4  # noqa: E402
+   - from siriusx_beta4.app import create_app  # noqa: E402
+19 + from siriusx_beta4.app import create_app
+20 | from siriusx_beta4.service import PrivateBetaService  # noqa: E402
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> outputs\siriusx-beta4\packaged_smoke.py:20:55
+   |
+18 | import siriusx_beta4  # noqa: E402
+19 | from siriusx_beta4.app import create_app  # noqa: E402
+20 | from siriusx_beta4.service import PrivateBetaService  # noqa: E402
+   |                                                       ^^^^^^^^^^^^
+help: Remove unused `noqa` directive
+   |
+19 | from siriusx_beta4.app import create_app  # noqa: E402
+   - from siriusx_beta4.service import PrivateBetaService  # noqa: E402
+20 + from siriusx_beta4.service import PrivateBetaService
+21 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-beta4\siriusx_beta4\app.py:2:1
+   |
+ 1 |   """Local owner API. Request and response content never enter persistent state."""
+ 2 | / import asyncio
+ 3 | | import json
+ 4 | | from contextlib import asynccontextmanager
+ 5 | | from pathlib import Path
+ 6 | | from time import perf_counter
+ 7 | | from uuid import uuid4
+ 8 | |
+ 9 | | from fastapi import FastAPI, Request
+10 | | from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+11 | | from siriusx_beta2.errors import BetaError, Code
+12 | | from siriusx_beta2_stage7.native_protocol import encode
+13 | |
+14 | | from siriusx_beta3.adapter import MAX_OWNER_BODY_BYTES, validate
+15 | |
+16 | | from .ops import event, summary
+   | |_______________________________^
+help: Organize imports
+   |
+12 | from siriusx_beta2_stage7.native_protocol import encode
+   -
+13 | from siriusx_beta3.adapter import MAX_OWNER_BODY_BYTES, validate
+   |
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+   --> outputs\siriusx-beta4\siriusx_beta4\app.py:147:13
+    |
+145 |                   service.ops_journal.write(event(request_id, client, http_status=500,
+146 |                       reason_code=Code.INTERNAL.value, latency_ms=(perf_counter()-started)*1000))
+147 | /             except Exception:  # noqa: BLE001 - retain fixed external error
+148 | |                 pass
+    | |____________________^
+149 |               raise BetaError(Code.INTERNAL, 500) from None
+    |
+
+DTZ007 Naive datetime constructed using `datetime.datetime.strptime()` without %z
+  --> outputs\siriusx-beta4\siriusx_beta4\ops.py:43:38
+   |
+41 |             raise ValueError
+42 |         stamp = value['timestamp_bucket']
+43 |         if type(stamp) is not str or datetime.strptime(stamp, STAMP).strftime(STAMP) != stamp:
+   |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |             raise ValueError
+45 |         if billing:
+   |
+help: Call `.replace(tzinfo=<timezone>)` or `.astimezone()` to convert to an aware datetime
+
+DTZ007 Naive datetime constructed using `datetime.datetime.strptime()` without %z
+   --> outputs\siriusx-beta4\siriusx_beta4\ops.py:144:15
+    |
+142 |                 or type(tolerance_usd) is not Decimal or tolerance_usd < 0):
+143 |             raise ValueError
+144 |         day = datetime.strptime(invoice['day'], '%Y-%m-%d').strftime('%Y-%m-%d')
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+145 |         if day != invoice['day']:
+146 |             raise ValueError
+    |
+help: Call `.replace(tzinfo=<timezone>)` or `.astimezone()` to convert to an aware datetime
+
+Found 7 errors.
+[*] 4 fixable with the `--fix` option.

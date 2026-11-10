@@ -1,0 +1,110 @@
+[
+  {
+    "case": "SMALL_10",
+    "latency_dimension": "TTFT_ALTERNATIVE_NOT_ADDITIONAL_PENALTY",
+    "added_ttft_seconds": "0.591194458007521333",
+    "break_even_usd_per_added_second": "0.0002770661967164720831524640356",
+    "modelled_net_saving_usd": [
+      "0.000163800000000000",
+      "-0.000427394458007521333",
+      "-0.00574814458007521333",
+      "-0.05895564580075213330"
+    ]
+  },
+  {
+    "case": "SMALL_25",
+    "latency_dimension": "TTFT_ALTERNATIVE_NOT_ADDITIONAL_PENALTY",
+    "added_ttft_seconds": "0",
+    "break_even_usd_per_added_second": null,
+    "modelled_net_saving_usd": [
+      "0.00041670",
+      "0.00041670",
+      "0.00041670",
+      "0.00041670"
+    ]
+  },
+  {
+    "case": "SMALL_40",
+    "latency_dimension": "TTFT_ALTERNATIVE_NOT_ADDITIONAL_PENALTY",
+    "added_ttft_seconds": "0",
+    "break_even_usd_per_added_second": null,
+    "modelled_net_saving_usd": [
+      "0.00066580",
+      "0.00066580",
+      "0.00066580",
+      "0.00066580"
+    ]
+  },
+  {
+    "case": "MEDIUM_10",
+    "latency_dimension": "TTFT_ALTERNATIVE_NOT_ADDITIONAL_PENALTY",
+    "added_ttft_seconds": "2.6530746869975694",
+    "break_even_usd_per_added_second": "0.0002539694805058525283119244223",
+    "modelled_net_saving_usd": [
+      "0.0006738000000000",
+      "-0.0019792746869975694",
+      "-0.025856946869975694",
+      "-0.264633668699756940"
+    ]
+  },
+  {
+    "case": "MEDIUM_25",
+    "latency_dimension": "TTFT_ALTERNATIVE_NOT_ADDITIONAL_PENALTY",
+    "added_ttft_seconds": "0.0021277220075717",
+    "break_even_usd_per_added_second": "0.7866629165105330466372942193",
+    "modelled_net_saving_usd": [
+      "0.0016738000000000",
+      "0.0016716722779924283",
+      "0.001652522779924283",
+      "0.001461027799242830"
+    ]
+  },
+  {
+    "case": "MEDIUM_40",
+    "latency_dimension": "TTFT_ALTERNATIVE_NOT_ADDITIONAL_PENALTY",
+    "added_ttft_seconds": "0",
+    "break_even_usd_per_added_second": null,
+    "modelled_net_saving_usd": [
+      "0.00267890",
+      "0.00267890",
+      "0.00267890",
+      "0.00267890"
+    ]
+  },
+  {
+    "case": "LARGE_10",
+    "latency_dimension": "TTFT_ALTERNATIVE_NOT_ADDITIONAL_PENALTY",
+    "added_ttft_seconds": "2.4430994519934751",
+    "break_even_usd_per_added_second": "0.0006839263127977086340889465228",
+    "modelled_net_saving_usd": [
+      "0.0016709000000000",
+      "-0.0007721994519934751",
+      "-0.022760094519934751",
+      "-0.242639045199347510"
+    ]
+  },
+  {
+    "case": "LARGE_25",
+    "latency_dimension": "TTFT_ALTERNATIVE_NOT_ADDITIONAL_PENALTY",
+    "added_ttft_seconds": "1.40301469800033373",
+    "break_even_usd_per_added_second": "0.002915792689720651032342684358",
+    "modelled_net_saving_usd": [
+      "0.00409090000000000",
+      "0.00268788530199966627",
+      "-0.0099392469800033373",
+      "-0.1362105698000333730"
+    ]
+  },
+  {
+    "case": "LARGE_40",
+    "latency_dimension": "TTFT_ALTERNATIVE_NOT_ADDITIONAL_PENALTY",
+    "added_ttft_seconds": "0.2766013849977755",
+    "break_even_usd_per_added_second": "0.02455121473833044681676274354",
+    "modelled_net_saving_usd": [
+      "0.0067909000000000",
+      "0.0065142986150022245",
+      "0.004024886150022245",
+      "-0.020869238499777550"
+    ]
+  }
+]

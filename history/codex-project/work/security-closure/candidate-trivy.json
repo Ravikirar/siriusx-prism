@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/var/tmp/siriusx-rc1/trivy/trivy",
+    "image",
+    "--scanners",
+    "vuln",
+    "--format",
+    "json",
+    "--output",
+    "/mnt/c/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/work/security-closure/candidate-scan.json",
+    "siriusx-optimizer:rc1-security-candidate"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "2026-09-26T15:18:33Z\tINFO\t[vuln] Vulnerability scanning is enabled\n2026-09-26T15:18:36Z\tINFO\tDetected OS\tfamily=\"debian\" version=\"12.15\"\n2026-09-26T15:18:36Z\tINFO\t[debian] Detecting vulnerabilities...\tos_version=\"12\" pkg_num=33\n2026-09-26T15:18:36Z\tINFO\tNumber of language-specific files\tnum=1\n2026-09-26T15:18:36Z\tINFO\t[python-pkg] Detecting vulnerabilities...\n2026-09-26T15:18:36Z\tWARN\tUsing severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.74/guide/scanner/vulnerability#severity-selection for details.\n"
+}

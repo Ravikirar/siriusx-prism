@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools==82.0.1", "wheel==0.46.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "siriusx-prism-beta6-overlay"
+version = "0.1.0b6"
+description = "Inception owner route for SiriusX Prism private beta"
+requires-python = ">=3.12"
+dependencies = ["siriusx-prism-beta5-overlay==0.1.0b5", "siriusx-prism-beta4-overlay==0.1.0b4", "siriusx-prism-beta3-overlay==0.1.0b3", "siriusx-prism-beta2-overlay==0.1.0b2", "siriusx-optimizer==0.1.0rc1", "fastapi>=0.115,<1", "httpx>=0.28,<1", "uvicorn>=0.34,<1"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["siriusx_beta6*"]

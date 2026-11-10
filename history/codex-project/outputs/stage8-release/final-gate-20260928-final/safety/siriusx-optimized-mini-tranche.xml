@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.949" timestamp="2026-09-28T21:58:58.472578+05:30" hostname="Archana"><testcase classname="tests.test_mini" name="test_no_ready_worker_uses_noop_not_forced_dedupe" time="0.392" /></testsuite></testsuites>

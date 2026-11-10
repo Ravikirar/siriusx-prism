@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="negative net is shown while provider savings remain zero" time="0.003699" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta2\beta_dashboard\metrics.test.mjs"/>
+	<testcase name="weighted token reduction and cohort economics" time="0.000620" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta2\beta_dashboard\metrics.test.mjs"/>
+	<testcase name="nearest-rank percentiles and explicit missing samples" time="0.000510" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta2\beta_dashboard\metrics.test.mjs"/>
+	<testcase name="best, median and worst concern accepted samples only" time="0.000510" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta2\beta_dashboard\metrics.test.mjs"/>
+	<testcase name="cohorts have documented fixed boundaries" time="0.000344" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta2\beta_dashboard\metrics.test.mjs"/>
+	<testcase name="negative net is shown while provider savings remain zero" time="0.005282" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta\beta_dashboard\metrics.test.mjs"/>
+	<testcase name="weighted token reduction and cohort economics" time="0.001052" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta\beta_dashboard\metrics.test.mjs"/>
+	<testcase name="nearest-rank percentiles and explicit missing samples" time="0.000467" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta\beta_dashboard\metrics.test.mjs"/>
+	<testcase name="best, median and worst concern accepted samples only" time="0.000492" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta\beta_dashboard\metrics.test.mjs"/>
+	<testcase name="cohorts have documented fixed boundaries" time="0.000332" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta\beta_dashboard\metrics.test.mjs"/>
+	<testcase name="production build is reproducible, versioned, content-blind and dev-server-free" time="0.733287" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\build.test.mjs"/>
+	<testcase name="aggregate has exact all-in net value, sent tokens, and operational denominators" time="0.004421" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="cache discount destroyed is explanatory, never charged twice" time="0.000447" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="raw fallback overhead produces negative net value without token savings" time="0.000463" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="privacy stops do not claim avoided upstream tokens or dollars" time="0.000378" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="cache retention excludes misses and stopped requests from denominator" time="0.000461" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="quality FAIL is distinct from evaluator error" time="0.000371" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="empty metrics use N/A for rates and latency" time="0.000319" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="money remains exact for micro-dollar sums and large sums" time="0.001748" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="all filters change the same population used by aggregate metrics and exports" time="0.005292" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="negative token reductions are retained instead of clamped into savings" time="0.000759" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="unknown and nested sensitive fields reject the whole export with a fixed error" time="0.000703" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="free-text secrets cannot enter allowlisted model, ID, enums, timestamps or money" time="0.001310" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="invalid values and inconsistent outcomes fail closed" time="0.001343" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="thousands of writes/exported metadata retain exact monetary arithmetic" time="0.281292" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\metrics.test.mjs"/>
+	<testcase name="local static server has a closed file allowlist and no network/content endpoints" time="0.270614" classname="test" file="C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\dashboard\tests\server.test.mjs"/>
+	<!-- tests 26 -->
+	<!-- suites 0 -->
+	<!-- pass 26 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 1073.8755 -->
+</testsuites>

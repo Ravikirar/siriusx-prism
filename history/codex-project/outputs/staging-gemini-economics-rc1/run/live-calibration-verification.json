@@ -1,0 +1,83 @@
+{
+  "date": "2026-09-27",
+  "checks": {
+    "frozen_source_release_inventory": true,
+    "gateway_ready": true,
+    "completed_exactly_22_http_calls": true,
+    "no_automatic_retries": true,
+    "five_initial_direct_then_three_streamed_pairs": true,
+    "count_precedes_every_generation": true,
+    "every_call_http_200_without_error": true,
+    "every_generation_quality_pass": true,
+    "all_input_counts_identical": true,
+    "all_native_body_digests_identical": true,
+    "all_returned_model_ids_identical": true,
+    "siriusx_outbound_body_matches_direct": true,
+    "missing_cache_values_not_normalized": true,
+    "parent_ledgers_unchanged": true,
+    "budget_and_attempt_caps_preserved": true,
+    "count_reservations_retained": true,
+    "optimization_disabled_no_proof_calls": true,
+    "unknown_overhead_not_assumed_zero": true,
+    "no_credential_pattern_persisted": true,
+    "no_fixture_reply_or_test_secret_persisted": true,
+    "owned_locks_cleaned_up": true
+  },
+  "passed": 21,
+  "failed": 0,
+  "gemini_tests_windows": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0
+  },
+  "gemini_tests_linux_network_disabled": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0
+  },
+  "launcher_root_cause": "CROSS_PROFILE_LOCK_DIRECTORIES_MOUNTED_READ_ONLY",
+  "launcher_repair": "EXTERNAL_STAGING_COORDINATION_MOUNTS_WRITABLE_FROZEN_WORKSPACE_READ_ONLY",
+  "hidden_stdin_transport_verified": true,
+  "five_direct_repeatability": {
+    "samples": 5,
+    "minimum": 2584,
+    "maximum": 2584,
+    "median": 2584,
+    "absolute_spread": 0,
+    "percentage_spread": "0"
+  },
+  "prompt_token_count_all_generations": 2584,
+  "generation_quality_pass_count": 11,
+  "model_id": "gemini-3.1-flash-lite",
+  "native_body_sha256": "003a2419942c166aa9b8b35e9f48a1db99a52bc13a985baba780c649de5d14fd",
+  "native_body_byte_length": 6152,
+  "streaming_pair_deltas_ms": [
+    {
+      "pair": 1,
+      "total_latency_siriusx_minus_direct": -7863.097358000232,
+      "ttft_siriusx_minus_direct": -7627.925275999587
+    },
+    {
+      "pair": 2,
+      "total_latency_siriusx_minus_direct": -3610.704287995759,
+      "ttft_siriusx_minus_direct": -3669.643075001659
+    },
+    {
+      "pair": 3,
+      "total_latency_siriusx_minus_direct": -2934.672593997675,
+      "ttft_siriusx_minus_direct": -3011.4973159979854
+    }
+  ],
+  "median_streaming_latency_delta_ms": -3610.704287995759,
+  "new_provider_http_attempts": 22,
+  "cumulative_provider_http_attempts": 109,
+  "new_charged_or_reserved_usd": "0.0182545",
+  "cumulative_charged_or_reserved_usd": "0.05660973",
+  "remaining_attempts_for_gated_proof": 4,
+  "generation_cost_lower_bound_usd_at_configured_rates": "0.0008591",
+  "generation_cost_upper_bound_usd_at_configured_rates": "0.0072545",
+  "cached_usage_unreported_count": 11,
+  "account_billing_reconciliation": "UNVERIFIED",
+  "optimization_economic_proof": "NOT_RUN_CACHE_USAGE_AND_OVERHEAD_UNRESOLVED",
+  "report_sha256": "86913a9cc12738a0b8ab7df1853489aa12265e9c4d7d8cd32d96504429c9effa"
+}

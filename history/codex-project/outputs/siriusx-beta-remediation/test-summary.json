@@ -1,0 +1,17 @@
+{
+  "full_python_batch": 1632,
+  "final_beta2_batch": 62,
+  "unique_python_tests": 1633,
+  "frontend_tests": 21,
+  "total_unique_tests": 1654,
+  "passed": 1654,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "beta1_mock_requests": 300,
+  "beta2_mock_requests": 300,
+  "mock_request_quality_passes": 600,
+  "retention_checks": 435,
+  "retention_failures": 0,
+  "new_live_provider_calls": 0
+}

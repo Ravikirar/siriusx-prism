@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "frozen_rc1_image_identity_preserved": true,
+    "no_credentials_in_source": true,
+    "old_release_identity_preserved": true,
+    "provider_calls": 0,
+    "sdist_contains_overlay": true,
+    "source_archive_crc": true,
+    "source_hashes_match": true,
+    "stage7_evidence_pinned": true,
+    "wheel_crc": true
+  },
+  "failed": 0,
+  "passed": 8
+}

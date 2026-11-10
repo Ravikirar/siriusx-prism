@@ -1,0 +1,45 @@
+tests/adversarial/test_economic_properties.py: 106
+tests/adversarial/test_fuzz_and_wire.py: 82
+tests/adversarial/test_known_blockers.py: 7
+tests/adversarial/test_legacy_callbacks.py: 19
+tests/adversarial/test_plugin_gateway.py: 13
+tests/adversarial/test_plugin_isolation.py: 25
+tests/adversarial/test_prefix_and_shapes.py: 9
+tests/adversarial/test_privacy_routing.py: 29
+tests/adversarial/test_remediation_budgets.py: 18
+tests/adversarial/test_remediation_economics.py: 15
+tests/adversarial/test_remediation_numeric.py: 31
+tests/adversarial/test_remediation_scaling.py: 4
+tests/adversarial/test_remediation_tools.py: 29
+tests/adversarial/test_telemetry_and_quality.py: 37
+tests/context/test_active_state.py: 14
+tests/context/test_classifier.py: 21
+tests/context/test_privacy.py: 3
+tests/context/test_provenance_ledger.py: 14
+tests/context/test_query_rewriter.py: 23
+tests/strategies/test_chunks_and_cache.py: 36
+tests/strategies/test_controller_and_privacy.py: 18
+tests/strategies/test_execution_contract.py: 121
+tests/strategies/test_hooks_and_routing.py: 58
+tests/test_analyzer.py: 53
+tests/test_contracts.py: 151
+tests/test_economics.py: 47
+tests/test_evaluation.py: 67
+tests/test_fallback.py: 26
+tests/test_gateway.py: 36
+tests/test_planner.py: 43
+tests/test_pricing.py: 37
+tests/test_provenance.py: 16
+tests/test_security.py: 29
+tests/test_strategy_matrix.py: 17
+tests/test_streaming.py: 22
+tests/test_telemetry.py: 52
+tests/test_telemetry_privacy.py: 69
+tests/test_tokenization.py: 34
+
+============================== warnings summary ===============================
+..\..\work\gateway-deps\fastapi\testclient.py:1
+  C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\gateway-deps\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

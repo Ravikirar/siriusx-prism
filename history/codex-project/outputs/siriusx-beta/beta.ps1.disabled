@@ -1,0 +1,25 @@
+param([ValidateSet('initialize','enroll','serve','status','rollback','shutdown','approve-live','revoke')][string]$Command='status',[string]$Client)
+$ErrorActionPreference='Stop'
+$betaRoot=(Resolve-Path -LiteralPath $PSScriptRoot).Path
+$betaState=Join-Path $betaRoot 'run'
+if ($Command -eq 'initialize') {
+    New-Item -ItemType Directory -Path $betaState -Force | Out-Null
+    $betaAccount=[System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+    & icacls.exe $betaState /inheritance:r /grant:r "${betaAccount}:(OI)(CI)F" 'SYSTEM:(OI)(CI)F' | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw 'BETA_STATE_PERMISSION_FAILED' }
+}
+# Frozen installed runtime is reused; no network package installation and no key arguments.
+$betaPython=Join-Path $betaRoot '..\..\work\rc1-final-wheel\Scripts\python.exe'
+if (-not (Test-Path -LiteralPath $betaPython)) { throw 'BETA_RUNTIME_UNAVAILABLE' }
+$previousPath=$env:PYTHONPATH
+$previousBytecode=$env:PYTHONDONTWRITEBYTECODE
+try {
+    $env:PYTHONPATH=$betaRoot
+    $env:PYTHONDONTWRITEBYTECODE='1'
+    if ($Command -eq 'revoke') { & $betaPython -m siriusx_beta.cli revoke --state $betaState --client $Client }
+    else { & $betaPython -m siriusx_beta.cli $Command --state $betaState }
+    if ($LASTEXITCODE -ne 0) { throw 'BETA_OPERATOR_COMMAND_FAILED' }
+} finally {
+    $env:PYTHONPATH=$previousPath
+    $env:PYTHONDONTWRITEBYTECODE=$previousBytecode
+}

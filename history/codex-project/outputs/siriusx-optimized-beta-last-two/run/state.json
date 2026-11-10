@@ -1,0 +1,152 @@
+{
+  "stage": "PASSED",
+  "source": "LIVE",
+  "stop_reason": "PROVIDER_CIRCUIT_OPEN",
+  "rows": [
+    {
+      "pair": "SYN-08",
+      "status": "MATCHED",
+      "direct": {
+        "model": "gemini-3.8-flash",
+        "usage": {
+          "promptTokenCount": 3252,
+          "cachedContentTokenCount": null,
+          "candidatesTokenCount": 27,
+          "thoughtsTokenCount": null,
+          "totalTokenCount": 3279
+        },
+        "quality": "PASS",
+        "http_status": 200,
+        "ttft_ms": 2528.9400001056492,
+        "latency_ms": 2611.6488999687135,
+        "provider_request_id": null,
+        "streaming": "PASS"
+      },
+      "optimized": {
+        "model": "gemini-3.8-flash",
+        "usage": {
+          "promptTokenCount": 1112,
+          "cachedContentTokenCount": null,
+          "candidatesTokenCount": 27,
+          "thoughtsTokenCount": 173,
+          "totalTokenCount": 1312
+        },
+        "quality": "PASS",
+        "http_status": 200,
+        "ttft_ms": 7353.289999999106,
+        "latency_ms": 7409.4144001137465,
+        "provider_request_id": null,
+        "streaming": "PASS",
+        "strategy": "DEDUPLICATE",
+        "reason": "DEDUPLICATE_ACCEPTED",
+        "fallback_action": "NONE",
+        "transform_ms": 6.287099793553352,
+        "worker_ms": 41.73860000446439,
+        "capacity_ready": true,
+        "optimization_ms": 156.93329996429384,
+        "economic_quote": {
+          "original_provider_tokens": 3252,
+          "transformed_provider_tokens": 1112,
+          "actual_tokens_removed": 2140,
+          "actual_reduction_percent": "65.80565805658056580565805658",
+          "cache_state": "CACHE_INELIGIBLE",
+          "cache_reason": "BELOW_DOCUMENTED_CACHE_MINIMUM",
+          "provider_measured": true,
+          "quality": "PASS",
+          "strategy": "DEDUPLICATE",
+          "eligible": true,
+          "accepted": true,
+          "reason": "DEDUPLICATE_ACCEPTED",
+          "monetary_thresholds_passed": true,
+          "original_tokens": 3252,
+          "forwarded_tokens": 1112,
+          "removed_tokens": 2140,
+          "baseline_input_usd": "0.00243900",
+          "optimized_input_usd": "0.00083400",
+          "baseline_output_reservation_usd": "0.00192",
+          "optimized_output_reservation_usd": "0.00192",
+          "incremental_output_reservation_usd": "0",
+          "count_tokens_reservation_usd": "0",
+          "execution_usd": "0.0000062",
+          "latency_penalty_usd": "0.00012100000004284084",
+          "other_fixed_reservation_usd": "0",
+          "baseline_total_usd": "0.00435900",
+          "optimized_total_usd": "0.00288120000004284084",
+          "provider_gross_saving_usd": "0.00160500",
+          "modelled_net_usd": "0.00147779999995715916",
+          "modelled_net_percent": "33.90227116212799174122505162"
+        },
+        "integrity_quality": "PASS",
+        "cache_state": "CACHE_INELIGIBLE",
+        "original_provider_tokens": 3252,
+        "transformed_provider_tokens": 1112,
+        "actual_tokens_removed": 2140
+      },
+      "before_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3252,
+        "body_sha256": "516c49b39a7c6dac7027bab97714d71cf5666eda71cc3f111d8fe13f44d2f991",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "after_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 1112,
+        "body_sha256": "de2f20037f68725185abbffb7c75dc98aad8d91d5e16dfa3ce72342e033150d4",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "economics": {
+        "accepted": true,
+        "reason": "DEDUPLICATE_ACCEPTED",
+        "monetary_thresholds_passed": true,
+        "original_tokens": 3252,
+        "forwarded_tokens": 1112,
+        "removed_tokens": 2140,
+        "baseline_input_usd": "0.00243900",
+        "optimized_input_usd": "0.00083400",
+        "baseline_output_reservation_usd": "0.00192",
+        "optimized_output_reservation_usd": "0.00192",
+        "incremental_output_reservation_usd": "0",
+        "count_tokens_reservation_usd": "0",
+        "execution_usd": "0.0000062",
+        "latency_penalty_usd": "0.00015693329996429384",
+        "other_fixed_reservation_usd": "0",
+        "baseline_total_usd": "0.00435900",
+        "optimized_total_usd": "0.00291713329996429384",
+        "provider_gross_saving_usd": "0.00160500",
+        "modelled_net_usd": "0.00144186670003570616",
+        "modelled_net_percent": "33.07792383656127919247533838",
+        "verified_input_gross_percent": "65.80565805658056580565805658",
+        "output_cost_direct_usd": "0.00010125",
+        "output_cost_optimized_usd": "0.00075",
+        "cache_economics": "UNVERIFIED_NO_CACHE_SAVING_CLAIM"
+      },
+      "completed": true
+    },
+    {
+      "pair": "SYN-09",
+      "status": "INCOMPLETE_PROVIDER_FAILURE",
+      "direct": null,
+      "optimized": null,
+      "before_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3246,
+        "body_sha256": "2ada50930de8b4ac0f85479fe7b36b201169c7f2f15dedf13e22c0641a965b03",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "after_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 999,
+        "body_sha256": "2333a673fe960bae324311ed43660ba299e521d9e82d9d61e13d4f85d28a606f",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "economics": null,
+      "completed": false
+    }
+  ],
+  "no_ops": 0,
+  "blocked": 0,
+  "quality_fail": 0,
+  "privacy_incidents": 0,
+  "tool_integrity_incidents": 0,
+  "secret_incidents": 0
+}

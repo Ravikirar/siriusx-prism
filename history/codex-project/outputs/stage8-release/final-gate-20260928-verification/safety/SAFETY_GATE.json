@@ -1,0 +1,39 @@
+{
+  "projects": {
+    "siriusx": {
+      "exit_code": 1,
+      "failed": 1,
+      "passed": -1,
+      "skipped": 0
+    },
+    "siriusx-beta2": {
+      "exit_code": 1,
+      "failed": 1,
+      "passed": -1,
+      "skipped": 0
+    },
+    "siriusx-beta2-integrity-remediation": {
+      "exit_code": 1,
+      "failed": 1,
+      "passed": -1,
+      "skipped": 0
+    },
+    "siriusx-optimized-beta-preflight": {
+      "exit_code": 1,
+      "failed": 1,
+      "passed": -1,
+      "skipped": 0
+    },
+    "siriusx-optimized-mini-tranche": {
+      "exit_code": 1,
+      "failed": 1,
+      "passed": -1,
+      "skipped": 0
+    }
+  },
+  "totals": {
+    "failed": 5,
+    "passed": -5,
+    "skipped": 0
+  }
+}

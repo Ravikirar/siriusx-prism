@@ -1,0 +1,23 @@
+SiriusX Prism 0.1.0-beta.10 — owner-only Windows app
+
+1. Extract the complete ZIP. Keep SiriusXPrism.exe and its _internal folder together.
+2. Close the old Beta.9 window, then double-click this SiriusXPrism.exe.
+3. If the owner identity is revoked, click "Activate owner" once. This rotates
+   its local verifier, invalidates the old invitation token, and retains the
+   same spend history. Activation is never automatic.
+4. Enter your current Inception API key in the masked field. The app keeps it
+   in memory until you close the window; it does not save or log it.
+5. Type a normal request and click "Send one request". There are no automatic retries.
+
+Provider/model: Inception / mercury-2.5. This owner route currently uses NO_OP;
+economic optimization for Inception is not yet qualified. The app retains
+privacy, route, spend and circuit-breaker controls. Paid billing is disabled.
+The owner daily dollar allowance now follows the existing shared $0.25 daily
+ceiling. The $0.02 per-request hold, $0.10 shared hourly and $1 shared lifetime
+ceilings still apply. No historical spend is erased.
+
+Offline package check: SiriusXPrism.exe --self-test
+
+Keep this owner-specific package private. Its bundled state includes the
+current metadata-only spend ledger. Run only one active installation against
+this shared staging budget.

@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "metadata_and_receipt_integrity": "PASS",
+  "ledger_reconciliation": "PASS",
+  "original_503_evidence_preserved": "PASS",
+  "stop_on_pair_C_direct_503": "PASS",
+  "completed_pairs": [
+    {
+      "pair": "A",
+      "original_tokens": 3235,
+      "forwarded_tokens": 988,
+      "tokens_removed": 2247,
+      "optimization_ms": 115.78459991142154,
+      "provider_ttft_delta_ms": 3890.0365999434143,
+      "request_ttft_delta_ms": 4005.821199854836,
+      "request_total_latency_delta_ms": 4007.9887999454513,
+      "verified_input_saving_usd": "0.00168525",
+      "modelled_net_saving_usd": "0.00156326540008857846"
+    },
+    {
+      "pair": "B",
+      "original_tokens": 3235,
+      "forwarded_tokens": 1095,
+      "tokens_removed": 2140,
+      "optimization_ms": 174.59700000472367,
+      "provider_ttft_delta_ms": -934.3985000159591,
+      "request_ttft_delta_ms": -759.8015000112355,
+      "request_total_latency_delta_ms": -760.3852999163792,
+      "verified_input_saving_usd": "0.00160500",
+      "modelled_net_saving_usd": "0.00142420299999527633"
+    }
+  ],
+  "combined_generation_attempts": 6,
+  "combined_generation_completions": 4,
+  "total_tokens_removed": 4387,
+  "failed_generation_reservations_retained_usd": "0.008790",
+  "budget": {
+    "beta_dispatches": 93,
+    "beta_reserved_usd": "0.16484825",
+    "lifetime_reserved_usd": "0.37399798",
+    "cap_usd": "1.00"
+  },
+  "automatic_retries": 0,
+  "additional_live_calls": 0,
+  "cache_economics": "UNVERIFIED"
+}

@@ -1,0 +1,21 @@
+{
+  "artifact_hash_verified": true,
+  "circuit_breaker_present": true,
+  "dashboard_packaged": true,
+  "gateway_started": false,
+  "general_owner_prompt_supported": false,
+  "live_approved": false,
+  "optimization_enabled": false,
+  "parent_ledger_pin_verified": true,
+  "per_request_cap_usd": "0.02",
+  "privacy_allowed": true,
+  "provider_calls": 0,
+  "provider_credential_verified": false,
+  "provider_model_profile": "gemini-3.8-flash",
+  "qualified_route_client_enrolled": false,
+  "route_allowed": true,
+  "shutdown": true,
+  "spend_cap_usd": "1.00",
+  "telemetry_rows_checked": 20,
+  "telemetry_sensitive_field_scan": "PASS"
+}

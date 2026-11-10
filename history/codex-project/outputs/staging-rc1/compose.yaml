@@ -1,0 +1,40 @@
+name: siriusx-controlled-staging-rc1
+services:
+  gateway:
+    image: sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe
+    pull_policy: never
+    ports:
+      - "127.0.0.1:8181:8080"
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,mode=1777
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 64
+    init: true
+    restart: "no"
+    stop_grace_period: 25s
+    logging:
+      driver: none
+    volumes:
+      - ./registry.json:/staging/registry.json:ro
+    environment:
+      SIRIUSX_REGISTRY_PATH: /staging/registry.json
+      SIRIUSX_ALLOWED_ROUTES: '[["OPENAI","gpt-4.1-mini-2025-04-14"]]'
+      SIRIUSX_PRIVACY_STATUS: ALLOWED
+      SIRIUSX_BIND_HOST: 0.0.0.0
+      SIRIUSX_BIND_PORT: "8080"
+      SIRIUSX_WORKER_CONCURRENCY: "1"
+      SIRIUSX_WORKER_WARM_POOL: "2"
+      SIRIUSX_QUEUE_DEPTH: "1"
+      SIRIUSX_EXECUTION_TIMEOUT_MS: "750"
+      SIRIUSX_LOG_LEVEL: ERROR
+      SIRIUSX_DASHBOARD_ENABLED: "false"
+      SIRIUSX_TELEMETRY_ENABLED: "false"
+      SIRIUSX_ALLOW_SEMANTIC_COMPRESSION: "false"
+      SIRIUSX_ALLOW_MODEL_ROUTING: "false"
+      SIRIUSX_ALLOW_CONTEXT_PRUNING: "false"
+      SIRIUSX_ALLOW_NATIVE_COMPACTION: "false"

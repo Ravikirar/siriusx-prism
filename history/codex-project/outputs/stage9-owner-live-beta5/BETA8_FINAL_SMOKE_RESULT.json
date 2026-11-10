@@ -1,0 +1,48 @@
+{
+  "body_parity": "PASS",
+  "cache_state": null,
+  "classification": "RESPONSE_SCHEMA_MISMATCH",
+  "forwarded_tokens": null,
+  "generation_calls": 1,
+  "http_status": 502,
+  "ledger_after": {
+    "beta_dispatches": 5,
+    "beta_reserved_usd": "0.06192975",
+    "cap_usd": "1.00",
+    "lifetime_reserved_usd": "0.27107948"
+  },
+  "ledger_before": {
+    "beta_dispatches": 4,
+    "beta_reserved_usd": "0.04192975",
+    "cap_usd": "1.00",
+    "lifetime_reserved_usd": "0.25107948"
+  },
+  "model": "mercury-2.5",
+  "optimization_latency_ms": null,
+  "original_tokens": null,
+  "paid_billing": "DISABLED",
+  "privacy": "PASS",
+  "provider": "INCEPTION",
+  "provider_http_status": null,
+  "provider_latency_ms": 1886.2,
+  "quality_integrity": null,
+  "reason": "UPSTREAM_FAILED",
+  "response_header_latency_ms": 1875.8,
+  "response_validation": {
+    "expected_type": "nonempty_string",
+    "field_requirement": "REQUIRED",
+    "observed_type": "null",
+    "path": "choices[0].message.content",
+    "required_fields_present": {
+      "choices": true,
+      "model": true
+    },
+    "validation_code": "RESPONSE_SCHEMA_MISMATCH"
+  },
+  "retries": 0,
+  "secret_scan": "PASS",
+  "stage": "RESPONSE_VALIDATION",
+  "strategy": null,
+  "total_latency_ms": 2672.0,
+  "version": "0.1.0-beta.8"
+}

@@ -1,0 +1,10 @@
+{
+  "command": [
+    "docker",
+    "pull",
+    "python:3.12-slim-bookworm"
+  ],
+  "exit_code": 0,
+  "stdout": "3.12-slim-bookworm: Pulling from library/python\nDigest: sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e\nStatus: Image is up to date for python:3.12-slim-bookworm\ndocker.io/library/python:3.12-slim-bookworm\n",
+  "stderr": ""
+}

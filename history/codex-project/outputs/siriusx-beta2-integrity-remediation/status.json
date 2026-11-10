@@ -1,0 +1,70 @@
+{
+  "old_evaluator_p95_ms": 862.4763999832794,
+  "new_evaluator_p95_ms": 180.12459995225072,
+  "evaluator_reduction_ms": 682.3518000310287,
+  "evaluator_reduction_percent": 79.1154169603084,
+  "old_total_dedupe_p95_ms": 1827.6193999918178,
+  "new_total_dedupe_p95_ms": 1966.677499935031,
+  "total_reduction_ms": -139.05809994321316,
+  "total_reduction_percent": -7.608701239647364,
+  "repeated_preprovider_p95_ms": [
+    1517.495600041002,
+    1750.5538000259548,
+    1966.677499935031
+  ],
+  "500_ms_latency_gate": "FAIL",
+  "conservative_total_plus_telemetry_p95_ms": 1968.0509999161586,
+  "final_evaluator_disagreements": 0,
+  "prior_stale_policy_disagreements_found_and_fixed": 1,
+  "safety_semantics_changed": false,
+  "external_isolation_changed": false,
+  "experimental_thread_path_adopted": false,
+  "cache_eligibility": "STILL_UNKNOWN_FOR_GEMINI",
+  "cache_accounting_blocker": "OPEN",
+  "optimization_enabled": false,
+  "tranche2_approved": false,
+  "deployed": false,
+  "live_calls": 0,
+  "rc1_changed": false,
+  "operational_beta2_source_changed": false,
+  "tests": {
+    "total": 2015,
+    "passed": 2015,
+    "failed": 0,
+    "skipped": 0
+  },
+  "final_benchmark_samples": 900,
+  "preliminary_samples_preserved": 900,
+  "baseline_isolated_samples_preserved": 900,
+  "retained_lifetime_reserved_usd": "0.30568923",
+  "largest_remaining_stage": "Worker startup/lease",
+  "largest_remaining_stage_p95_ms": 1449.396700016223,
+  "top_three_remaining_stages": [
+    {
+      "stage": "Worker startup/lease",
+      "worst_cohort_run_p95_ms": 1449.396700016223
+    },
+    {
+      "stage": "Integrity/evaluation INCLUDING original snapshot",
+      "worst_cohort_run_p95_ms": 180.12459995225072
+    },
+    {
+      "stage": "Authentication",
+      "worst_cohort_run_p95_ms": 179.7499000094831
+    }
+  ],
+  "top_three_baseline_stages": [
+    {
+      "stage": "Worker startup/lease",
+      "worst_cohort_run_p95_ms": 1004.9634999595582
+    },
+    {
+      "stage": "Integrity/evaluation INCLUDING original snapshot",
+      "worst_cohort_run_p95_ms": 862.4763999832794
+    },
+    {
+      "stage": "Worker context construction",
+      "worst_cohort_run_p95_ms": 228.47019997425377
+    }
+  ]
+}

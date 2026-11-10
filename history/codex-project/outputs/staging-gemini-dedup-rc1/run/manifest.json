@@ -1,0 +1,24 @@
+{
+  "cases": [
+    "SMALL_10",
+    "SMALL_25",
+    "SMALL_40",
+    "MEDIUM_10",
+    "MEDIUM_25",
+    "MEDIUM_40",
+    "LARGE_10",
+    "LARGE_25",
+    "LARGE_40"
+  ],
+  "nonces": {
+    "SMALL_10": "7b59b82ba9534e59852658eb25a3d8dc",
+    "SMALL_25": "2e3591fef75b48c395e8fd6e483b208b",
+    "SMALL_40": "535065eff055447ca86c602cfc481fb3",
+    "MEDIUM_10": "9879c48881c2470787c9a9b024fd66db",
+    "MEDIUM_25": "f6f19d2847bd43b8a09f4b0ca4df854e",
+    "MEDIUM_40": "1e47cc7a29b14bbc8839f8089fbd6219",
+    "LARGE_10": "4438fcb9b2c94c96a4e96a0e81c096f1",
+    "LARGE_25": "e2fe58def55f41f6aee7659cff2f9836",
+    "LARGE_40": "73e6e04d58184f1589b748d639e5e3e0"
+  }
+}

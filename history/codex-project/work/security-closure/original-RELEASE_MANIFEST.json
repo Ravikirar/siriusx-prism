@@ -1,0 +1,194 @@
+{
+  "artifacts": {
+    "siriusx-dashboard-0.1.0-rc.1.tar.gz": {
+      "sha256": "0c98aadcef1e3c48004bb8d55a67f75462c4ed60967339ccd31c33f5db0fa430",
+      "size_bytes": 14651
+    },
+    "siriusx-image-0.1.0-rc.1.tar.gz": {
+      "sha256": "35f352c2a592b07589c6f6b73d9b8e0a44a8945036fb92d68246927727de4918",
+      "size_bytes": 50288436
+    },
+    "siriusx_optimizer-0.1.0rc1-py3-none-any.whl": {
+      "sha256": "2b71d5b3578bd8d4dfee1d35737130b7e475cfd571d0651ea3681c8398bb3590",
+      "size_bytes": 159512
+    },
+    "siriusx_optimizer-0.1.0rc1.tar.gz": {
+      "sha256": "1aec6b44deb4d12810fb42fb03a4017ef703997102ec5cef5d219f99fc9e3c1a",
+      "size_bytes": 204797
+    }
+  },
+  "build_id": "0.1.0-rc.1+d8daea00083e.1790427886.dirty",
+  "build_timestamp": "2026-09-26T13:04:46Z",
+  "ci": {
+    "configured": true,
+    "remotely_executed": false,
+    "security_job": "Strict high/critical image gate; expected to block current unresolved findings"
+  },
+  "commit": null,
+  "container_digest_kind": "local_image_configuration",
+  "container_image_digest": "sha256:c7335d17fbb7fd56d64a6afa9789ae8eac4b8758a28429b5e709c8d625c65455",
+  "dependency_lock_hashes": {
+    "dashboard/package-lock.json": "ec2c95fa014d8f70f0a0e428ce214fedd25a5c2bdc0d479e7a334410e65e1d79",
+    "requirements/build-linux.lock": "de56808c5f34857179122e5decf190e1ea2005637518565efcc41309c9bdb6ba",
+    "requirements/build-windows.lock": "4d2626cfbe09915637b1ffd06503d2a30d79370e27c5ddc9983283011d03d8ae",
+    "requirements/dev-linux.lock": "f20f55468812b0cc83fa14a26dee6ce3e5bc3103c9d29a3747eb6076eb9b70c8",
+    "requirements/dev-windows.lock": "ff925980837496523a0d4473b50ba72152ad25612072de90406a4a9bf20cdd72",
+    "requirements/runtime-linux.lock": "06510594498025b18fe90bcbc14cead6afc0af652d2ad3f627dc54888cece6f9",
+    "requirements/runtime-windows.lock": "06510594498025b18fe90bcbc14cead6afc0af652d2ad3f627dc54888cece6f9"
+  },
+  "dirty_tree": true,
+  "image_size_bytes": 50702535,
+  "image_tag": "siriusx-optimizer:0.1.0-rc.1",
+  "node_version": "v24.19.0",
+  "p2_observations": 4,
+  "p3_observations": 3,
+  "platform_verification": {
+    "browser": {
+      "backend": "final packaged runtime code; localhost only",
+      "console_warnings_or_errors": 0,
+      "host": "Windows in-app browser",
+      "linux_native_browser": "not executed",
+      "privacy_banner_visible": true,
+      "synthetic_metadata_rows": 16,
+      "version_visible": true
+    },
+    "container": {
+      "asgi_workers": 1,
+      "default_callback_concurrency": 2,
+      "default_warm_workers": 4,
+      "docker": "29.1.3",
+      "effective_capabilities": 0,
+      "gid": 10001,
+      "no_new_privileges": true,
+      "os": "Debian 12.15",
+      "python": "3.12.14",
+      "read_only": true,
+      "uid": 10001
+    },
+    "linux": {
+      "kernel": "6.18.33.2",
+      "mypy": "passed (61 source files, configured scope)",
+      "node": "22.22.1",
+      "os": "Ubuntu 26.04.1 LTS on WSL2",
+      "python": "3.14.4",
+      "ruff": "passed (source E9,F; tests E9)"
+    },
+    "windows": {
+      "mypy": "passed (61 source files, configured scope)",
+      "node": "24.19.0",
+      "os": "Windows 10.0.26200.0",
+      "process_inspection": "Full suite used normal host WMI access; restricted execution cannot read worker argv",
+      "python": "3.12.14",
+      "ruff": "passed (source/scripts E9,F; tests E9)"
+    }
+  },
+  "python_version": "3.12.14",
+  "release_gate": "BLOCKED",
+  "report_sha256": {
+    "CONTAINER_VERIFICATION.json": "75e358e121b7a8909df0188a69aa39e956d158f17dc73c4c62fec5d93ed50a3e",
+    "DEPENDENCY_SECURITY_ASSESSMENT.md": "ae0d2d599c23df30f9d82c87f6ce01cf4f28cc5c618d22108b1ee24ff46f6df4",
+    "IMAGE_CONTENT_INSPECTION.json": "c7fce382b51ba670b943ab60b6f37675f96c0b51aec16de434bd6d120dc76c19",
+    "IMAGE_DEPENDENCY_AUDIT.json": "43e8c21ea32f6fe14815c34848ce086eb5423f7e182b26439f072b54a2835b73",
+    "NPM_DEPENDENCY_AUDIT.json": "7b0458c52b21c2bd535d0f6b60fd41ec58a6e32919d836969cda60ad7ae3648a",
+    "PYTHON_DEPENDENCY_AUDIT.json": "a6875242e15f347b2a7d9ce048bbebc6f9468a7185f01bea2a6a053050073b4c",
+    "SBOM.cdx.json": "0e641eabf4deb0ea7c4ec38b7afcb218ca4a297ccbda805b1b5d581eb180c93c",
+    "SBOM.runtime.cdx.json": "5bd10f74dbf75a1e848891f48b9d25f20cf698cb13d71d10c56c8beb2f76e9ce",
+    "SECURITY_GATE.json": "930afd63dd9c93c2c416428bd51bca40210ef0781b83aeb2d54b2de775be442b",
+    "VERIFICATION_SUMMARY.json": "bcb887568d5c552bfb6ff6acdf70e7692d4d874710e02fd632ad99eaff05a944"
+  },
+  "reproducibility": {
+    "container_byte_identity": "not verified; fresh layer creation metadata is not normalized",
+    "core_build_manifest_identical": true,
+    "cross_os_byte_identity": "not asserted",
+    "dashboard_byte_identical": true,
+    "post_build_reports": "scanner times, SBOM UUID and verification observations are not deterministic",
+    "same_source_config_and_locks": true,
+    "scope": "Two clean allowlisted builds on Windows with the same pinned build tooling and fixed epoch",
+    "sdist_byte_identical": true,
+    "source_date_epoch": 1790427886,
+    "wheel_byte_identical": true
+  },
+  "sbom": {
+    "components": 123,
+    "format": "CycloneDX",
+    "frontend_dependencies": 0,
+    "os_packages": 105,
+    "python_dependencies": 16,
+    "status": "generated"
+  },
+  "security": {
+    "applicability_assessment_complete": false,
+    "assessment": "DEPENDENCY_SECURITY_ASSESSMENT.md",
+    "automatic_dependency_upgrades": false,
+    "blocker": "P1-RC-SEC-001: high/critical container OS findings lack complete security closure",
+    "confirmed_remote_gateway_high_critical_exploits": 0,
+    "findings_suppressed": false,
+    "frontend_dependencies": 0,
+    "gate": "BLOCKED",
+    "high_critical_distinct_cves": 21,
+    "p0": 0,
+    "p1": 1,
+    "p1_is_release_admission_blocker_not_confirmed_exploit_count": true,
+    "python_runtime_known_vulnerabilities": 0,
+    "raw_container_package_cve_severities": {
+      "CRITICAL": 5,
+      "HIGH": 55,
+      "LOW": 102,
+      "MEDIUM": 104,
+      "UNKNOWN": 2
+    }
+  },
+  "source_date_epoch": 1790427886,
+  "source_sha256": "d8daea00083e0908131e05ed6d4fb0a19301a4dcbd3e187e0f73a3124b61c6a8",
+  "test_totals": {
+    "container_orchestration": {
+      "failed": 0,
+      "passed": 8,
+      "total": 8
+    },
+    "dashboard_linux": {
+      "failed": 0,
+      "passed": 16,
+      "total": 16
+    },
+    "dashboard_windows": {
+      "failed": 0,
+      "passed": 16,
+      "total": 16
+    },
+    "final_execution_total": 3060,
+    "final_failed": 0,
+    "final_passed": 3060,
+    "inside_image_256m_half_cpu": {
+      "failed": 0,
+      "passed": 24,
+      "total": 24
+    },
+    "inside_image_512m_1cpu": {
+      "failed": 0,
+      "passed": 24,
+      "total": 24
+    },
+    "installed_wheel_linux": {
+      "failed": 0,
+      "passed": 24,
+      "total": 24
+    },
+    "installed_wheel_windows": {
+      "failed": 0,
+      "passed": 24,
+      "total": 24
+    },
+    "source_linux": {
+      "failed": 0,
+      "passed": 1462,
+      "total": 1462
+    },
+    "source_windows": {
+      "failed": 0,
+      "passed": 1462,
+      "total": 1462
+    }
+  },
+  "version": "0.1.0-rc.1"
+}

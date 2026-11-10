@@ -1,0 +1,14 @@
+{
+  "before": {
+    "beta_dispatches": 119,
+    "beta_reserved_usd": "0.20000825",
+    "lifetime_reserved_usd": "0.40915798",
+    "cap_usd": "1.00"
+  },
+  "after": {
+    "beta_dispatches": 122,
+    "beta_reserved_usd": "0.21319325",
+    "lifetime_reserved_usd": "0.42234298",
+    "cap_usd": "1.00"
+  }
+}

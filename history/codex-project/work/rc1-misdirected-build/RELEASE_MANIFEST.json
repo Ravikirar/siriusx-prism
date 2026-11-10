@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "siriusx-dashboard-0.1.0-rc.1.tar.gz": {
+      "sha256": "0c98aadcef1e3c48004bb8d55a67f75462c4ed60967339ccd31c33f5db0fa430",
+      "size_bytes": 14651
+    },
+    "siriusx_optimizer-0.1.0rc1-py3-none-any.whl": {
+      "sha256": "9ee0992afd9239bc2435121f70e02e55129439f4a65129b49f22728f96407d34",
+      "size_bytes": 159513
+    },
+    "siriusx_optimizer-0.1.0rc1.tar.gz": {
+      "sha256": "e398a76d447697423c2815354b59a331566a0165f1752398ae5ea4afac5ddce4",
+      "size_bytes": 204464
+    }
+  },
+  "build_id": "0.1.0-rc.1+e0c37ef103b4.1790427886.dirty",
+  "build_timestamp": "2026-09-26T13:04:46Z",
+  "commit": null,
+  "container_image_digest": null,
+  "dependency_lock_hashes": {
+    "dashboard/package-lock.json": "ec2c95fa014d8f70f0a0e428ce214fedd25a5c2bdc0d479e7a334410e65e1d79",
+    "requirements/build-linux.lock": "de56808c5f34857179122e5decf190e1ea2005637518565efcc41309c9bdb6ba",
+    "requirements/build-windows.lock": "4d2626cfbe09915637b1ffd06503d2a30d79370e27c5ddc9983283011d03d8ae",
+    "requirements/dev-linux.lock": "f20f55468812b0cc83fa14a26dee6ce3e5bc3103c9d29a3747eb6076eb9b70c8",
+    "requirements/dev-windows.lock": "ff925980837496523a0d4473b50ba72152ad25612072de90406a4a9bf20cdd72",
+    "requirements/runtime-linux.lock": "06510594498025b18fe90bcbc14cead6afc0af652d2ad3f627dc54888cece6f9",
+    "requirements/runtime-windows.lock": "06510594498025b18fe90bcbc14cead6afc0af652d2ad3f627dc54888cece6f9"
+  },
+  "dirty_tree": true,
+  "node_version": "v24.19.0",
+  "platform_verification": {},
+  "python_version": "3.12.14",
+  "source_date_epoch": 1790427886,
+  "source_sha256": "e0c37ef103b4cc8e09e9e56b4c1f4ec86edbe5ea927c478dcea1d8b6e38fdf12",
+  "test_totals": {},
+  "version": "0.1.0-rc.1"
+}

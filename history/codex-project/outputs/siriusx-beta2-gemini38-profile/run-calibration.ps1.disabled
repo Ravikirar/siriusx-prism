@@ -1,0 +1,11 @@
+$ErrorActionPreference = 'Stop'
+$taskWorkspace = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$taskPython = Join-Path $taskWorkspace 'work\windows-gate-20260926\.venv\Scripts\python.exe'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$taskPaths = @('work/beta2-crypto-deps', 'outputs/siriusx-beta2-gemini38-profile', 'outputs/siriusx', 'outputs/siriusx-beta2', 'outputs/siriusx-beta')
+$env:PYTHONPATH = ($taskPaths | ForEach-Object { Join-Path $taskWorkspace $_ }) -join ';'
+& $taskPython -B (Join-Path $PSScriptRoot 'calibration.py')
+$taskCode = $LASTEXITCODE
+Write-Host 'Calibration stopped. No optimized live requests are enabled.'
+Read-Host 'Press Enter to close'
+exit $taskCode

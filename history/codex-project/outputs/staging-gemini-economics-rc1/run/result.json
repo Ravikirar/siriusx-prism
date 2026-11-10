@@ -1,0 +1,20 @@
+{
+  "provider": "GEMINI",
+  "model": "gemini-3.1-flash-lite",
+  "stage": "ACCOUNTING_COMPLETE",
+  "functional_parity": "PASSED",
+  "native_input_accounting": "PASSED",
+  "request_semantic_parity": "PASSED",
+  "streaming_parity": "PASSED",
+  "output_quality_parity": "PASSED",
+  "cached_token_reporting": "UNVERIFIED_OR_UNREPORTED",
+  "economic_proof": "NOT_RUN",
+  "production_optimization_enabled": false,
+  "new_provider_http_attempts": 22,
+  "cumulative_provider_http_attempts": 109,
+  "charged_or_reserved_usd": "0.05660973",
+  "maximum_total_attempts": 113,
+  "spending_cap_usd": "1.00",
+  "account_billing_reconciliation": "UNVERIFIED",
+  "stop_reason": "NONE"
+}

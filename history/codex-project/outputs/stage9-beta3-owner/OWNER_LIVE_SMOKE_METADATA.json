@@ -1,0 +1,17 @@
+{
+  "classification": "TRANSPORT_FAILURE",
+  "dispatch_restored_off": true,
+  "http_status": 504,
+  "owner_post_attempts": 1,
+  "privacy": "PASS",
+  "provider_error": true,
+  "provider_failure_stage": "TIMEOUT",
+  "provider_http_status": 200,
+  "provider_operations": 2,
+  "reason": "UPSTREAM_TIMEOUT",
+  "smoke": "BLOCKED",
+  "spend_cap_usd": "1.00",
+  "spend_used_usd": "0.42427273",
+  "total_latency_ms": 30846.635,
+  "version": "0.1.0-beta.3"
+}

@@ -1,0 +1,23 @@
+{
+  "provider": "OPENAI",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "gateway_url": "http://127.0.0.1:8185/v1/chat/completions",
+  "input_cost_per_million_usd": "0.40",
+  "cached_input_cost_per_million_usd": "0.10",
+  "output_cost_per_million_usd": "1.60",
+  "pricing_source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
+  "pricing_checked_date": "2026-09-27",
+  "pricing_basis": "CONFIGURABLE_STANDARD_TEXT_SNAPSHOT_NOT_INVOICE",
+  "maximum_total_attempts": 100,
+  "total_spend_ceiling_usd": "1.00",
+  "per_request_spend_ceiling_usd": "0.02",
+  "maximum_input_tokens": 16384,
+  "maximum_output_tokens": 128,
+  "maximum_body_bytes": 12000,
+  "timeout_seconds": 30,
+  "minimum_interval_seconds": 10,
+  "optimization_infrastructure_usd_per_second": null,
+  "latency_penalty_usd_per_ms": null,
+  "active_strategy": "NO_OP"
+}

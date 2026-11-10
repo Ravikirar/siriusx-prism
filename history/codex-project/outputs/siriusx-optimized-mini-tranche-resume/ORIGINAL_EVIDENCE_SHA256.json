@@ -1,0 +1,18 @@
+{
+  "run/state.json": "a3cbf25f33c62872917d48d4ba7e4a970902bbcd02a58d665e1f812152e2b527",
+  "run/operations.json": "27e4e9d810ae33cfc66d6bd45df4d1d87092f1ffd4e17665fe3d2e5846733a6c",
+  "run/budget.json": "c006b68a2085285fcfa45b16e93688a004bc1b5b8e467f5acf0d32dbc404f227",
+  "summary.json": "46288badcc7b2afc764e781a65b6ca0fe5143c51742bf9a8819b6b1c1355e752",
+  "OPTIMIZED_MINI_TRANCHE_REPORT.md": "d9c0e489d54a3da6cd36ad8ea238cbe0d93fc7a1033f37d9ad6d0d282e700f78",
+  "EVIDENCE_MANIFEST.json": "473b6de3b89787c85f2a6bfb8e2d411cbc63a95588c8c170c81cfa539ee83d58",
+  "mini_run.py": "6e5326ceb42be5c6e432e53986c29a98638b48c5f9764e1987ebfd4ff8fce685",
+  "mini_policy.py": "6b9d100993df3843014030552bae1fa8e2e25d4846a309180ac7f548766f420a",
+  "mini_worker.py": "242026efd61512543645c3aa8455c7e770c15bfe087f4ff9a69cabc146083b8c",
+  "mini_metadata.py": "7dbe3b545a7a0e6ce88643d376d27482a7808458c9b20a7b7fdccc9a88aa5c1e",
+  "launch.py": "44be7c3533a766f4b99cdbd4030cb7ccfe4a7abdcbde525f899df80b144db518",
+  "run-mini.ps1": "455a40c183b6c6bd4598311401bae50b8ec60c3d4f3e3828266805f0de068868",
+  "targeted-tests.xml": "5b6b967d77a4ea208c8ffbea19f3e67f0e0bd18ed77c213bebd0e53ed26bc84d",
+  "final-boundary-tests.xml": "2757beeb3115c8d0e14983e698cb8153e8f06a0089d1c14e1273f411ed983f02",
+  "provider-id-tests.xml": "acffeb8e8e1cbaa9de8ccece36410e5980171bf5ee1f7189037206e09a667c80",
+  "offline-probe.json": "99403bc6e77078746141b09c6d03e2dcf0a46169b01df0cf891fe85a9f14792d"
+}

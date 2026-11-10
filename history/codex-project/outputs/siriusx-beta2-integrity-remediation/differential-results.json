@@ -1,0 +1,13 @@
+{
+  "cases": 1371,
+  "disagreements": 0,
+  "fallback_comparisons": 4104,
+  "outcomes": {
+    "FAIL": 713,
+    "PASS": 651,
+    "UNKNOWN": 4
+  },
+  "seed": 20260927,
+  "live_calls": 0,
+  "content_recorded": false
+}

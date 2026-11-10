@@ -1,0 +1,23 @@
+{
+  "status": "READY_FOR_LOCAL_KEY_ENTRY",
+  "type": "NO_OP_INPUT_USAGE_DIAGNOSTIC",
+  "provider": "INCEPTION",
+  "model": "mercury-2.5",
+  "maximum_new_requests": 6,
+  "maximum_new_reserved_usd": "0.0202368",
+  "route_order": ["DIRECT", "SIRIUSX", "DIRECT", "SIRIUSX", "DIRECT", "SIRIUSX"],
+  "synthetic_case": "B",
+  "uses_existing_cumulative_ledger": true,
+  "uses_existing_exclusive_run_lock": true,
+  "raw_requests_or_responses_persisted": false,
+  "credential_persisted": false,
+  "original_staging_metrics_or_report_overwritten": false,
+  "offline_profile_tests": {"total": 58, "passed": 58, "failed": 0},
+  "static_check": "RUFF_E9_F_PASSED",
+  "frozen_inventory_verified": 99,
+  "application_source_changed": false,
+  "parity_rule_relaxed": false,
+  "new_authenticated_calls_during_preparation": 0,
+  "controlled_staging_gate": "NOT_PASSED",
+  "note": "The new launcher cannot clear the overall gate. It requires fresh key entry locally because previous credentials are not retained."
+}

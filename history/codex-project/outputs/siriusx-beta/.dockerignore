@@ -1,0 +1,10 @@
+# Closed build context: only audited wheel, hash-locked runtime, and health probe.
+**
+!Dockerfile
+!requirements/
+!requirements/runtime-linux.lock
+!scripts/
+!scripts/healthcheck.py
+!scripts/minimize_runtime.py
+!dist/
+!dist/*.whl

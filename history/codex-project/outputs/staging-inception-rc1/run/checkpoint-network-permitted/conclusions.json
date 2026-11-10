@@ -1,0 +1,87 @@
+{
+  "functional_staging": "NOT_PASSED",
+  "economic_accounting": "UNVERIFIED",
+  "nonstream_functional_parity": "PASSED",
+  "economic_calibration": "BLOCKED_BY_PROVIDER_ACCOUNTING",
+  "optimization_enabled": false,
+  "controlled_staging_gate": "NOT_PASSED",
+  "stop_reason": "TIMEOUT",
+  "original_timeout_classification": "PROVIDER_DIAGNOSTIC_EVENT_DIRECT_NOT_SIRIUSX",
+  "provider_latency": "UNRESOLVED",
+  "request_body_parity": "PASSED",
+  "quality_passes_new": 16,
+  "quality_failures_new": 0,
+  "validated_streaming_observations": 7,
+  "failed_or_unresolved_streaming_observations": 1,
+  "cache_trial_observations": 0,
+  "streaming": "PARTIAL",
+  "original_six_call_B_variance": {
+    "direct": {
+      "samples": 3,
+      "minimum": 2302,
+      "maximum": 2355,
+      "median": 2312,
+      "absolute_spread": 53,
+      "percentage_spread_of_minimum": "2.302345786272806255430060817"
+    },
+    "siriusx": {
+      "samples": 3,
+      "minimum": 2272,
+      "maximum": 2331,
+      "median": 2331,
+      "absolute_spread": 59,
+      "percentage_spread_of_minimum": "2.596830985915492957746478873"
+    },
+    "siriusx_samples_inside_direct_range": 2,
+    "siriusx_samples_outside_direct_range": 1,
+    "all_siriusx_values_inside_direct_range": false,
+    "limitation": "Observed sample ranges are not confidence intervals or a proven offset; usage is not normalized."
+  },
+  "expanded_identical_B_variance": {
+    "direct": {
+      "samples": 5,
+      "minimum": 2265,
+      "maximum": 2355,
+      "median": 2312,
+      "absolute_spread": 90,
+      "percentage_spread_of_minimum": "3.973509933774834437086092715"
+    },
+    "siriusx": {
+      "samples": 4,
+      "minimum": 2272,
+      "maximum": 2331,
+      "median": 2331.0,
+      "absolute_spread": 59,
+      "percentage_spread_of_minimum": "2.596830985915492957746478873"
+    },
+    "siriusx_samples_inside_direct_range": 4,
+    "siriusx_samples_outside_direct_range": 0,
+    "all_siriusx_values_inside_direct_range": true,
+    "limitation": "Observed sample ranges are not confidence intervals or a proven offset; usage is not normalized."
+  },
+  "nonstream_F_variance": {
+    "direct": {
+      "samples": 2,
+      "minimum": 197,
+      "maximum": 203,
+      "median": 200.0,
+      "absolute_spread": 6,
+      "percentage_spread_of_minimum": "3.045685279187817258883248731"
+    },
+    "siriusx": {
+      "samples": 1,
+      "minimum": 195,
+      "maximum": 195,
+      "median": 195,
+      "absolute_spread": 0,
+      "percentage_spread_of_minimum": "0"
+    },
+    "siriusx_samples_inside_direct_range": 0,
+    "siriusx_samples_outside_direct_range": 1,
+    "all_siriusx_values_inside_direct_range": false,
+    "limitation": "Observed sample ranges are not confidence intervals or a proven offset; usage is not normalized."
+  },
+  "new_attempts": 19,
+  "cumulative_attempts": 74,
+  "cumulative_charged_or_reserved_usd": "0.02884835"
+}

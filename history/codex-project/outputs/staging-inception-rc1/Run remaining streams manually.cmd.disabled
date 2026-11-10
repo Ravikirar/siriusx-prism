@@ -1,0 +1,4 @@
+@echo off
+title SiriusX manual stream checkpoint continuation
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0run-remaining-streams.ps1"
+pause

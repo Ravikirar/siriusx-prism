@@ -1,0 +1,22 @@
+{
+  "applicability_assessment_complete": false,
+  "assessment": "DEPENDENCY_SECURITY_ASSESSMENT.md",
+  "automatic_dependency_upgrades": false,
+  "blocker": "P1-RC-SEC-001: high/critical container OS findings lack complete security closure",
+  "confirmed_remote_gateway_high_critical_exploits": 0,
+  "findings_suppressed": false,
+  "frontend_dependencies": 0,
+  "gate": "BLOCKED",
+  "high_critical_distinct_cves": 21,
+  "p0": 0,
+  "p1": 1,
+  "p1_is_release_admission_blocker_not_confirmed_exploit_count": true,
+  "python_runtime_known_vulnerabilities": 0,
+  "raw_container_package_cve_severities": {
+    "CRITICAL": 5,
+    "HIGH": 55,
+    "LOW": 102,
+    "MEDIUM": 104,
+    "UNKNOWN": 2
+  }
+}

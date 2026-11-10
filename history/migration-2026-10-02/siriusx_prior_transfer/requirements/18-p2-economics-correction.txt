@@ -1,0 +1,216 @@
+FAST BETA MODE — P2 ECONOMICS CORRECTION
+
+Continue SiriusX Prism Beta.2 OFFLINE first.
+
+DO NOT deploy.
+DO NOT modify frozen RC1.
+DO NOT weaken UNKNOWN => NO_OP.
+DO NOT lower economic thresholds.
+DO NOT make broad architecture changes.
+
+CURRENT STATUS
+
+P1 latency: PASSED
+
+gemini-3.8-flash:
+- official implicit cache minimum: 4,096 tokens
+- 3 DIRECT calls reported exactly 3,984 tokens
+- streaming DIRECT/SiriusX pair passed
+- one later generation received provider HTTP error; no retry was made
+- current fixture is too close to the 4,096 boundary
+- targeted tests: 243 passed
+- RC1 unchanged
+
+P2 pre-flight failed because:
+1. 3,984 tokens lacks the required safety margin below 4,096
+2. economics report says retained count reservations make 20–40% dedupe uneconomic
+
+MISSION
+
+Resolve these two specific issues only.
+
+==================================================
+1. AUDIT COUNT-TOKEN BILLING
+==================================================
+
+Check CURRENT OFFICIAL Google Gemini billing documentation.
+
+Google currently documents its token-count/GetTokens operation as
+not billed and not counting against inference quota.
+
+Verify the exact API operation used by our staging harness.
+
+Classify every Gemini staging operation as:
+
+BILLABLE_GENERATION
+NON_BILLABLE_TOKEN_COUNT
+OTHER
+
+If our spend ledger/economic estimator currently reserves provider
+dollars for a non-billed token-count operation:
+
+FIX THE STAGING/BETA ACCOUNTING.
+
+Do NOT change the core planner's economic semantics.
+
+Do NOT simply delete a reservation without proving which API operation
+created it.
+
+Add tests ensuring:
+
+- countTokens/GetTokens does not add provider inference cost when official
+  provider pricing marks it non-billable
+- generation calls remain fully reserved
+- failed billable/non-billable operations are accounted according to
+  documented provider behavior
+- total spend cap remains conservative
+
+Report before/after reservation math.
+
+==================================================
+2. AUDIT FIXED RESERVATIONS
+==================================================
+
+For the 20%, 30%, and 40% dedupe cases show every economic term:
+
+baseline input cost
+optimized input cost
+output reservation
+countTokens reservation
+SiriusX execution cost
+latency penalty
+other fixed reservation
+provider gross saving
+modelled net saving
+
+Any cost identical between baseline and optimized paths must not
+incorrectly erase marginal savings through double counting.
+
+Do not change legitimate costs.
+
+==================================================
+3. REBUILD THE SYNTHETIC FIXTURE
+==================================================
+
+Target Gemini-counted ORIGINAL input around:
+
+3,100–3,300 tokens
+
+This gives meaningful distance below the documented 4,096-token cache
+minimum.
+
+Before qualification, call countTokens on the exact request.
+
+Require:
+
+original_count <= 3,300
+original_count < 4,096
+no explicit cached-content reference
+
+Then:
+
+cache_state = CACHE_INELIGIBLE
+cache_reason = BELOW_DOCUMENTED_CACHE_MINIMUM
+
+Anything failing those conditions remains UNKNOWN => NO_OP.
+
+==================================================
+4. CREATE THREE CASES
+==================================================
+
+Use approximately:
+
+20% exact duplicates
+30% exact duplicates
+40% exact duplicates
+
+Keep task meaning and protected content identical.
+
+For each calculate offline:
+
+original tokens
+expected forwarded tokens
+tokens removed
+provider gross saving
+SiriusX execution cost
+latency penalty
+modelled net saving
+
+Use current Gemini 3.8 Flash provider pricing configuration.
+
+Do not change thresholds just to pass.
+
+==================================================
+5. MINIMAL LIVE CONFIRMATION ONLY IF OFFLINE ECONOMICS PASS
+==================================================
+
+If at least one case becomes economically eligible:
+
+prepare a minimal live confirmation.
+
+Do NOT run a broad calibration suite.
+
+Use only enough calls to:
+
+- countTokens exact fixture
+- confirm DIRECT accounting
+- confirm SiriusX NO_OP parity if still needed
+
+If the previous provider HTTP error does not reproduce, record it as a
+transient provider event.
+
+No automatic retry.
+
+Then STOP before optimized live calls.
+
+==================================================
+6. OUTPUT
+==================================================
+
+Report:
+
+Gemini countTokens billing status:
+Spend-ledger bug found: YES/NO
+Double-counting bug found: YES/NO
+
+Old fixture tokens:
+New fixture tokens:
+Cache threshold:
+Safety margin:
+
+20% case:
+gross saving:
+execution cost:
+latency penalty:
+modelled net:
+
+30% case:
+...
+
+40% case:
+...
+
+Targeted tests:
+Passed:
+Failed:
+
+RC1 changed:
+NO
+
+If at least one case is safely profitable, print:
+
+P2 CACHE ELIGIBILITY: PASSED
+P2 ECONOMICS: PASSED
+OPTIMIZED MINI-TRANCHE PRE-FLIGHT: READY
+
+Then STOP.
+
+DO NOT make optimized live calls.
+DO NOT deploy.
+
+If economics remain negative after correct billing treatment:
+
+P2 CACHE ELIGIBILITY: PASSED
+P2 ECONOMICS: BLOCKED
+
+and show the exact break-even calculation.

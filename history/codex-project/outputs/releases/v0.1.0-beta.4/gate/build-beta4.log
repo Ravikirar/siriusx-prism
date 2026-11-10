@@ -1,0 +1,115 @@
+running egg_info
+creating siriusx_prism_beta4_overlay.egg-info
+writing siriusx_prism_beta4_overlay.egg-info\PKG-INFO
+writing dependency_links to siriusx_prism_beta4_overlay.egg-info\dependency_links.txt
+writing entry points to siriusx_prism_beta4_overlay.egg-info\entry_points.txt
+writing requirements to siriusx_prism_beta4_overlay.egg-info\requires.txt
+writing top-level names to siriusx_prism_beta4_overlay.egg-info\top_level.txt
+writing manifest file 'siriusx_prism_beta4_overlay.egg-info\SOURCES.txt'
+reading manifest file 'siriusx_prism_beta4_overlay.egg-info\SOURCES.txt'
+writing manifest file 'siriusx_prism_beta4_overlay.egg-info\SOURCES.txt'
+running sdist
+running egg_info
+writing siriusx_prism_beta4_overlay.egg-info\PKG-INFO
+writing dependency_links to siriusx_prism_beta4_overlay.egg-info\dependency_links.txt
+writing entry points to siriusx_prism_beta4_overlay.egg-info\entry_points.txt
+writing requirements to siriusx_prism_beta4_overlay.egg-info\requires.txt
+writing top-level names to siriusx_prism_beta4_overlay.egg-info\top_level.txt
+reading manifest file 'siriusx_prism_beta4_overlay.egg-info\SOURCES.txt'
+writing manifest file 'siriusx_prism_beta4_overlay.egg-info\SOURCES.txt'
+running check
+creating siriusx_prism_beta4_overlay-0.1.0b4
+creating siriusx_prism_beta4_overlay-0.1.0b4\siriusx_beta4
+creating siriusx_prism_beta4_overlay-0.1.0b4\siriusx_beta4\dashboard
+creating siriusx_prism_beta4_overlay-0.1.0b4\siriusx_prism_beta4_overlay.egg-info
+creating siriusx_prism_beta4_overlay-0.1.0b4\tests
+copying files to siriusx_prism_beta4_overlay-0.1.0b4...
+copying README.md -> siriusx_prism_beta4_overlay-0.1.0b4
+copying pyproject.toml -> siriusx_prism_beta4_overlay-0.1.0b4
+copying siriusx_beta4\__init__.py -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_beta4
+copying siriusx_beta4\app.py -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_beta4
+copying siriusx_beta4\ops.py -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_beta4
+copying siriusx_beta4\ops_cli.py -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_beta4
+copying siriusx_beta4\service.py -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_beta4
+copying siriusx_beta4\dashboard\app.mjs -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_beta4\dashboard
+copying siriusx_beta4\dashboard\index.html -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_beta4\dashboard
+copying siriusx_beta4\dashboard\styles.css -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_beta4\dashboard
+copying siriusx_prism_beta4_overlay.egg-info\PKG-INFO -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_prism_beta4_overlay.egg-info
+copying siriusx_prism_beta4_overlay.egg-info\SOURCES.txt -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_prism_beta4_overlay.egg-info
+copying siriusx_prism_beta4_overlay.egg-info\dependency_links.txt -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_prism_beta4_overlay.egg-info
+copying siriusx_prism_beta4_overlay.egg-info\entry_points.txt -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_prism_beta4_overlay.egg-info
+copying siriusx_prism_beta4_overlay.egg-info\requires.txt -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_prism_beta4_overlay.egg-info
+copying siriusx_prism_beta4_overlay.egg-info\top_level.txt -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_prism_beta4_overlay.egg-info
+copying tests\test_private_beta.py -> siriusx_prism_beta4_overlay-0.1.0b4\tests
+copying siriusx_prism_beta4_overlay.egg-info\SOURCES.txt -> siriusx_prism_beta4_overlay-0.1.0b4\siriusx_prism_beta4_overlay.egg-info
+Writing siriusx_prism_beta4_overlay-0.1.0b4\setup.cfg
+Creating tar archive
+removing 'siriusx_prism_beta4_overlay-0.1.0b4' (and everything under it)
+running egg_info
+writing siriusx_prism_beta4_overlay.egg-info\PKG-INFO
+writing dependency_links to siriusx_prism_beta4_overlay.egg-info\dependency_links.txt
+writing entry points to siriusx_prism_beta4_overlay.egg-info\entry_points.txt
+writing requirements to siriusx_prism_beta4_overlay.egg-info\requires.txt
+writing top-level names to siriusx_prism_beta4_overlay.egg-info\top_level.txt
+reading manifest file 'siriusx_prism_beta4_overlay.egg-info\SOURCES.txt'
+writing manifest file 'siriusx_prism_beta4_overlay.egg-info\SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+creating build\lib\siriusx_beta4
+copying siriusx_beta4\app.py -> build\lib\siriusx_beta4
+copying siriusx_beta4\ops.py -> build\lib\siriusx_beta4
+copying siriusx_beta4\ops_cli.py -> build\lib\siriusx_beta4
+copying siriusx_beta4\service.py -> build\lib\siriusx_beta4
+copying siriusx_beta4\__init__.py -> build\lib\siriusx_beta4
+running egg_info
+writing siriusx_prism_beta4_overlay.egg-info\PKG-INFO
+writing dependency_links to siriusx_prism_beta4_overlay.egg-info\dependency_links.txt
+writing entry points to siriusx_prism_beta4_overlay.egg-info\entry_points.txt
+writing requirements to siriusx_prism_beta4_overlay.egg-info\requires.txt
+writing top-level names to siriusx_prism_beta4_overlay.egg-info\top_level.txt
+reading manifest file 'siriusx_prism_beta4_overlay.egg-info\SOURCES.txt'
+writing manifest file 'siriusx_prism_beta4_overlay.egg-info\SOURCES.txt'
+creating build\lib\siriusx_beta4\dashboard
+copying siriusx_beta4\dashboard\index.html -> build\lib\siriusx_beta4\dashboard
+copying siriusx_beta4\dashboard\app.mjs -> build\lib\siriusx_beta4\dashboard
+copying siriusx_beta4\dashboard\styles.css -> build\lib\siriusx_beta4\dashboard
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\siriusx_beta4
+copying build\lib\siriusx_beta4\app.py -> build\bdist.win-amd64\wheel\.\siriusx_beta4
+creating build\bdist.win-amd64\wheel\siriusx_beta4\dashboard
+copying build\lib\siriusx_beta4\dashboard\app.mjs -> build\bdist.win-amd64\wheel\.\siriusx_beta4\dashboard
+copying build\lib\siriusx_beta4\dashboard\index.html -> build\bdist.win-amd64\wheel\.\siriusx_beta4\dashboard
+copying build\lib\siriusx_beta4\dashboard\styles.css -> build\bdist.win-amd64\wheel\.\siriusx_beta4\dashboard
+copying build\lib\siriusx_beta4\ops.py -> build\bdist.win-amd64\wheel\.\siriusx_beta4
+copying build\lib\siriusx_beta4\ops_cli.py -> build\bdist.win-amd64\wheel\.\siriusx_beta4
+copying build\lib\siriusx_beta4\service.py -> build\bdist.win-amd64\wheel\.\siriusx_beta4
+copying build\lib\siriusx_beta4\__init__.py -> build\bdist.win-amd64\wheel\.\siriusx_beta4
+running install_egg_info
+Copying siriusx_prism_beta4_overlay.egg-info to build\bdist.win-amd64\wheel\.\siriusx_prism_beta4_overlay-0.1.0b4-py3.12.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\siriusx_prism_beta4_overlay-0.1.0b4.dist-info\WHEEL
+creating 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.4\\dist\\.tmp-yrfa8f1p\\siriusx_prism_beta4_overlay-0.1.0b4-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'siriusx_beta4/__init__.py'
+adding 'siriusx_beta4/app.py'
+adding 'siriusx_beta4/ops.py'
+adding 'siriusx_beta4/ops_cli.py'
+adding 'siriusx_beta4/service.py'
+adding 'siriusx_beta4/dashboard/app.mjs'
+adding 'siriusx_beta4/dashboard/index.html'
+adding 'siriusx_beta4/dashboard/styles.css'
+adding 'siriusx_prism_beta4_overlay-0.1.0b4.dist-info/METADATA'
+adding 'siriusx_prism_beta4_overlay-0.1.0b4.dist-info/WHEEL'
+adding 'siriusx_prism_beta4_overlay-0.1.0b4.dist-info/entry_points.txt'
+adding 'siriusx_prism_beta4_overlay-0.1.0b4.dist-info/top_level.txt'
+adding 'siriusx_prism_beta4_overlay-0.1.0b4.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built siriusx_prism_beta4_overlay-0.1.0b4.tar.gz and siriusx_prism_beta4_overlay-0.1.0b4-py3-none-any.whl
+* Getting build dependencies for sdist...
+* Building sdist...
+* Building wheel from sdist
+* Getting build dependencies for wheel...
+* Building wheel...

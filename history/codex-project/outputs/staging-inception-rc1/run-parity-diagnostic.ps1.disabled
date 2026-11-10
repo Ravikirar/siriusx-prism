@@ -1,0 +1,13 @@
+$ErrorActionPreference = 'Stop'
+$taskStagingRoot = $PSScriptRoot
+$taskWorkspaceRoot = Split-Path (Split-Path $taskStagingRoot -Parent) -Parent
+$taskPython = Join-Path $taskWorkspaceRoot 'work\rc1-final-wheel\Scripts\python.exe'
+if (-not (Test-Path -LiteralPath $taskPython -PathType Leaf)) { throw 'FROZEN_WHEEL_ENVIRONMENT_REQUIRED' }
+& $taskPython -B (Join-Path $taskStagingRoot 'parity_diagnostic.py') --check
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& (Join-Path $taskStagingRoot 'start-services.ps1')
+Write-Host 'Six synthetic requests only: three direct, three through SiriusX, alternating routes.'
+Write-Host 'The same cumulative 100-attempt/$1 ledger applies. No optimization or gate override.'
+Write-Host 'Reports go under run\parity-diagnostics. The earlier staging report remains intact.'
+& $taskPython -B (Join-Path $taskStagingRoot 'parity_diagnostic.py')
+exit $LASTEXITCODE

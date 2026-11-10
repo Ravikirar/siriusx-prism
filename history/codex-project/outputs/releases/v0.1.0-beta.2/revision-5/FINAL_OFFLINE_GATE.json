@@ -1,0 +1,56 @@
+{
+  "P0": 0,
+  "P1": 3,
+  "P2": 1,
+  "artifact_sha256": {
+    "sdist": "9454556f45692e004684c001a2a4d68d0ec44118103a246badd20e0a281211a0",
+    "source_zip": "15e78be0055cfe40a06dcf889c6c52324a20cab418d59180835a2100cd9a11a6",
+    "wheel": "db18cff413f7d778d3e71970b09f08657f3d27bd47a59e8fab39a4abd533810b"
+  },
+  "build_timestamp_utc": "2026-09-29T05:03:17.370512+00:00",
+  "credential_rotation_owner_confirmed": true,
+  "deployment": false,
+  "frontend": {
+    "failed": 0,
+    "passed": 42,
+    "projects": {
+      "beta-metrics": 5,
+      "beta2-metrics": 5,
+      "dashboard-beta": 16,
+      "dashboard-core": 16
+    }
+  },
+  "gate_timestamp_utc": "2026-09-29T05:18:10.175575+00:00",
+  "mypy_errors": 0,
+  "optimizer_version": "0.1.0-beta.2",
+  "packaged_gateway_smoke": "PASS",
+  "policy_version": "beta2-qualified-r4",
+  "provider_calls": 0,
+  "python": {
+    "failed": 0,
+    "passed": 2623,
+    "skipped": 0,
+    "tests": 2623,
+    "warnings": 1
+  },
+  "rc1_hashes_unchanged": {
+    "total": 99,
+    "verified": 99
+  },
+  "revision": "revision-5",
+  "rollback": "PASS",
+  "ruff_findings": 0,
+  "safety": {
+    "failed": 0,
+    "passed": 53,
+    "skipped": 0
+  },
+  "scope": "OWNER_ONLY_LOCAL_LIVE_TEST_BUILD",
+  "secret_scan": "PASS",
+  "shutdown": "PASS",
+  "stage7": "COMPLETE",
+  "stage7_evidence_pins_verified": 16,
+  "stage8": "PASSED",
+  "startup": "PASS",
+  "version": "0.1.0-beta.2"
+}

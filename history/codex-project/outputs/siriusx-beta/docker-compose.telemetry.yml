@@ -1,0 +1,10 @@
+# Explicit optional metadata persistence. No volume is used in the default stack.
+services:
+  siriusx:
+    environment:
+      SIRIUSX_TELEMETRY_ENABLED: "true"
+      SIRIUSX_TELEMETRY_DESTINATION: /var/lib/siriusx/metadata.jsonl
+    volumes:
+      - siriusx-metadata:/var/lib/siriusx
+volumes:
+  siriusx-metadata:

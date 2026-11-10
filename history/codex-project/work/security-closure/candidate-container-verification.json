@@ -1,0 +1,192 @@
+{
+  "cycles": [
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 865.91,
+      "host_processes_reaped": 7,
+      "cycle": 1,
+      "ready_ms": 5199.09
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 1239.06,
+      "host_processes_reaped": 7,
+      "cycle": 2,
+      "ready_ms": 4418.07
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 867.68,
+      "host_processes_reaped": 7,
+      "cycle": 3,
+      "ready_ms": 4834.55
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 1063.36,
+      "host_processes_reaped": 7,
+      "cycle": 4,
+      "ready_ms": 5319.7
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 1114.05,
+      "host_processes_reaped": 7,
+      "cycle": 5,
+      "ready_ms": 5321.03
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 1181.57,
+      "host_processes_reaped": 7,
+      "cycle": 6,
+      "ready_ms": 4939.15
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 904.47,
+      "host_processes_reaped": 7,
+      "cycle": 7,
+      "ready_ms": 4730.9
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 989.06,
+      "host_processes_reaped": 8,
+      "cycle": 8,
+      "ready_ms": 4524.2
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 914.04,
+      "host_processes_reaped": 8,
+      "cycle": 9,
+      "ready_ms": 4521.42
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 1098.9,
+      "host_processes_reaped": 8,
+      "cycle": 10,
+      "ready_ms": 4491.13
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 1367.34,
+      "host_processes_reaped": 7,
+      "cycle": 11,
+      "ready_ms": 4485.26
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 857.73,
+      "host_processes_reaped": 8,
+      "cycle": 12,
+      "ready_ms": 4463.97
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 725.28,
+      "host_processes_reaped": 7,
+      "cycle": 13,
+      "ready_ms": 5154.18
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 962.11,
+      "host_processes_reaped": 7,
+      "cycle": 14,
+      "ready_ms": 4800.86
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 724.55,
+      "host_processes_reaped": 7,
+      "cycle": 15,
+      "ready_ms": 5150.78
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 971.18,
+      "host_processes_reaped": 7,
+      "cycle": 16,
+      "ready_ms": 5473.04
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 848.04,
+      "host_processes_reaped": 7,
+      "cycle": 17,
+      "ready_ms": 4652.63
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 992.07,
+      "host_processes_reaped": 7,
+      "cycle": 18,
+      "ready_ms": 4986.18
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 865.12,
+      "host_processes_reaped": 7,
+      "cycle": 19,
+      "ready_ms": 4816.02
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 922.29,
+      "host_processes_reaped": 7,
+      "cycle": 20,
+      "ready_ms": 4861.13
+    }
+  ],
+  "signals": {
+    "SIGTERM": {
+      "signal": "SIGTERM",
+      "shutdown_ms": 3069.21,
+      "host_processes_reaped": 5
+    },
+    "SIGINT": {
+      "signal": "SIGINT",
+      "shutdown_ms": 3282.81,
+      "host_processes_reaped": 5
+    }
+  },
+  "resources": {
+    "constrained": {
+      "cpus": 0.5,
+      "memory_mib": 256,
+      "status": "passed"
+    }
+  },
+  "artifact_runs": [
+    {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "runtime": "3.12.14",
+      "memory": "512m",
+      "cpus": "1"
+    },
+    {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "runtime": "3.12.14",
+      "memory": "256m",
+      "cpus": "0.5"
+    }
+  ],
+  "image_tag": "siriusx-optimizer:rc1-security-candidate",
+  "image_digest": "sha256:55454411317b2c49987ecb5ed68c71aa2ef828f8b6a094cdd21890a59cb90270",
+  "production_ready_ms": 4596.49,
+  "production_shutdown": {
+    "signal": "SIGTERM",
+    "shutdown_ms": 879.24,
+    "host_processes_reaped": 8
+  },
+  "tests": 8,
+  "passed": 7,
+  "failed": 1
+}

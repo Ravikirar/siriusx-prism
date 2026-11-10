@@ -1,0 +1,10 @@
+✔ dashboard explains metadata retention without showing content fields (3.3758ms)
+✔ owner bearer stays only in active fetch and the input is cleared (0.6525ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.8455

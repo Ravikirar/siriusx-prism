@@ -1,0 +1,267 @@
+running egg_info
+creating siriusx_prism_beta2_overlay.egg-info
+writing siriusx_prism_beta2_overlay.egg-info\PKG-INFO
+writing dependency_links to siriusx_prism_beta2_overlay.egg-info\dependency_links.txt
+writing entry points to siriusx_prism_beta2_overlay.egg-info\entry_points.txt
+writing requirements to siriusx_prism_beta2_overlay.egg-info\requires.txt
+writing top-level names to siriusx_prism_beta2_overlay.egg-info\top_level.txt
+writing manifest file 'siriusx_prism_beta2_overlay.egg-info\SOURCES.txt'
+reading manifest file 'siriusx_prism_beta2_overlay.egg-info\SOURCES.txt'
+writing manifest file 'siriusx_prism_beta2_overlay.egg-info\SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+creating build\lib\siriusx_beta2
+copying siriusx_beta2\app.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\cache_applicability.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\cli.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\config.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\controls.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\economics.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\errors.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\fixtures.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\kdf.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\protocol.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\provider.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\qualified_service.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\telemetry.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\worker.py -> build\lib\siriusx_beta2
+copying siriusx_beta2\__init__.py -> build\lib\siriusx_beta2
+creating build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\accounting.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\beta_tranche.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\calibration.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\cohort.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\count_only.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\economics_correction.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\high_duplicate_cohort.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\integrity_snapshot.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\live_policy.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\live_worker.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\mini_policy.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\native_protocol.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\prism_gemini38_profile.py -> build\lib\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\__init__.py -> build\lib\siriusx_beta2_stage7
+running egg_info
+writing siriusx_prism_beta2_overlay.egg-info\PKG-INFO
+writing dependency_links to siriusx_prism_beta2_overlay.egg-info\dependency_links.txt
+writing entry points to siriusx_prism_beta2_overlay.egg-info\entry_points.txt
+writing requirements to siriusx_prism_beta2_overlay.egg-info\requires.txt
+writing top-level names to siriusx_prism_beta2_overlay.egg-info\top_level.txt
+reading manifest file 'siriusx_prism_beta2_overlay.egg-info\SOURCES.txt'
+writing manifest file 'siriusx_prism_beta2_overlay.egg-info\SOURCES.txt'
+copying siriusx_beta2\PARENT_LEDGER_PIN.json -> build\lib\siriusx_beta2
+creating build\lib\siriusx_beta2\beta_dashboard
+copying siriusx_beta2\beta_dashboard\app.mjs -> build\lib\siriusx_beta2\beta_dashboard
+copying siriusx_beta2\beta_dashboard\index.html -> build\lib\siriusx_beta2\beta_dashboard
+copying siriusx_beta2\beta_dashboard\metrics.mjs -> build\lib\siriusx_beta2\beta_dashboard
+copying siriusx_beta2\beta_dashboard\metrics.test.mjs -> build\lib\siriusx_beta2\beta_dashboard
+copying siriusx_beta2\beta_dashboard\styles.css -> build\lib\siriusx_beta2\beta_dashboard
+copying siriusx_beta2_stage7\candidate_manifest.json -> build\lib\siriusx_beta2_stage7
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\siriusx_beta2
+copying build\lib\siriusx_beta2\app.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+creating build\bdist.win-amd64\wheel\siriusx_beta2\beta_dashboard
+copying build\lib\siriusx_beta2\beta_dashboard\app.mjs -> build\bdist.win-amd64\wheel\.\siriusx_beta2\beta_dashboard
+copying build\lib\siriusx_beta2\beta_dashboard\index.html -> build\bdist.win-amd64\wheel\.\siriusx_beta2\beta_dashboard
+copying build\lib\siriusx_beta2\beta_dashboard\metrics.mjs -> build\bdist.win-amd64\wheel\.\siriusx_beta2\beta_dashboard
+copying build\lib\siriusx_beta2\beta_dashboard\metrics.test.mjs -> build\bdist.win-amd64\wheel\.\siriusx_beta2\beta_dashboard
+copying build\lib\siriusx_beta2\beta_dashboard\styles.css -> build\bdist.win-amd64\wheel\.\siriusx_beta2\beta_dashboard
+copying build\lib\siriusx_beta2\cache_applicability.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\cli.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\config.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\controls.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\economics.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\errors.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\fixtures.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\kdf.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\PARENT_LEDGER_PIN.json -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\protocol.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\provider.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\qualified_service.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\telemetry.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\worker.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+copying build\lib\siriusx_beta2\__init__.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2
+creating build\bdist.win-amd64\wheel\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\accounting.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\beta_tranche.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\calibration.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\candidate_manifest.json -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\cohort.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\count_only.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\economics_correction.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\high_duplicate_cohort.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\integrity_snapshot.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\live_policy.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\live_worker.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\mini_policy.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\native_protocol.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\prism_gemini38_profile.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+copying build\lib\siriusx_beta2_stage7\__init__.py -> build\bdist.win-amd64\wheel\.\siriusx_beta2_stage7
+running install_egg_info
+Copying siriusx_prism_beta2_overlay.egg-info to build\bdist.win-amd64\wheel\.\siriusx_prism_beta2_overlay-0.1.0b2-py3.12.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\siriusx_prism_beta2_overlay-0.1.0b2.dist-info\WHEEL
+creating 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\releases\\v0.1.0-beta.2\\revision-5\\dist\\.tmp-liboy166\\siriusx_prism_beta2_overlay-0.1.0b2-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'siriusx_beta2/PARENT_LEDGER_PIN.json'
+adding 'siriusx_beta2/__init__.py'
+adding 'siriusx_beta2/app.py'
+adding 'siriusx_beta2/cache_applicability.py'
+adding 'siriusx_beta2/cli.py'
+adding 'siriusx_beta2/config.py'
+adding 'siriusx_beta2/controls.py'
+adding 'siriusx_beta2/economics.py'
+adding 'siriusx_beta2/errors.py'
+adding 'siriusx_beta2/fixtures.py'
+adding 'siriusx_beta2/kdf.py'
+adding 'siriusx_beta2/protocol.py'
+adding 'siriusx_beta2/provider.py'
+adding 'siriusx_beta2/qualified_service.py'
+adding 'siriusx_beta2/telemetry.py'
+adding 'siriusx_beta2/worker.py'
+adding 'siriusx_beta2/beta_dashboard/app.mjs'
+adding 'siriusx_beta2/beta_dashboard/index.html'
+adding 'siriusx_beta2/beta_dashboard/metrics.mjs'
+adding 'siriusx_beta2/beta_dashboard/metrics.test.mjs'
+adding 'siriusx_beta2/beta_dashboard/styles.css'
+adding 'siriusx_beta2_stage7/__init__.py'
+adding 'siriusx_beta2_stage7/accounting.py'
+adding 'siriusx_beta2_stage7/beta_tranche.py'
+adding 'siriusx_beta2_stage7/calibration.py'
+adding 'siriusx_beta2_stage7/candidate_manifest.json'
+adding 'siriusx_beta2_stage7/cohort.py'
+adding 'siriusx_beta2_stage7/count_only.py'
+adding 'siriusx_beta2_stage7/economics_correction.py'
+adding 'siriusx_beta2_stage7/high_duplicate_cohort.py'
+adding 'siriusx_beta2_stage7/integrity_snapshot.py'
+adding 'siriusx_beta2_stage7/live_policy.py'
+adding 'siriusx_beta2_stage7/live_worker.py'
+adding 'siriusx_beta2_stage7/mini_policy.py'
+adding 'siriusx_beta2_stage7/native_protocol.py'
+adding 'siriusx_beta2_stage7/prism_gemini38_profile.py'
+adding 'siriusx_prism_beta2_overlay-0.1.0b2.dist-info/METADATA'
+adding 'siriusx_prism_beta2_overlay-0.1.0b2.dist-info/WHEEL'
+adding 'siriusx_prism_beta2_overlay-0.1.0b2.dist-info/entry_points.txt'
+adding 'siriusx_prism_beta2_overlay-0.1.0b2.dist-info/top_level.txt'
+adding 'siriusx_prism_beta2_overlay-0.1.0b2.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+running egg_info
+writing siriusx_prism_beta2_overlay.egg-info\PKG-INFO
+writing dependency_links to siriusx_prism_beta2_overlay.egg-info\dependency_links.txt
+writing entry points to siriusx_prism_beta2_overlay.egg-info\entry_points.txt
+writing requirements to siriusx_prism_beta2_overlay.egg-info\requires.txt
+writing top-level names to siriusx_prism_beta2_overlay.egg-info\top_level.txt
+reading manifest file 'siriusx_prism_beta2_overlay.egg-info\SOURCES.txt'
+writing manifest file 'siriusx_prism_beta2_overlay.egg-info\SOURCES.txt'
+running sdist
+running egg_info
+writing siriusx_prism_beta2_overlay.egg-info\PKG-INFO
+writing dependency_links to siriusx_prism_beta2_overlay.egg-info\dependency_links.txt
+writing entry points to siriusx_prism_beta2_overlay.egg-info\entry_points.txt
+writing requirements to siriusx_prism_beta2_overlay.egg-info\requires.txt
+writing top-level names to siriusx_prism_beta2_overlay.egg-info\top_level.txt
+reading manifest file 'siriusx_prism_beta2_overlay.egg-info\SOURCES.txt'
+writing manifest file 'siriusx_prism_beta2_overlay.egg-info\SOURCES.txt'
+running check
+creating siriusx_prism_beta2_overlay-0.1.0b2
+creating siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+creating siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2\beta_dashboard
+creating siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+creating siriusx_prism_beta2_overlay-0.1.0b2\siriusx_prism_beta2_overlay.egg-info
+copying files to siriusx_prism_beta2_overlay-0.1.0b2...
+copying README.md -> siriusx_prism_beta2_overlay-0.1.0b2
+copying pyproject.toml -> siriusx_prism_beta2_overlay-0.1.0b2
+copying siriusx_beta2\PARENT_LEDGER_PIN.json -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\__init__.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\app.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\cache_applicability.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\cli.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\config.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\controls.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\economics.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\errors.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\fixtures.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\kdf.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\protocol.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\provider.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\qualified_service.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\telemetry.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\worker.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2
+copying siriusx_beta2\beta_dashboard\app.mjs -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2\beta_dashboard
+copying siriusx_beta2\beta_dashboard\index.html -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2\beta_dashboard
+copying siriusx_beta2\beta_dashboard\metrics.mjs -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2\beta_dashboard
+copying siriusx_beta2\beta_dashboard\metrics.test.mjs -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2\beta_dashboard
+copying siriusx_beta2\beta_dashboard\styles.css -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2\beta_dashboard
+copying siriusx_beta2_stage7\__init__.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\accounting.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\beta_tranche.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\calibration.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\candidate_manifest.json -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\cohort.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\count_only.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\economics_correction.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\high_duplicate_cohort.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\integrity_snapshot.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\live_policy.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\live_worker.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\mini_policy.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\native_protocol.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_beta2_stage7\prism_gemini38_profile.py -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_beta2_stage7
+copying siriusx_prism_beta2_overlay.egg-info\PKG-INFO -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_prism_beta2_overlay.egg-info
+copying siriusx_prism_beta2_overlay.egg-info\SOURCES.txt -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_prism_beta2_overlay.egg-info
+copying siriusx_prism_beta2_overlay.egg-info\dependency_links.txt -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_prism_beta2_overlay.egg-info
+copying siriusx_prism_beta2_overlay.egg-info\entry_points.txt -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_prism_beta2_overlay.egg-info
+copying siriusx_prism_beta2_overlay.egg-info\requires.txt -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_prism_beta2_overlay.egg-info
+copying siriusx_prism_beta2_overlay.egg-info\top_level.txt -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_prism_beta2_overlay.egg-info
+copying siriusx_prism_beta2_overlay.egg-info\SOURCES.txt -> siriusx_prism_beta2_overlay-0.1.0b2\siriusx_prism_beta2_overlay.egg-info
+Writing siriusx_prism_beta2_overlay-0.1.0b2\setup.cfg
+Creating tar archive
+removing 'siriusx_prism_beta2_overlay-0.1.0b2' (and everything under it)
+Successfully built siriusx_prism_beta2_overlay-0.1.0b2-py3-none-any.whl and siriusx_prism_beta2_overlay-0.1.0b2.tar.gz
+* Getting build dependencies for wheel...
+* Building wheel...
+WARNING Package 'siriusx_beta2.beta_dashboard' is absent from the `packages` configuration.
+!!
+
+        ********************************************************************************
+        ############################
+        # Package would be ignored #
+        ############################
+        Python recognizes 'siriusx_beta2.beta_dashboard' as an importable package[^1],
+        but it is absent from setuptools' `packages` configuration.
+
+        This leads to an ambiguous overall configuration. If you want to distribute this
+        package, please make sure that 'siriusx_beta2.beta_dashboard' is explicitly added
+        to the `packages` configuration field.
+
+        Alternatively, you can also rely on setuptools' discovery methods
+        (for example by using `find_namespace_packages(...)`/`find_namespace:`
+        instead of `find_packages(...)`/`find:`).
+
+        You can read more about "package discovery" on setuptools documentation page:
+
+        - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+
+        If you don't want 'siriusx_beta2.beta_dashboard' to be distributed and are
+        already explicitly excluding 'siriusx_beta2.beta_dashboard' via
+        `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+        you can try to use `exclude_package_data`, or `include-package-data=False` in
+        combination with a more fine grained `package-data` configuration.
+
+        You can read more about "package data files" on setuptools documentation page:
+
+        - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+
+
+        [^1]: For Python, any directory (with suitable naming) can be imported,
+              even if it does not contain any `.py` files.
+              On the other hand, currently there is no concept of package data
+              directory, all directories are treated like packages.
+        ********************************************************************************
+
+!!
+* Getting build dependencies for sdist...
+* Building sdist...

@@ -1,0 +1,18 @@
+{
+  "code_changed": false,
+  "diagnosis": "DIRECT_PROVIDER_FAILURE",
+  "direct": {
+    "exception_class_code": null,
+    "failure_stage": "PROVIDER_HTTP_STATUS",
+    "generation_calls": 1,
+    "http_status": 503,
+    "reserved_usd": "0.004395",
+    "response_header_latency_ms": 1664.523,
+    "spend_used_usd": "0.42866773",
+    "success": false,
+    "total_latency_ms": 1672.28
+  },
+  "second_prism_request": false,
+  "version": "0.1.0-beta.3",
+  "version_changed": false
+}

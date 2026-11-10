@@ -1,0 +1,4 @@
+@echo off
+title SiriusX F diagnostic and checkpoint continuation
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0run-checkpoint-investigation.ps1"
+pause

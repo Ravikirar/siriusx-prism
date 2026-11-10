@@ -1,0 +1,9 @@
+{
+  "model": "gemini-3.8-flash",
+  "stage": "STOPPED",
+  "records": [],
+  "stop_reason": "ORIGINAL_EXCEEDS_CACHE_MINIMUM",
+  "direct_repeatability": "UNVERIFIED",
+  "noop_parity": "UNVERIFIED",
+  "streaming": "UNVERIFIED"
+}

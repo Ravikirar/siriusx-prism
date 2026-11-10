@@ -1,0 +1,1143 @@
+{
+  "retrieved_date": "2026-09-28",
+  "billing_url": "https://ai.google.dev/gemini-api/docs/billing",
+  "token_api_url": "https://ai.google.dev/api/tokens",
+  "scope": "ALL_RETAINED_GEMINI_STAGING_AND_BETA_OPERATIONS",
+  "operation_counts": {
+    "NON_BILLABLE_TOKEN_COUNT": 70,
+    "BILLABLE_GENERATION": 49,
+    "OTHER": 0
+  },
+  "operations": [
+    {
+      "id": "staging-gemini-economics-rc1:1",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 1,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:2",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 2,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:3",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 3,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:4",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 4,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:5",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 5,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:6",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 6,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:7",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 7,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:8",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 8,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:9",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 9,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:10",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 10,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:11",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 11,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:12",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 12,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:13",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 13,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:14",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 14,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:15",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 15,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:16",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 16,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:17",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 17,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:18",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 18,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:19",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 19,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:20",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 20,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:21",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 21,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-economics-rc1:22",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-economics-rc1/run/state.json",
+      "source_record_order": 22,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:1",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 1,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:2",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 2,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:3",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 3,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:4",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 4,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:5",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 5,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:6",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 6,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:7",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 7,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:8",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 8,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:9",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 9,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:10",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 10,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:11",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 11,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:12",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 12,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:13",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 13,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:14",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 14,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:15",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 15,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:16",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 16,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:17",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 17,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:18",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 18,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:19",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 19,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:20",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 20,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:21",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 21,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:22",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 22,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:23",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 23,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:24",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 24,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:25",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 25,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:26",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 26,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:27",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 27,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:28",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 28,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:29",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 29,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:30",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 30,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:31",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 31,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:32",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 32,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:33",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 33,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:34",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 34,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:35",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 35,
+      "http_status": 200,
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "staging-gemini-dedup-rc1:36",
+      "classification": "BILLABLE_GENERATION",
+      "source": "staging-gemini-dedup-rc1/run/state.json",
+      "source_record_order": 36,
+      "http_status": 200,
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:1",
+      "request_id": "d7aa5159-3863-4602-9786-682942ae12b6",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "d7aa5159-3863-4602-9786-682942ae12b6",
+      "ledger_rowid": 1,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:2",
+      "request_id": "d7aa5159-3863-4602-9786-682942ae12b6",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "d7aa5159-3863-4602-9786-682942ae12b6",
+      "ledger_rowid": 2,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:3",
+      "request_id": "d7aa5159-3863-4602-9786-682942ae12b6",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "d7aa5159-3863-4602-9786-682942ae12b6",
+      "ledger_rowid": 3,
+      "original_reserved_usd": "0.002529",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:4",
+      "request_id": "a9a7dd5b-97d7-411f-8c95-8046f1c96994",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "a9a7dd5b-97d7-411f-8c95-8046f1c96994",
+      "ledger_rowid": 4,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:5",
+      "request_id": "a9a7dd5b-97d7-411f-8c95-8046f1c96994",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "a9a7dd5b-97d7-411f-8c95-8046f1c96994",
+      "ledger_rowid": 5,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:6",
+      "request_id": "a9a7dd5b-97d7-411f-8c95-8046f1c96994",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "a9a7dd5b-97d7-411f-8c95-8046f1c96994",
+      "ledger_rowid": 6,
+      "original_reserved_usd": "0.007469",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:7",
+      "request_id": "ce4746ab-6f65-4a6f-828e-e27755b0530d",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "ce4746ab-6f65-4a6f-828e-e27755b0530d",
+      "ledger_rowid": 7,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:8",
+      "request_id": "c609a776-614a-4af1-8d18-f8059bf7f101",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "c609a776-614a-4af1-8d18-f8059bf7f101",
+      "ledger_rowid": 8,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:9",
+      "request_id": "c609a776-614a-4af1-8d18-f8059bf7f101",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "c609a776-614a-4af1-8d18-f8059bf7f101",
+      "ledger_rowid": 9,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:10",
+      "request_id": "c609a776-614a-4af1-8d18-f8059bf7f101",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "c609a776-614a-4af1-8d18-f8059bf7f101",
+      "ledger_rowid": 10,
+      "original_reserved_usd": "0.00253025",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:11",
+      "request_id": "6810d712-4245-4747-8e97-5bc24019d5e7",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "6810d712-4245-4747-8e97-5bc24019d5e7",
+      "ledger_rowid": 11,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:12",
+      "request_id": "6810d712-4245-4747-8e97-5bc24019d5e7",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "6810d712-4245-4747-8e97-5bc24019d5e7",
+      "ledger_rowid": 12,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:13",
+      "request_id": "6810d712-4245-4747-8e97-5bc24019d5e7",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "6810d712-4245-4747-8e97-5bc24019d5e7",
+      "ledger_rowid": 13,
+      "original_reserved_usd": "0.00754875",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:14",
+      "request_id": "f185e37c-7418-4683-8957-17ecfb6b1b32",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "f185e37c-7418-4683-8957-17ecfb6b1b32",
+      "ledger_rowid": 14,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:15",
+      "request_id": "d8d07b36-5189-452e-b446-92b31c84197c",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "d8d07b36-5189-452e-b446-92b31c84197c",
+      "ledger_rowid": 15,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:16",
+      "request_id": "d8d07b36-5189-452e-b446-92b31c84197c",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "d8d07b36-5189-452e-b446-92b31c84197c",
+      "ledger_rowid": 16,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:17",
+      "request_id": "d8d07b36-5189-452e-b446-92b31c84197c",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "d8d07b36-5189-452e-b446-92b31c84197c",
+      "ledger_rowid": 17,
+      "original_reserved_usd": "0.00250925",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:18",
+      "request_id": "efec9331-352c-4bb2-a11d-c8ddab400de7",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "efec9331-352c-4bb2-a11d-c8ddab400de7",
+      "ledger_rowid": 18,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:19",
+      "request_id": "efec9331-352c-4bb2-a11d-c8ddab400de7",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "efec9331-352c-4bb2-a11d-c8ddab400de7",
+      "ledger_rowid": 19,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:20",
+      "request_id": "efec9331-352c-4bb2-a11d-c8ddab400de7",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "efec9331-352c-4bb2-a11d-c8ddab400de7",
+      "ledger_rowid": 20,
+      "original_reserved_usd": "0.0074695",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:21",
+      "request_id": "03c95bf3-63bc-4ef3-9a88-7c162ae223a0",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "03c95bf3-63bc-4ef3-9a88-7c162ae223a0",
+      "ledger_rowid": 21,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:22",
+      "request_id": "300060bd-abe6-4790-be11-40787a0436ab",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "300060bd-abe6-4790-be11-40787a0436ab",
+      "ledger_rowid": 22,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:23",
+      "request_id": "300060bd-abe6-4790-be11-40787a0436ab",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "300060bd-abe6-4790-be11-40787a0436ab",
+      "ledger_rowid": 23,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:24",
+      "request_id": "300060bd-abe6-4790-be11-40787a0436ab",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "300060bd-abe6-4790-be11-40787a0436ab",
+      "ledger_rowid": 24,
+      "original_reserved_usd": "0.00248875",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:25",
+      "request_id": "0fcea959-d0ee-43cf-a63c-caae91782424",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "0fcea959-d0ee-43cf-a63c-caae91782424",
+      "ledger_rowid": 25,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:26",
+      "request_id": "0fcea959-d0ee-43cf-a63c-caae91782424",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "0fcea959-d0ee-43cf-a63c-caae91782424",
+      "ledger_rowid": 26,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:27",
+      "request_id": "0fcea959-d0ee-43cf-a63c-caae91782424",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "0fcea959-d0ee-43cf-a63c-caae91782424",
+      "ledger_rowid": 27,
+      "original_reserved_usd": "0.007549",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:28",
+      "request_id": "6c5b04cf-91e2-4c7d-9fe4-263cc8444c88",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "6c5b04cf-91e2-4c7d-9fe4-263cc8444c88",
+      "ledger_rowid": 28,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:29",
+      "request_id": "a7c60983-dd40-4191-9aeb-9339e0427457",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "a7c60983-dd40-4191-9aeb-9339e0427457",
+      "ledger_rowid": 29,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:30",
+      "request_id": "a7c60983-dd40-4191-9aeb-9339e0427457",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "a7c60983-dd40-4191-9aeb-9339e0427457",
+      "ledger_rowid": 30,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:31",
+      "request_id": "a7c60983-dd40-4191-9aeb-9339e0427457",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "a7c60983-dd40-4191-9aeb-9339e0427457",
+      "ledger_rowid": 31,
+      "original_reserved_usd": "0.00250975",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:32",
+      "request_id": "cf14f50b-e2b5-4b38-b259-a2765c77d7e9",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "cf14f50b-e2b5-4b38-b259-a2765c77d7e9",
+      "ledger_rowid": 32,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:33",
+      "request_id": "cf14f50b-e2b5-4b38-b259-a2765c77d7e9",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "cf14f50b-e2b5-4b38-b259-a2765c77d7e9",
+      "ledger_rowid": 33,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:34",
+      "request_id": "cf14f50b-e2b5-4b38-b259-a2765c77d7e9",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "cf14f50b-e2b5-4b38-b259-a2765c77d7e9",
+      "ledger_rowid": 34,
+      "original_reserved_usd": "0.00746925",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:35",
+      "request_id": "6da1afc4-f651-4be0-bf50-03a44cfc4217",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "6da1afc4-f651-4be0-bf50-03a44cfc4217",
+      "ledger_rowid": 35,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:36",
+      "request_id": "238419d4-afe5-4922-8966-ec32a61fb888",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "238419d4-afe5-4922-8966-ec32a61fb888",
+      "ledger_rowid": 36,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:37",
+      "request_id": "238419d4-afe5-4922-8966-ec32a61fb888",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "238419d4-afe5-4922-8966-ec32a61fb888",
+      "ledger_rowid": 37,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:38",
+      "request_id": "238419d4-afe5-4922-8966-ec32a61fb888",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "238419d4-afe5-4922-8966-ec32a61fb888",
+      "ledger_rowid": 38,
+      "original_reserved_usd": "0.00250925",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:39",
+      "request_id": "a36774ae-92ab-42f7-ac1b-6227792594d2",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "a36774ae-92ab-42f7-ac1b-6227792594d2",
+      "ledger_rowid": 39,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:40",
+      "request_id": "a36774ae-92ab-42f7-ac1b-6227792594d2",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "a36774ae-92ab-42f7-ac1b-6227792594d2",
+      "ledger_rowid": 40,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:41",
+      "request_id": "a36774ae-92ab-42f7-ac1b-6227792594d2",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "a36774ae-92ab-42f7-ac1b-6227792594d2",
+      "ledger_rowid": 41,
+      "original_reserved_usd": "0.00746875",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:42",
+      "request_id": "37b972ff-bdb3-45a1-83c1-7984107834c4",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "37b972ff-bdb3-45a1-83c1-7984107834c4",
+      "ledger_rowid": 42,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:43",
+      "request_id": "42459573-827f-49df-be21-bfc03e926ed4",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "42459573-827f-49df-be21-bfc03e926ed4",
+      "ledger_rowid": 43,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:44",
+      "request_id": "42459573-827f-49df-be21-bfc03e926ed4",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "42459573-827f-49df-be21-bfc03e926ed4",
+      "ledger_rowid": 44,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:45",
+      "request_id": "42459573-827f-49df-be21-bfc03e926ed4",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "42459573-827f-49df-be21-bfc03e926ed4",
+      "ledger_rowid": 45,
+      "original_reserved_usd": "0.002489",
+      "adjustment_usd": "0"
+    },
+    {
+      "id": "beta-dispatch:46",
+      "request_id": "d2576742-d7dd-4010-a142-28b61677e04a",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "d2576742-d7dd-4010-a142-28b61677e04a",
+      "ledger_rowid": 46,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:47",
+      "request_id": "d2576742-d7dd-4010-a142-28b61677e04a",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta-tranche1/request-observations.json",
+      "source_request_id": "d2576742-d7dd-4010-a142-28b61677e04a",
+      "ledger_rowid": 47,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001"
+    },
+    {
+      "id": "beta-dispatch:48",
+      "request_id": "01ff4e27-6d8e-434b-8fa7-329b01810c7e",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 1,
+      "ledger_rowid": 48,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:49",
+      "request_id": "01ff4e27-6d8e-434b-8fa7-329b01810c7e",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 1,
+      "ledger_rowid": 49,
+      "original_reserved_usd": "0.00499125",
+      "adjustment_usd": "0",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:50",
+      "request_id": "081d3c21-3028-407c-a5b3-51edeb5bfd32",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 2,
+      "ledger_rowid": 50,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:51",
+      "request_id": "081d3c21-3028-407c-a5b3-51edeb5bfd32",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 2,
+      "ledger_rowid": 51,
+      "original_reserved_usd": "0.00499125",
+      "adjustment_usd": "0",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:52",
+      "request_id": "b7d4c493-b85c-4b5e-98c1-1de2a9678332",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 3,
+      "ledger_rowid": 52,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:53",
+      "request_id": "b7d4c493-b85c-4b5e-98c1-1de2a9678332",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 3,
+      "ledger_rowid": 53,
+      "original_reserved_usd": "0.00499125",
+      "adjustment_usd": "0",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:54",
+      "request_id": "e0a27764-d74b-43ec-b7a4-26f1340f1c15",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 4,
+      "ledger_rowid": 54,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:55",
+      "request_id": "e0a27764-d74b-43ec-b7a4-26f1340f1c15",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 4,
+      "ledger_rowid": 55,
+      "original_reserved_usd": "0.00499125",
+      "adjustment_usd": "0",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:56",
+      "request_id": "46473e5e-56f1-4eb5-b0ad-5b18241d77bf",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 5,
+      "ledger_rowid": 56,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:57",
+      "request_id": "46473e5e-56f1-4eb5-b0ad-5b18241d77bf",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 5,
+      "ledger_rowid": 57,
+      "original_reserved_usd": "0.00499125",
+      "adjustment_usd": "0",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:58",
+      "request_id": "91c9fff0-8247-45c5-b4cb-87a6985de6f9",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 6,
+      "ledger_rowid": 58,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:59",
+      "request_id": "91c9fff0-8247-45c5-b4cb-87a6985de6f9",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 6,
+      "ledger_rowid": 59,
+      "original_reserved_usd": "0.00499125",
+      "adjustment_usd": "0",
+      "evidence_basis": "RECEIPT_AND_ORDER"
+    },
+    {
+      "id": "beta-dispatch:60",
+      "request_id": "1db94201-e72f-43ac-90dd-bf33ff2774e5",
+      "classification": "NON_BILLABLE_TOKEN_COUNT",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 7,
+      "ledger_rowid": 60,
+      "original_reserved_usd": "0.001",
+      "adjustment_usd": "0.001",
+      "evidence_basis": "STOPPED_STATE_AND_SOURCE_CONTROL_FLOW"
+    },
+    {
+      "id": "beta-dispatch:61",
+      "request_id": "1db94201-e72f-43ac-90dd-bf33ff2774e5",
+      "classification": "BILLABLE_GENERATION",
+      "source": "siriusx-beta2-gemini38-profile/run/state.json",
+      "budget_source": "siriusx-beta2-gemini38-profile/run/budget.json",
+      "source_attempt_order": 7,
+      "ledger_rowid": 61,
+      "original_reserved_usd": "0.00499125",
+      "adjustment_usd": "0",
+      "evidence_basis": "STOPPED_STATE_AND_SOURCE_CONTROL_FLOW"
+    }
+  ],
+  "source_sha256": {
+    "staging-gemini-economics-rc1/run/state.json": "84e9088f0eafc3cdbf6efee14ef6a3ce214e0bca14262d8e2637387a2ddc08bd",
+    "staging-gemini-economics-rc1/gemini_calibration.py": "ff1d3283d74803b44093ed8acac43b3f97a02cae8710d6e88bdbe1c44710007d",
+    "staging-gemini-economics-rc1/config.json": "f1149dd04016d9842b51640a6dc1b2b65b5cbc1aa50f7356cf5ed5ff343f9822",
+    "staging-gemini-economics-rc1/run/ledger.json": "ed4ccbc386562c665dc2b2b696ac5ea16171fe6675ef1ff289c91d64a7edf623",
+    "staging-gemini-dedup-rc1/run/state.json": "e76c2ecc6ab68e82350f0be548d2a0b6dd67b15ba27e597de6d6df3985dc83f3",
+    "staging-gemini-dedup-rc1/experiment.py": "7f16f0a4c05dd6729eaeaeb6e636153df8276af729421a1c061a863124b4cf24",
+    "staging-gemini-dedup-rc1/economic_profile.json": "fa0739efb4a34b5b67d49d32b10016956b664a87d9029f2a5d3f717e7a7a72d4",
+    "staging-gemini-dedup-rc1/run/ledger.json": "e35de69e23663399efd9f5596a269023eb9abfb203d63fc453ae9b8c9748ba0d",
+    "staging-gemini-economics-rc1/gemini_protocol.py": "26cb9aa64aecde211697dd44e46846dc45be83791ac3b309c019db3c685b4016",
+    "siriusx-beta/siriusx_beta/provider.py": "6ba9c2b19a23ad69517b920d4f82cd09c369f4b5ed49d56a72285812af62d05d",
+    "siriusx-beta/siriusx_beta/app.py": "0ffc293be97d7910689b47747dd94fe7f572e3c15fe332392517f4ecc9546de8",
+    "siriusx-beta-tranche1/tranche.py": "fc6826bcea817a83d8f83b7fd0e578e087ec01e843635066d01cc260c31bdd5a",
+    "siriusx-beta-tranche1/request-observations.json": "28dee01b133cec2a150209fe0e3c3ea0228d13ccf2e6030a70a971dac6d7b16d",
+    "siriusx-beta2-gemini38-profile/run/state.json": "18b6bb3962b13b5e38edeaff7a56b606422b77194120c3a842fdc33426f6afe7",
+    "siriusx-beta2-gemini38-profile/run/budget.json": "7589e5f93a01ede997e769cacdb6e3549ca3a32378eac82f5e53a0e7de754262",
+    "siriusx-beta2-gemini38-profile/calibration.py": "bfda46c8419471156eb13748fa1cb7cda49c5a27df36eb745116c02e11cdf285",
+    "siriusx-beta2-gemini38-profile/prism_gemini38_profile.py": "32cef38201610a3769987aa4ad4d0f2c4d8527c94e8294ae6e6d571eeac55403"
+  },
+  "before_reserved_usd": "0.34762798",
+  "proven_nonbillable_count_adjustment_usd": "0.070",
+  "corrected_provider_reserved_view_usd": "0.27762798",
+  "conservative_cap_hold_usd": "0.34762798",
+  "cap_usd": "1.00",
+  "failed_generation_hold_retained": true,
+  "historical_rows_deleted": 0,
+  "invoice_reconciled": false,
+  "live_operations_this_task": 0
+}

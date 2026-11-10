@@ -1,0 +1,15 @@
+# SiriusX Prism 0.1.0-beta.8 — offline response gate
+
+The Beta.7 Inception owner request received response headers in 1,567.9 ms and failed at `RESPONSE_VALIDATION` with HTTP 502. The provider response body was not retained. **The exact rejected live field remains unknown.** No provider request was made for this release.
+
+The historical Inception staging parser accepted one `choices[0].message`, extracted `content or ""`, allowed tool-call data, and required detailed cache accounting for economic analysis. It did not require `finish_reason`. The Beta.7 owner parser required a nonempty string, `finish_reason == "stop"`, and three internally consistent usage counts when usage was present; it ignored detailed cache/reasoning fields. Both required the exact `mercury-2.5` model and one choice. Both ignored harmless extra top-level fields. These are candidate incompatibilities, not a diagnosis of the uncaptured live response.
+
+Beta.8 uses one bounded owner normalizer derived from the staging harness's safe flat/nested usage logic. It accepts the documented Mercury 2.5 normal text response, absent/null usage, nullable optional message fields, and harmless bounded extras. It validates nested/flat cache and reasoning counts, strips unknown usage fields from the canonical owner response, and preserves the validated model, assistant text, usage, and `stop` status. It rejects missing/non-stop finish status, unsupported tool calls, non-text/empty content, malformed structure, inconsistent usage, duplicate JSON members, nonfinite values, and excessive depth. Owner request policy still rejects tools and `response_format`. The historical staging-only tool parser remains frozen; those policy-specific differences intentionally remain.
+
+Validation failures write only a closed metadata record: validation code, fixed JSON path, expected/observed type, recognized top-level field names, unknown-field count, and presence of `model`/`choices`. No field values, model output, prompt, arguments, key, authorization header, or raw response are retained. The public error stays generic.
+
+The targeted suite completed **20 passed, 0 failed**. The installed wheel's synthetic owner-gateway smoke passed. Mypy found **0 issues** in six package files; Ruff found **0 findings**. The release gate verified the Beta.7 source and wheel pins, exact Beta.8 source/wheel match, and credential-pattern scan **PASS**. No live provider calls occurred. Beta.7 and earlier release sources remained unchanged.
+
+Official response reference: [Inception chat-completion API documentation](https://docs.inceptionlabs.ai/api-reference/chat/create-a-chat-completion), retrieved 2026-09-30. Its published Mercury 2.5 example has one assistant text choice, `finish_reason: stop`, and flat `reasoning_tokens` and `cached_input_tokens` fields. This example is a contract fixture; it does not reveal the rejected Beta.7 live field.
+
+This is an **offline release gate**, not proof that the unknown live response will pass. A later authorized single live smoke may establish that separately.

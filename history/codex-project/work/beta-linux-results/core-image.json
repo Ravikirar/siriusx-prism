@@ -1,0 +1,79 @@
+[
+    {
+        "Architecture": "amd64",
+        "Config": {
+            "Cmd": [
+                "siriusx-serve"
+            ],
+            "Env": [
+                "PATH=/opt/runtime/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.14",
+                "PYTHON_SHA256=5c8462af5790baf43a321a1559dbe0db06d1be4300fb85fb53c40060668e548a",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "SIRIUSX_BIND_HOST=0.0.0.0",
+                "SIRIUSX_BIND_PORT=8080",
+                "SIRIUSX_TELEMETRY_ENABLED=false"
+            ],
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Healthcheck": {
+                "Interval": 10000000000,
+                "Retries": 3,
+                "StartPeriod": 20000000000,
+                "Test": [
+                    "CMD",
+                    "python",
+                    "/opt/siriusx/healthcheck.py"
+                ],
+                "Timeout": 3000000000
+            },
+            "Labels": {
+                "io.siriusx.build-id": "0.1.0-rc.1+d8daea00083e.1790427886.dirty",
+                "org.opencontainers.image.base.digest": "sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e",
+                "org.opencontainers.image.base.name": "python:3.12-slim-bookworm",
+                "org.opencontainers.image.created": "2026-09-26T13:04:46Z",
+                "org.opencontainers.image.revision": "unversioned",
+                "org.opencontainers.image.title": "SiriusX Context Optimizer",
+                "org.opencontainers.image.version": "0.1.0-rc.1"
+            },
+            "StopSignal": "SIGTERM",
+            "User": "10001:10001",
+            "WorkingDir": "/opt/siriusx"
+        },
+        "Created": "2026-09-26T15:23:25.670025573Z",
+        "Descriptor": {
+            "annotations": {
+                "io.containerd.image.name": "docker.io/library/siriusx-optimizer:0.1.0-rc.1",
+                "org.opencontainers.image.ref.name": "0.1.0-rc.1"
+            },
+            "digest": "sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "size": 538
+        },
+        "Id": "sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe",
+        "Metadata": {
+            "LastTagTime": "2026-09-26T15:53:21.74913841Z"
+        },
+        "Os": "linux",
+        "Parent": "sha256:81c67128624534826a724e15f4cd97c840f153fecc2d43f3826cd5060782405a",
+        "RepoDigests": [
+            "siriusx-optimizer@sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe"
+        ],
+        "RepoTags": [
+            "siriusx-optimizer:0.1.0-rc.1",
+            "siriusx-optimizer:rc1",
+            "siriusx-optimizer:rc1-security-minimal"
+        ],
+        "RootFS": {
+            "Layers": [
+                "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301"
+            ],
+            "Type": "layers"
+        },
+        "Size": 27776332
+    }
+]

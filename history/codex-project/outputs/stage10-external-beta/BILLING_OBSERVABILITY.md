@@ -1,0 +1,9 @@
+# Billing and observability runbook (P1-3)
+
+The private beta stores allowlisted metadata only. Its per-request billing receipt uses Gemini's returned prompt, cached-input, candidate-output, and reasoning-token counts with the pinned price snapshot. This is an **estimate**, not an invoice or a customer bill. The old Beta.3 `provider_cost_usd` field counts input only; the Beta.4 billing receipt is the complete modelled provider total.
+
+The local operator runs `siriusx-prism-ops --state <private-state-directory>` to inspect aggregate request count, NO_OP rate, provider failures, tokens avoided, gross and modeled net savings, cache distribution, quality failures, latency P95, and billing-receipt coverage. Tenant HTTP metadata contains only that authenticated client's rows and never exposes the global spend ledger. Neither surface contains prompts, completions, authorization headers, or provider keys.
+
+For invoice reconciliation, obtain a real Gemini daily billing total through the operator's normal billing channel and supply a local JSON document containing exactly `provider`, `model`, `day`, `currency`, and `billed_usd`. Run the same command with `--invoice <path>`. A match requires all observed operations that day to have successful usage receipts and the estimated total to be within the stated USD tolerance. Any missing usage, timeout, or provider failure returns `INCOMPLETE_USAGE`; a monetary difference returns `VARIANCE`. Neither result should be silently normalized or charged to users. Investigate the discrepancy and keep customer billing disabled until an actual provider invoice is reconciled.
+
+The Stage 10 offline gate uses synthetic invoice data only. It validates the reconciliation mechanism, but it is not evidence that a real provider invoice has matched; that operational check remains required before charging external users.

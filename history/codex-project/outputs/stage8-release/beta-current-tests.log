@@ -1,0 +1,1244 @@
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+........................................................................ [ 43%]
+........................................................................ [ 51%]
+........................................................................ [ 60%]
+.............................................................F.......... [ 68%]
+........................................................................ [ 77%]
+........................................................................ [ 86%]
+.....................................................................FFF [ 94%]
+FFFFFFFFFFFFFFFF...F.FFF...................                              [100%]
+================================== FAILURES ===================================
+__ test_historical_operation_proof_is_complete_and_adjustment_is_idempotent ___
+
+    def test_historical_operation_proof_is_complete_and_adjustment_is_idempotent():
+        from audit import save_reconciliation
+>       first, second = save_reconciliation(), save_reconciliation()
+                        ^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-beta2-gemini38-economics-correction\tests\test_correction.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-beta2-gemini38-economics-correction\audit.py:131: in save_reconciliation
+    result = reconcile()
+             ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def reconcile():
+        operations, proofs = [], {}
+    
+        def pin(path):
+            relative = path.relative_to(OUT).as_posix()
+            proofs[relative] = digest(path)
+            return relative
+    
+        # Native staging records explicitly name COUNT/GENERATE; their retained
+        # source/config binds those names to the Developer API :countTokens route.
+        for name, source, config_name, expected in (
+            ('staging-gemini-economics-rc1', 'gemini_calibration.py', 'config.json', 22),
+            ('staging-gemini-dedup-rc1', 'experiment.py', 'economic_profile.json', 36)):
+            folder = OUT/name
+            evidence = pin(folder/'run/state.json')
+            pin(folder/source); pin(folder/config_name); pin(folder/'run/ledger.json')
+            records = load(folder/'run/state.json')['records']
+            ledger = load(folder/'run/ledger.json')
+            if len(records) != expected or ledger['new_attempts'] != expected:
+                raise ValueError('RECONCILIATION_EVIDENCE_MISMATCH')
+            for order, record in enumerate(records, 1):
+                operation = record['operation']
+                if (record['order'] != order or operation not in ('COUNT', 'GENERATE')
+                        or record['http_status'] != 200 or record['error'] != 'NONE'):
+                    raise ValueError('RECONCILIATION_OPERATION_UNPROVEN')
+                operations.append(dict(id=f'{name}:{order}',
+                    classification='NON_BILLABLE_TOKEN_COUNT' if operation == 'COUNT' else 'BILLABLE_GENERATION',
+                    source=evidence, source_record_order=order, http_status=200,
+                    adjustment_usd='0.001' if operation == 'COUNT' else '0'))
+        pin(OUT/'staging-gemini-economics-rc1/gemini_protocol.py')
+        pin(OUT/'siriusx-beta/siriusx_beta/provider.py')
+        pin(OUT/'siriusx-beta/siriusx_beta/app.py')
+        pin(OUT/'siriusx-beta-tranche1/tranche.py')
+        beta_proof = pin(OUT/'siriusx-beta-tranche1/request-observations.json')
+        with sqlite3.connect((OUT/'siriusx-beta/run/spend.sqlite3').resolve().as_uri()+'?mode=ro', uri=True) as db:
+            rows = db.execute('SELECT rowid,request,amount,hour,day FROM dispatch ORDER BY rowid').fetchall()
+            baseline = db.execute('SELECT amount FROM baseline').fetchone()[0]
+        used = set()
+        for record in load(OUT/'siriusx-beta-tranche1/request-observations.json'):
+            group = [row for row in rows if row[1] == record['request_id']]
+            # The retained app performs original count, optional projected count,
+            # then generation. The observer records each invocation and its UUID.
+            generated = int(record['generation_attempted'])
+            count_calls = record['provider_operations'] - generated
+            if len(group) != record['provider_operations'] or not 1 <= count_calls <= 2:
+                raise ValueError('RECONCILIATION_UUID_SEQUENCE_MISMATCH')
+            for i, row in enumerate(group):
+                count = i < count_calls
+                if count and Decimal(row[2]) != Decimal('.001'):
+                    raise ValueError('RECONCILIATION_RESERVATION_MISMATCH')
+                used.add(row[0])
+                operations.append(dict(id=f'beta-dispatch:{row[0]}', request_id=row[1],
+                    classification='NON_BILLABLE_TOKEN_COUNT' if count else 'BILLABLE_GENERATION',
+                    source=beta_proof, source_request_id=record['request_id'],
+                    ledger_rowid=row[0], original_reserved_usd=row[2],
+                    adjustment_usd='0.001' if count else '0'))
+        # The 3.8 observer reserves count then generation under one UUID. Its
+        # before/after ledger snapshots bound EXACTLY the following seven pairs.
+        # Six full receipts and the stopped seventh generation bind the sequence;
+        # reserving generation is reachable only after a successful count return.
+        folder = OUT/'siriusx-beta2-gemini38-profile'
+        proof = pin(folder/'run/state.json')
+        budget_path = pin(folder/'run/budget.json')
+        pin(folder/'calibration.py'); pin(folder/'prism_gemini38_profile.py')
+        state, budget = load(folder/'run/state.json'), load(folder/'run/budget.json')
+        if (state['stage'] != 'STOPPED' or state['stop_reason'] != 'PROVIDER_HTTP_ERROR'
+                or len(state['records']) != 6):
+            raise ValueError('RECONCILIATION_CALIBRATION_STATE_MISMATCH')
+        start, stop = budget['before']['beta_dispatches'], budget['after']['beta_dispatches']
+        current = [row for row in rows if start < row[0] <= stop]
+        if len(current) != 14 or start != len(used):
+            raise ValueError('RECONCILIATION_LEDGER_DELTA_MISMATCH')
+        for index in range(7):
+            count_row, generate_row = current[index*2:index*2+2]
+            if (count_row[1] != generate_row[1] or Decimal(count_row[2]) != Decimal('.001')
+                    or Decimal(generate_row[2]) != Decimal('.00499125')):
+                raise ValueError('RECONCILIATION_PAIRED_RESERVATION_MISMATCH')
+            for row, count in ((count_row, True), (generate_row, False)):
+                used.add(row[0])
+                operations.append(dict(id=f'beta-dispatch:{row[0]}', request_id=row[1],
+                    classification='NON_BILLABLE_TOKEN_COUNT' if count else 'BILLABLE_GENERATION',
+                    source=proof, budget_source=budget_path, source_attempt_order=index+1,
+                    ledger_rowid=row[0], original_reserved_usd=row[2],
+                    adjustment_usd='0.001' if count else '0',
+                    evidence_basis='RECEIPT_AND_ORDER' if index < 6 else 'STOPPED_STATE_AND_SOURCE_CONTROL_FLOW'))
+        if used != {row[0] for row in rows} or baseline != '0.20914973':
+>           raise ValueError('RECONCILIATION_UNCLASSIFIED_DISPATCH')
+E           ValueError: RECONCILIATION_UNCLASSIFIED_DISPATCH
+
+outputs\siriusx-beta2-gemini38-economics-correction\audit.py:115: ValueError
+___________ test_complete_remaining_six_mock_preserves_seven_total ____________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_complete_remaining_six_mo0'), <accounting.NativeSpendLedger object at 0x00000281CE082960>)
+
+    def test_complete_remaining_six_mock_preserves_seven_total(sandbox):
+        prior = (run.ORIGINAL/'run/operations.json').read_bytes()
+>       state = perform(sandbox)
+                ^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+________ test_replacement_direct_error_stops_no_siriusx_no_retry[503] _________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_replacement_direct_error_0'), <accounting.NativeSpendLedger object at 0x00000281CE3B4B30>)
+status = 503
+
+    @pytest.mark.parametrize('status',[503,403,429,500])
+    def test_replacement_direct_error_stops_no_siriusx_no_retry(sandbox,status):
+        seen=[]
+        def response(request):
+            seen.append(request.url.path)
+            if request.url.path.endswith(':countTokens'): return handler(request)
+            return httpx.Response(status,text=KEY+'\u79d8\u5bc6',headers={'x-request-id':'opaque-availability'})
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+________ test_replacement_direct_error_stops_no_siriusx_no_retry[403] _________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_replacement_direct_error_1'), <accounting.NativeSpendLedger object at 0x00000281CE3B7890>)
+status = 403
+
+    @pytest.mark.parametrize('status',[503,403,429,500])
+    def test_replacement_direct_error_stops_no_siriusx_no_retry(sandbox,status):
+        seen=[]
+        def response(request):
+            seen.append(request.url.path)
+            if request.url.path.endswith(':countTokens'): return handler(request)
+            return httpx.Response(status,text=KEY+'\u79d8\u5bc6',headers={'x-request-id':'opaque-availability'})
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+________ test_replacement_direct_error_stops_no_siriusx_no_retry[429] _________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_replacement_direct_error_2'), <accounting.NativeSpendLedger object at 0x00000281CE3B58E0>)
+status = 429
+
+    @pytest.mark.parametrize('status',[503,403,429,500])
+    def test_replacement_direct_error_stops_no_siriusx_no_retry(sandbox,status):
+        seen=[]
+        def response(request):
+            seen.append(request.url.path)
+            if request.url.path.endswith(':countTokens'): return handler(request)
+            return httpx.Response(status,text=KEY+'\u79d8\u5bc6',headers={'x-request-id':'opaque-availability'})
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+________ test_replacement_direct_error_stops_no_siriusx_no_retry[500] _________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_replacement_direct_error_3'), <accounting.NativeSpendLedger object at 0x00000281CE3B4DD0>)
+status = 500
+
+    @pytest.mark.parametrize('status',[503,403,429,500])
+    def test_replacement_direct_error_stops_no_siriusx_no_retry(sandbox,status):
+        seen=[]
+        def response(request):
+            seen.append(request.url.path)
+            if request.url.path.endswith(':countTokens'): return handler(request)
+            return httpx.Response(status,text=KEY+'\u79d8\u5bc6',headers={'x-request-id':'opaque-availability'})
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+_________ test_failure_stops_before_optimized_or_later_pairs[margin] __________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_failure_stops_before_opti0'), <accounting.NativeSpendLedger object at 0x00000281CE3B77D0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE3B75C0>
+gate = 'margin'
+
+    @pytest.mark.parametrize('gate',['margin','removal','usage','cache','quality','timeout','privacy'])
+    def test_failure_stops_before_optimized_or_later_pairs(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request):
+            seen.append(request.url.path)
+            number=len(seen)
+            if gate=='privacy' and number==3:
+                def revoked(): raise calibration.Stop('PRIVACY_POLICY_BLOCKED')
+                monkeypatch.setattr(calibration,'guard',revoked)
+            if request.url.path.endswith(':countTokens'):
+                body=json.loads(request.content)['generateContentRequest']
+                count=tokens(body)
+                if number==4:
+                    if gate=='margin': count=3301
+                    if gate=='usage': count=3234
+                if number==5 and gate=='removal': count=1500
+                return httpx.Response(200,json={'totalTokens':count})
+            if gate=='timeout': raise httpx.ReadTimeout(KEY)
+            return httpx.Response(200,stream=Pieces(generation(json.loads(request.content),
+                quantity=500 if gate=='quality' else 50,cached=1 if gate=='cache' else None)))
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+_________ test_failure_stops_before_optimized_or_later_pairs[removal] _________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_failure_stops_before_opti1'), <accounting.NativeSpendLedger object at 0x00000281CE3B5520>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE3B4320>
+gate = 'removal'
+
+    @pytest.mark.parametrize('gate',['margin','removal','usage','cache','quality','timeout','privacy'])
+    def test_failure_stops_before_optimized_or_later_pairs(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request):
+            seen.append(request.url.path)
+            number=len(seen)
+            if gate=='privacy' and number==3:
+                def revoked(): raise calibration.Stop('PRIVACY_POLICY_BLOCKED')
+                monkeypatch.setattr(calibration,'guard',revoked)
+            if request.url.path.endswith(':countTokens'):
+                body=json.loads(request.content)['generateContentRequest']
+                count=tokens(body)
+                if number==4:
+                    if gate=='margin': count=3301
+                    if gate=='usage': count=3234
+                if number==5 and gate=='removal': count=1500
+                return httpx.Response(200,json={'totalTokens':count})
+            if gate=='timeout': raise httpx.ReadTimeout(KEY)
+            return httpx.Response(200,stream=Pieces(generation(json.loads(request.content),
+                quantity=500 if gate=='quality' else 50,cached=1 if gate=='cache' else None)))
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+__________ test_failure_stops_before_optimized_or_later_pairs[usage] __________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_failure_stops_before_opti2'), <accounting.NativeSpendLedger object at 0x00000281CE0E3CE0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE0E0050>
+gate = 'usage'
+
+    @pytest.mark.parametrize('gate',['margin','removal','usage','cache','quality','timeout','privacy'])
+    def test_failure_stops_before_optimized_or_later_pairs(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request):
+            seen.append(request.url.path)
+            number=len(seen)
+            if gate=='privacy' and number==3:
+                def revoked(): raise calibration.Stop('PRIVACY_POLICY_BLOCKED')
+                monkeypatch.setattr(calibration,'guard',revoked)
+            if request.url.path.endswith(':countTokens'):
+                body=json.loads(request.content)['generateContentRequest']
+                count=tokens(body)
+                if number==4:
+                    if gate=='margin': count=3301
+                    if gate=='usage': count=3234
+                if number==5 and gate=='removal': count=1500
+                return httpx.Response(200,json={'totalTokens':count})
+            if gate=='timeout': raise httpx.ReadTimeout(KEY)
+            return httpx.Response(200,stream=Pieces(generation(json.loads(request.content),
+                quantity=500 if gate=='quality' else 50,cached=1 if gate=='cache' else None)))
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+__________ test_failure_stops_before_optimized_or_later_pairs[cache] __________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_failure_stops_before_opti3'), <accounting.NativeSpendLedger object at 0x00000281CDF7FE90>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE28E000>
+gate = 'cache'
+
+    @pytest.mark.parametrize('gate',['margin','removal','usage','cache','quality','timeout','privacy'])
+    def test_failure_stops_before_optimized_or_later_pairs(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request):
+            seen.append(request.url.path)
+            number=len(seen)
+            if gate=='privacy' and number==3:
+                def revoked(): raise calibration.Stop('PRIVACY_POLICY_BLOCKED')
+                monkeypatch.setattr(calibration,'guard',revoked)
+            if request.url.path.endswith(':countTokens'):
+                body=json.loads(request.content)['generateContentRequest']
+                count=tokens(body)
+                if number==4:
+                    if gate=='margin': count=3301
+                    if gate=='usage': count=3234
+                if number==5 and gate=='removal': count=1500
+                return httpx.Response(200,json={'totalTokens':count})
+            if gate=='timeout': raise httpx.ReadTimeout(KEY)
+            return httpx.Response(200,stream=Pieces(generation(json.loads(request.content),
+                quantity=500 if gate=='quality' else 50,cached=1 if gate=='cache' else None)))
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+_________ test_failure_stops_before_optimized_or_later_pairs[quality] _________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_failure_stops_before_opti4'), <accounting.NativeSpendLedger object at 0x00000281CE203CB0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE203A40>
+gate = 'quality'
+
+    @pytest.mark.parametrize('gate',['margin','removal','usage','cache','quality','timeout','privacy'])
+    def test_failure_stops_before_optimized_or_later_pairs(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request):
+            seen.append(request.url.path)
+            number=len(seen)
+            if gate=='privacy' and number==3:
+                def revoked(): raise calibration.Stop('PRIVACY_POLICY_BLOCKED')
+                monkeypatch.setattr(calibration,'guard',revoked)
+            if request.url.path.endswith(':countTokens'):
+                body=json.loads(request.content)['generateContentRequest']
+                count=tokens(body)
+                if number==4:
+                    if gate=='margin': count=3301
+                    if gate=='usage': count=3234
+                if number==5 and gate=='removal': count=1500
+                return httpx.Response(200,json={'totalTokens':count})
+            if gate=='timeout': raise httpx.ReadTimeout(KEY)
+            return httpx.Response(200,stream=Pieces(generation(json.loads(request.content),
+                quantity=500 if gate=='quality' else 50,cached=1 if gate=='cache' else None)))
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+_________ test_failure_stops_before_optimized_or_later_pairs[timeout] _________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_failure_stops_before_opti5'), <accounting.NativeSpendLedger object at 0x00000281CE081610>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE0805F0>
+gate = 'timeout'
+
+    @pytest.mark.parametrize('gate',['margin','removal','usage','cache','quality','timeout','privacy'])
+    def test_failure_stops_before_optimized_or_later_pairs(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request):
+            seen.append(request.url.path)
+            number=len(seen)
+            if gate=='privacy' and number==3:
+                def revoked(): raise calibration.Stop('PRIVACY_POLICY_BLOCKED')
+                monkeypatch.setattr(calibration,'guard',revoked)
+            if request.url.path.endswith(':countTokens'):
+                body=json.loads(request.content)['generateContentRequest']
+                count=tokens(body)
+                if number==4:
+                    if gate=='margin': count=3301
+                    if gate=='usage': count=3234
+                if number==5 and gate=='removal': count=1500
+                return httpx.Response(200,json={'totalTokens':count})
+            if gate=='timeout': raise httpx.ReadTimeout(KEY)
+            return httpx.Response(200,stream=Pieces(generation(json.loads(request.content),
+                quantity=500 if gate=='quality' else 50,cached=1 if gate=='cache' else None)))
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+_________ test_failure_stops_before_optimized_or_later_pairs[privacy] _________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_failure_stops_before_opti6'), <accounting.NativeSpendLedger object at 0x00000281CE081010>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE083860>
+gate = 'privacy'
+
+    @pytest.mark.parametrize('gate',['margin','removal','usage','cache','quality','timeout','privacy'])
+    def test_failure_stops_before_optimized_or_later_pairs(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request):
+            seen.append(request.url.path)
+            number=len(seen)
+            if gate=='privacy' and number==3:
+                def revoked(): raise calibration.Stop('PRIVACY_POLICY_BLOCKED')
+                monkeypatch.setattr(calibration,'guard',revoked)
+            if request.url.path.endswith(':countTokens'):
+                body=json.loads(request.content)['generateContentRequest']
+                count=tokens(body)
+                if number==4:
+                    if gate=='margin': count=3301
+                    if gate=='usage': count=3234
+                if number==5 and gate=='removal': count=1500
+                return httpx.Response(200,json={'totalTokens':count})
+            if gate=='timeout': raise httpx.ReadTimeout(KEY)
+            return httpx.Response(200,stream=Pieces(generation(json.loads(request.content),
+                quantity=500 if gate=='quality' else 50,cached=1 if gate=='cache' else None)))
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+____ test_optimizer_gate_failure_never_dispatches_raw_substitute[capacity] ____
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_optimizer_gate_failure_ne0'), <accounting.NativeSpendLedger object at 0x00000281CE082930>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE082E40>
+gate = 'capacity'
+
+    @pytest.mark.parametrize('gate',['capacity','integrity','latency','economics','optimizer_crash'])
+    def test_optimizer_gate_failure_never_dispatches_raw_substitute(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request): seen.append(request.url.path); return handler(request)
+        supervisor=Supervisor(ready=gate!='capacity')
+        if gate!='capacity':
+            def failed(*args,**kwargs):
+                if gate=='optimizer_crash': raise RuntimeError(KEY)
+                raise calibration.Stop({'integrity':'QUALITY_INTEGRITY_FAIL','latency':'LATENCY_GATE_FAIL',
+                    'economics':'FINAL_ECONOMIC_GATE_FAIL'}[gate])
+            monkeypatch.setattr(policy,'prepare',failed)
+>       state=perform(sandbox,response,supervisor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+___ test_optimizer_gate_failure_never_dispatches_raw_substitute[integrity] ____
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_optimizer_gate_failure_ne1'), <accounting.NativeSpendLedger object at 0x00000281CE218920>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE21AA20>
+gate = 'integrity'
+
+    @pytest.mark.parametrize('gate',['capacity','integrity','latency','economics','optimizer_crash'])
+    def test_optimizer_gate_failure_never_dispatches_raw_substitute(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request): seen.append(request.url.path); return handler(request)
+        supervisor=Supervisor(ready=gate!='capacity')
+        if gate!='capacity':
+            def failed(*args,**kwargs):
+                if gate=='optimizer_crash': raise RuntimeError(KEY)
+                raise calibration.Stop({'integrity':'QUALITY_INTEGRITY_FAIL','latency':'LATENCY_GATE_FAIL',
+                    'economics':'FINAL_ECONOMIC_GATE_FAIL'}[gate])
+            monkeypatch.setattr(policy,'prepare',failed)
+>       state=perform(sandbox,response,supervisor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+____ test_optimizer_gate_failure_never_dispatches_raw_substitute[latency] _____
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_optimizer_gate_failure_ne2'), <accounting.NativeSpendLedger object at 0x00000281CE2196D0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE218B60>
+gate = 'latency'
+
+    @pytest.mark.parametrize('gate',['capacity','integrity','latency','economics','optimizer_crash'])
+    def test_optimizer_gate_failure_never_dispatches_raw_substitute(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request): seen.append(request.url.path); return handler(request)
+        supervisor=Supervisor(ready=gate!='capacity')
+        if gate!='capacity':
+            def failed(*args,**kwargs):
+                if gate=='optimizer_crash': raise RuntimeError(KEY)
+                raise calibration.Stop({'integrity':'QUALITY_INTEGRITY_FAIL','latency':'LATENCY_GATE_FAIL',
+                    'economics':'FINAL_ECONOMIC_GATE_FAIL'}[gate])
+            monkeypatch.setattr(policy,'prepare',failed)
+>       state=perform(sandbox,response,supervisor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+___ test_optimizer_gate_failure_never_dispatches_raw_substitute[economics] ____
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_optimizer_gate_failure_ne3'), <accounting.NativeSpendLedger object at 0x00000281CDF52510>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE0815E0>
+gate = 'economics'
+
+    @pytest.mark.parametrize('gate',['capacity','integrity','latency','economics','optimizer_crash'])
+    def test_optimizer_gate_failure_never_dispatches_raw_substitute(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request): seen.append(request.url.path); return handler(request)
+        supervisor=Supervisor(ready=gate!='capacity')
+        if gate!='capacity':
+            def failed(*args,**kwargs):
+                if gate=='optimizer_crash': raise RuntimeError(KEY)
+                raise calibration.Stop({'integrity':'QUALITY_INTEGRITY_FAIL','latency':'LATENCY_GATE_FAIL',
+                    'economics':'FINAL_ECONOMIC_GATE_FAIL'}[gate])
+            monkeypatch.setattr(policy,'prepare',failed)
+>       state=perform(sandbox,response,supervisor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+_ test_optimizer_gate_failure_never_dispatches_raw_substitute[optimizer_crash] _
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_optimizer_gate_failure_ne4'), <accounting.NativeSpendLedger object at 0x00000281CE21AA20>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE219AC0>
+gate = 'optimizer_crash'
+
+    @pytest.mark.parametrize('gate',['capacity','integrity','latency','economics','optimizer_crash'])
+    def test_optimizer_gate_failure_never_dispatches_raw_substitute(sandbox,monkeypatch,gate):
+        seen=[]
+        def response(request): seen.append(request.url.path); return handler(request)
+        supervisor=Supervisor(ready=gate!='capacity')
+        if gate!='capacity':
+            def failed(*args,**kwargs):
+                if gate=='optimizer_crash': raise RuntimeError(KEY)
+                raise calibration.Stop({'integrity':'QUALITY_INTEGRITY_FAIL','latency':'LATENCY_GATE_FAIL',
+                    'economics':'FINAL_ECONOMIC_GATE_FAIL'}[gate])
+            monkeypatch.setattr(policy,'prepare',failed)
+>       state=perform(sandbox,response,supervisor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+_____ test_actual_complete_path_latency_gate_withholds_optimized_dispatch _____
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_actual_complete_path_late0'), <accounting.NativeSpendLedger object at 0x00000281CE0B30B0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE0B2F30>
+
+    def test_actual_complete_path_latency_gate_withholds_optimized_dispatch(sandbox,monkeypatch):
+        # Advance only elapsed optimizer time after real mock prepare; do not loosen 500 ms.
+        real_prepare=policy.prepare
+        def delayed(*args,**kwargs):
+            value=real_prepare(*args,**kwargs)
+            monkeypatch.setattr(base,'perf_counter',lambda:perf_counter()+.6)
+            return value
+        monkeypatch.setattr(policy,'prepare',delayed)
+>       state=perform(sandbox)
+              ^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+________ test_optimized_provider_error_preserves_direct_and_stops_B_C _________
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_optimized_provider_error_0'), <accounting.NativeSpendLedger object at 0x00000281CE2AC800>)
+
+    def test_optimized_provider_error_preserves_direct_and_stops_B_C(sandbox):
+        generations=0
+        def response(request):
+            nonlocal generations
+            if not request.url.path.endswith(':countTokens'):
+                generations+=1
+                if generations==2: return httpx.Response(503,text=KEY)
+            return handler(request)
+>       state=perform(sandbox,response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+______ test_operator_START_and_hidden_key_required_before_any_collection ______
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_operator_START_and_hidden0'), <accounting.NativeSpendLedger object at 0x00000281CDD65760>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CDD65850>
+
+    def test_operator_START_and_hidden_key_required_before_any_collection(sandbox,monkeypatch):
+        folder,ledger=sandbox
+        monkeypatch.setattr(base,'verify_preservation',lambda:{'unchanged':True})
+        monkeypatch.setattr(run,'NativeSpendLedger',lambda *args:ledger)
+        supervisor=Supervisor()
+        supervisor.startup=lambda **kwargs:None
+        supervisor.close=lambda:None
+        monkeypatch.setattr(policy,'ReadyOnlySupervisor',lambda:supervisor)
+        monkeypatch.setattr(run,'collect',lambda *args:pytest.fail('provider call before key entry'))
+        def cancelled_key(): raise KeyboardInterrupt()
+        monkeypatch.setattr(run.count_only,'read_hidden_key',cancelled_key)
+>       assert run.main()==1 and (folder/'run/manual-start.lock').exists()
+E       AssertionError: assert (1 == 1 and False)
+E        +  where 1 = <function main at 0x00000281CDBF4EA0>()
+E        +    where <function main at 0x00000281CDBF4EA0> = run.main
+E        +  and   False = exists()
+E        +    where exists = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_operator_START_and_hidden0') / 'run/manual-start.lock').exists
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:185: AssertionError
+---------------------------- Captured stdout call -----------------------------
+MANUAL_CONTINUATION_STOPPED: LOCAL_POLICY_OR_INPUT_FAILURE
+_ test_report_retains_failed_evidence_and_does_not_invent_live_success[pending] _
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_report_retains_failed_evi0'), <accounting.NativeSpendLedger object at 0x00000281CE2DF8F0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE2DC8F0>
+mode = 'pending'
+capsys = <_pytest.capture.CaptureFixture object at 0x00000281CE2DD970>
+
+    @pytest.mark.parametrize('mode',['pending','503','mock_complete'])
+    def test_report_retains_failed_evidence_and_does_not_invent_live_success(sandbox,monkeypatch,mode,capsys):
+        import resume_report
+        folder,_=sandbox
+        monkeypatch.setattr(resume_report,'HERE',folder)
+        monkeypatch.setattr(base,'verify_preservation',lambda:{'frozen_preserved':True})
+        old_report=(run.ORIGINAL/'OPTIMIZED_MINI_TRANCHE_REPORT.md').read_text(encoding='utf-8')
+        (folder/'ORIGINAL_503_REPORT.md').write_text(old_report,encoding='utf-8')
+        (folder/'PRIOR_PRIVATE_BETA_REPORT.md').write_text('Retained prior beta evidence',encoding='utf-8')
+        if mode=='503':
+            def response(request):
+                return handler(request) if request.url.path.endswith(':countTokens') else httpx.Response(503,text=KEY)
+            perform(sandbox,response)
+        if mode=='mock_complete': perform(sandbox)
+>       summary=resume_report.main()
+                ^^^^^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\resume_report.py:15: in main
+    prior = run.verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+__ test_report_retains_failed_evidence_and_does_not_invent_live_success[503] __
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_report_retains_failed_evi1'), <accounting.NativeSpendLedger object at 0x00000281CE1AD370>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CE1AD5E0>
+mode = '503'
+capsys = <_pytest.capture.CaptureFixture object at 0x00000281CE1AEC00>
+
+    @pytest.mark.parametrize('mode',['pending','503','mock_complete'])
+    def test_report_retains_failed_evidence_and_does_not_invent_live_success(sandbox,monkeypatch,mode,capsys):
+        import resume_report
+        folder,_=sandbox
+        monkeypatch.setattr(resume_report,'HERE',folder)
+        monkeypatch.setattr(base,'verify_preservation',lambda:{'frozen_preserved':True})
+        old_report=(run.ORIGINAL/'OPTIMIZED_MINI_TRANCHE_REPORT.md').read_text(encoding='utf-8')
+        (folder/'ORIGINAL_503_REPORT.md').write_text(old_report,encoding='utf-8')
+        (folder/'PRIOR_PRIVATE_BETA_REPORT.md').write_text('Retained prior beta evidence',encoding='utf-8')
+        if mode=='503':
+            def response(request):
+                return handler(request) if request.url.path.endswith(':countTokens') else httpx.Response(503,text=KEY)
+>           perform(sandbox,response)
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+_ test_report_retains_failed_evidence_and_does_not_invent_live_success[mock_complete] _
+
+sandbox = (WindowsPath('C:/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/outputs/stage8-release/beta-current-temp/test_report_retains_failed_evi2'), <accounting.NativeSpendLedger object at 0x00000281CDD65F40>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000281CDD653D0>
+mode = 'mock_complete'
+capsys = <_pytest.capture.CaptureFixture object at 0x00000281CDD65310>
+
+    @pytest.mark.parametrize('mode',['pending','503','mock_complete'])
+    def test_report_retains_failed_evidence_and_does_not_invent_live_success(sandbox,monkeypatch,mode,capsys):
+        import resume_report
+        folder,_=sandbox
+        monkeypatch.setattr(resume_report,'HERE',folder)
+        monkeypatch.setattr(base,'verify_preservation',lambda:{'frozen_preserved':True})
+        old_report=(run.ORIGINAL/'OPTIMIZED_MINI_TRANCHE_REPORT.md').read_text(encoding='utf-8')
+        (folder/'ORIGINAL_503_REPORT.md').write_text(old_report,encoding='utf-8')
+        (folder/'PRIOR_PRIVATE_BETA_REPORT.md').write_text('Retained prior beta evidence',encoding='utf-8')
+        if mode=='503':
+            def response(request):
+                return handler(request) if request.url.path.endswith(':countTokens') else httpx.Response(503,text=KEY)
+            perform(sandbox,response)
+>       if mode=='mock_complete': perform(sandbox)
+                                  ^^^^^^^^^^^^^^^^
+
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+outputs\siriusx-optimized-mini-tranche-resume\tests\test_resume.py:31: in perform
+    return asyncio.run(run.collect(KEY,sandbox[1],supervisor or Supervisor(),
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:76: in collect
+    prior = verify_checkpoint()
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cooldown = False
+
+    def verify_checkpoint(*, cooldown=False):
+        pinned = json.loads((HERE/'ORIGINAL_EVIDENCE_SHA256.json').read_text())
+        for name, expected in pinned.items():
+            if sha256((ORIGINAL/name).read_bytes()).hexdigest() != expected:
+>               raise calibration.Stop('RESUME_CHECKPOINT_CHANGED')
+E               calibration.Stop: RESUME_CHECKPOINT_CHANGED
+
+outputs\siriusx-optimized-mini-tranche-resume\resume_run.py:46: Stop
+=========================== short test summary info ===========================
+FAILED outputs\siriusx-beta\test_correction.py::test_historical_operation_proof_is_complete_and_adjustment_is_idempotent
+FAILED outputs\siriusx-beta\test_resume.py::test_complete_remaining_six_mock_preserves_seven_total
+FAILED outputs\siriusx-beta\test_resume.py::test_replacement_direct_error_stops_no_siriusx_no_retry[503]
+FAILED outputs\siriusx-beta\test_resume.py::test_replacement_direct_error_stops_no_siriusx_no_retry[403]
+FAILED outputs\siriusx-beta\test_resume.py::test_replacement_direct_error_stops_no_siriusx_no_retry[429]
+FAILED outputs\siriusx-beta\test_resume.py::test_replacement_direct_error_stops_no_siriusx_no_retry[500]
+FAILED outputs\siriusx-beta\test_resume.py::test_failure_stops_before_optimized_or_later_pairs[margin]
+FAILED outputs\siriusx-beta\test_resume.py::test_failure_stops_before_optimized_or_later_pairs[removal]
+FAILED outputs\siriusx-beta\test_resume.py::test_failure_stops_before_optimized_or_later_pairs[usage]
+FAILED outputs\siriusx-beta\test_resume.py::test_failure_stops_before_optimized_or_later_pairs[cache]
+FAILED outputs\siriusx-beta\test_resume.py::test_failure_stops_before_optimized_or_later_pairs[quality]
+FAILED outputs\siriusx-beta\test_resume.py::test_failure_stops_before_optimized_or_later_pairs[timeout]
+FAILED outputs\siriusx-beta\test_resume.py::test_failure_stops_before_optimized_or_later_pairs[privacy]
+FAILED outputs\siriusx-beta\test_resume.py::test_optimizer_gate_failure_never_dispatches_raw_substitute[capacity]
+FAILED outputs\siriusx-beta\test_resume.py::test_optimizer_gate_failure_never_dispatches_raw_substitute[integrity]
+FAILED outputs\siriusx-beta\test_resume.py::test_optimizer_gate_failure_never_dispatches_raw_substitute[latency]
+FAILED outputs\siriusx-beta\test_resume.py::test_optimizer_gate_failure_never_dispatches_raw_substitute[economics]
+FAILED outputs\siriusx-beta\test_resume.py::test_optimizer_gate_failure_never_dispatches_raw_substitute[optimizer_crash]
+FAILED outputs\siriusx-beta\test_resume.py::test_actual_complete_path_latency_gate_withholds_optimized_dispatch
+FAILED outputs\siriusx-beta\test_resume.py::test_optimized_provider_error_preserves_direct_and_stops_B_C
+FAILED outputs\siriusx-beta\test_resume.py::test_operator_START_and_hidden_key_required_before_any_collection
+FAILED outputs\siriusx-beta\test_resume.py::test_report_retains_failed_evidence_and_does_not_invent_live_success[pending]
+FAILED outputs\siriusx-beta\test_resume.py::test_report_retains_failed_evidence_and_does_not_invent_live_success[503]
+FAILED outputs\siriusx-beta\test_resume.py::test_report_retains_failed_evidence_and_does_not_invent_live_success[mock_complete]

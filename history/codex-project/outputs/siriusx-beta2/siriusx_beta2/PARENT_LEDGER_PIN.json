@@ -1,0 +1,7 @@
+{
+  "sha256": "dd52f278383261d90363a5370f7d1637ccde40dede4aa38dab3777e0d76bf0b9",
+  "historical_attempts": 145,
+  "historical_reserved_usd": "0.20914973",
+  "total_cap_usd": "1.00",
+  "note": "Metadata-only parent ledger; no new attempt allocation approved"
+}

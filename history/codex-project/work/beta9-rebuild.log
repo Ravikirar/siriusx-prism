@@ -1,0 +1,112 @@
+693 INFO: PyInstaller: 6.16.0, contrib hooks: 2026.7
+695 INFO: Python: 3.12.14
+824 INFO: Platform: Windows-11-10.0.26200-SP0
+824 INFO: Python environment: C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python
+835 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\gateway-deps',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\beta2-crypto-deps',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta9',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta8',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta7',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta6',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta5',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta4',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta3',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta2',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx',
+ 'C:\\Users\\Admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python312.zip',
+ 'C:\\Users\\Admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\DLLs',
+ 'C:\\Users\\Admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib',
+ 'C:\\Users\\Admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python',
+ 'C:\\Users\\Admin\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\site-packages',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta9',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\gateway-deps',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\beta2-crypto-deps',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta9',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta8',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta7',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta6',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta5',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta4',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta3',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx-beta2',
+ 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx']
+2645 INFO: Appending 'datas' from .spec
+2650 INFO: checking Analysis
+2835 INFO: Building because _input_datas changed
+2835 INFO: Looking for Python shared library...
+2835 INFO: Using Python shared library: C:\Users\Admin\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python312.dll
+2835 INFO: Running Analysis Analysis-00.toc
+2835 INFO: Target bytecode optimization level: 0
+2835 INFO: Initializing module dependency graph...
+2844 INFO: Initializing module graph hook caches...
+2909 INFO: Analyzing modules for base_library.zip ...
+7666 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+14000 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+17405 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+19026 INFO: Caching module dependency graph...
+19186 INFO: Analyzing C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta9\desktop.py
+19763 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+20403 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+21721 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+23195 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\pre_find_module_path'
+23201 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+24062 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+24383 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+26400 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\_pyinstaller_hooks_contrib\\stdhooks'
+26969 INFO: Processing standard module hook 'hook-anyio.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\_pyinstaller_hooks_contrib\\stdhooks'
+28586 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\pre_safe_import_module'
+28586 INFO: SetuptoolsInfo: initializing cached setuptools info...
+33974 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+36335 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+37593 INFO: Processing standard module hook 'hook-cryptography.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\_pyinstaller_hooks_contrib\\stdhooks'
+40906 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+42076 INFO: Processing standard module hook 'hook-pydantic.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\_pyinstaller_hooks_contrib\\stdhooks'
+45018 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\_pyinstaller_hooks_contrib\\stdhooks'
+45136 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+50556 INFO: Processing module hooks (post-graph stage)...
+52167 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\pre_safe_import_module'
+52168 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+52192 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+52239 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\pre_safe_import_module'
+52356 INFO: Processing pre-safe-import-module hook 'hook-jaraco.functools.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\pre_safe_import_module'
+52356 INFO: Setuptools: 'jaraco.functools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.functools'!
+52388 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\pre_safe_import_module'
+52388 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+52942 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+53003 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\pre_safe_import_module'
+54260 INFO: Processing pre-safe-import-module hook 'hook-jaraco.text.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\pre_safe_import_module'
+54265 INFO: Setuptools: 'jaraco.text' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.text'!
+54308 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+54313 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\pre_safe_import_module'
+54320 INFO: Processing pre-safe-import-module hook 'hook-jaraco.context.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\pre_safe_import_module'
+54320 INFO: Setuptools: 'jaraco.context' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.context'!
+57124 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\pre_safe_import_module'
+58743 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks'
+58749 INFO: Processing standard module hook 'hook-tzdata.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\_pyinstaller_hooks_contrib\\stdhooks'
+60960 INFO: Performing binary vs. data reclassification (1551 entries)
+61459 INFO: Looking for ctypes DLLs
+61549 INFO: Analyzing run-time hooks ...
+61566 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\rthooks'
+61581 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\rthooks'
+61583 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\rthooks'
+61598 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\rthooks'
+61599 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\_pyinstaller_hooks_contrib\\rthooks'
+61606 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\exe-build-deps\\PyInstaller\\hooks\\rthooks'
+61832 INFO: Creating base_library.zip...
+61967 INFO: Looking for dynamic libraries
+65534 INFO: Extra DLL search directories (AddDllDirectory): []
+65534 INFO: Extra DLL search directories (PATH): []
+67502 INFO: Warnings written to C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\beta9-pyi-build\SiriusXPrism\warn-SiriusXPrism.txt
+67823 INFO: Graph cross-reference written to C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\beta9-pyi-build\SiriusXPrism\xref-SiriusXPrism.html
+68075 INFO: checking PYZ
+68152 INFO: checking PKG
+68152 INFO: Bootloader C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\exe-build-deps\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+68152 INFO: checking EXE
+68203 INFO: checking COLLECT
+68338 INFO: Removing dir C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\releases\v0.1.0-beta.9\app\SiriusXPrism
+69618 INFO: Building COLLECT COLLECT-00.toc
+76084 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+76231 INFO: Build complete! The results are available in: C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\releases\v0.1.0-beta.9\app

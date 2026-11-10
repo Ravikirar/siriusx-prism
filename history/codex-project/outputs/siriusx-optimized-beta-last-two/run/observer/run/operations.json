@@ -1,0 +1,71 @@
+[
+  {
+    "pair": "SYN-08",
+    "route": "DIRECT",
+    "model": "gemini-3.8-flash",
+    "operation": "BILLABLE_GENERATION",
+    "request_id": "43902d03-2969-4f4e-8485-40df8b666147",
+    "reserved_usd": "0.004395",
+    "http_status": 200,
+    "body_sha256": "516c49b39a7c6dac7027bab97714d71cf5666eda71cc3f111d8fe13f44d2f991",
+    "body_bytes": 11651,
+    "attempted": true,
+    "completed": true,
+    "error": null,
+    "provider_request_id": null,
+    "usage": {
+      "promptTokenCount": 3252,
+      "cachedContentTokenCount": null,
+      "candidatesTokenCount": 27,
+      "thoughtsTokenCount": null,
+      "totalTokenCount": 3279
+    },
+    "returned_model": "gemini-3.8-flash",
+    "quality": "PASS",
+    "ttft_ms": 2528.9400001056492,
+    "latency_ms": 2611.671600025147
+  },
+  {
+    "pair": "SYN-08",
+    "route": "SIRIUSX",
+    "model": "gemini-3.8-flash",
+    "operation": "BILLABLE_GENERATION",
+    "request_id": "43902d03-2969-4f4e-8485-40df8b666147",
+    "reserved_usd": "0.004395",
+    "http_status": 200,
+    "body_sha256": "de2f20037f68725185abbffb7c75dc98aad8d91d5e16dfa3ce72342e033150d4",
+    "body_bytes": 4571,
+    "attempted": true,
+    "completed": true,
+    "error": null,
+    "optimization_ms": 156.93329996429384,
+    "provider_request_id": null,
+    "usage": {
+      "promptTokenCount": 1112,
+      "cachedContentTokenCount": null,
+      "candidatesTokenCount": 27,
+      "thoughtsTokenCount": 173,
+      "totalTokenCount": 1312
+    },
+    "returned_model": "gemini-3.8-flash",
+    "quality": "PASS",
+    "ttft_ms": 7353.289999999106,
+    "latency_ms": 7409.4330000225455
+  },
+  {
+    "pair": "SYN-09",
+    "route": "DIRECT",
+    "model": "gemini-3.8-flash",
+    "operation": "BILLABLE_GENERATION",
+    "request_id": "1e619f2e-eecc-41c2-9d0c-064857c566d9",
+    "reserved_usd": "0.004395",
+    "http_status": 503,
+    "body_sha256": "2ada50930de8b4ac0f85479fe7b36b201169c7f2f15dedf13e22c0641a965b03",
+    "body_bytes": 11651,
+    "attempted": true,
+    "completed": false,
+    "error": "PROVIDER_HTTP_ERROR",
+    "provider_request_id": null,
+    "latency_ms": 10362.905899994075
+  }
+]

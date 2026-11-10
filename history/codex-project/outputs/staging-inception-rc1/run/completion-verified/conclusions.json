@@ -1,0 +1,19 @@
+{
+  "functional_staging_gate": "PASSED",
+  "streaming_G_functional_parity": "PASSED",
+  "cache_functional_trials": "PASSED",
+  "streaming_G_classification": "UNKNOWN",
+  "economic_calibration": "BLOCKED_BY_PROVIDER_ACCOUNTING",
+  "economic_accounting": "UNVERIFIED",
+  "new_attempts": 9,
+  "cumulative_attempts": 87,
+  "cumulative_charged_or_reserved_usd": "0.03835523",
+  "rc1_changed": false,
+  "optimization_enabled": false,
+  "automatic_retries": 0,
+  "stop_reason": "NONE",
+  "diagnostic_retries": 0,
+  "maximum_attempts_per_step": 2,
+  "client_runtime": "FROZEN_IMAGE_LINUX",
+  "investigation_complete": true
+}

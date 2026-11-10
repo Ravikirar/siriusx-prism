@@ -1,0 +1,31 @@
+{
+  "description": "CONTROLLED INCEPTION STAGING ONLY. Conservative undiscounted rates checked 2026-09-27, not authoritative defaults. Prefix cache minimum/TTL undocumented; cache probability remains zero. No credentials.",
+  "providers": [
+    {
+      "pricing": {
+        "provider": "INCEPTION",
+        "model": "mercury-2.5",
+        "input_cost_per_million": "0.20",
+        "cached_input_cost_per_million": "0.02",
+        "output_cost_per_million": "0.75"
+      },
+      "capabilities": {
+        "provider": "INCEPTION",
+        "model": "mercury-2.5",
+        "supports_prompt_cache": true,
+        "supports_native_compaction": false,
+        "supports_streaming": true,
+        "supports_tools": true,
+        "supports_vision": false,
+        "context_window": 16384,
+        "cache_minimum_tokens": 0,
+        "cache_requires_exact_prefix": true
+      },
+      "route": {
+        "provider": "INCEPTION",
+        "model": "mercury-2.5",
+        "endpoint": "https://api.inceptionlabs.ai/v1/chat/completions"
+      }
+    }
+  ]
+}

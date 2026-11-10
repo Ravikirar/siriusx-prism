@@ -1,0 +1,303 @@
+Continue ONLY the SiriusX Inception staging investigation.
+
+DO NOT modify frozen RC1.
+DO NOT enable optimization.
+DO NOT enable deduplication.
+DO NOT enable semantic compression.
+DO NOT change production timeout semantics.
+DO NOT rerun the full staging corpus yet.
+
+CURRENT STATUS
+
+- F parity: PASSED
+- Non-stream parity: PASSED
+- Streaming case G: FAILED because SiriusX stream timed out after 30 seconds
+- Cache trials: unfinished
+- Economic calibration: BLOCKED BY PROVIDER ACCOUNTING
+- 79 tests passed
+- 74 attempts
+- ~$0.02885 estimated/reserved
+- RC1 unchanged
+- no automatic retries
+
+MISSION
+
+Isolate streaming case G and determine exactly where the timeout occurs.
+
+==================================================
+1. RUN ONLY CASE G
+==================================================
+
+Run:
+
+A. DIRECT streaming request to Inception
+B. IDENTICAL request through SiriusX
+
+Use:
+- same model
+- same messages
+- same stream=true setting
+- same provider parameters
+- same synthetic payload
+- same spending ledger
+
+Do not rerun successful cases.
+
+==================================================
+2. DIAGNOSTIC OBSERVATION WINDOW
+==================================================
+
+For THIS STAGING DIAGNOSTIC ONLY:
+
+allow up to 90 seconds to observe the provider stream.
+
+IMPORTANT:
+
+Do NOT change RC1 production timeout values.
+Do NOT modify frozen runtime policy.
+Do NOT increase production deadlines just to make the test pass.
+
+The 90-second limit belongs only to the external staging harness.
+
+==================================================
+3. TIMESTAMP THE ENTIRE STREAM PATH
+==================================================
+
+Capture monotonic timestamps for DIRECT:
+
+- request_start
+- request_body_sent
+- provider_headers_received
+- first_provider_byte_received
+- first_complete_SSE_event_received
+- first_content_delta_received
+- final_event_received
+- stream_completed
+- timeout/error
+
+Capture for SIRIUSX:
+
+- client_request_start
+- SiriusX_request_received
+- provider_request_sent
+- provider_headers_received
+- first_upstream_byte_received
+- first_complete_SSE_event_parsed
+- first_content_delta_parsed
+- first_client_byte_forwarded
+- final_upstream_event
+- final_client_event
+- stream_completed
+- timeout/error
+
+Calculate durations between each stage.
+
+==================================================
+4. REQUEST PARITY
+==================================================
+
+Confirm again for G:
+
+- semantic request equality
+- outbound body SHA-256
+- outbound byte length
+- exact model string
+- stream=true
+- tools/response_format if present
+- non-secret headers
+- provider endpoint
+
+Do not log raw prompt text.
+Do not log response text.
+Do not log the API key.
+
+==================================================
+5. RAW STREAM FRAMING DIAGNOSTIC
+==================================================
+
+For synthetic staging data only, capture METADATA about stream framing:
+
+- number of raw network chunks
+- byte size of each chunk
+- number of complete SSE events
+- partial-buffer lengths
+- whether event boundaries span network chunks
+- whether UTF-8 code points span chunks
+- whether [DONE] or provider-equivalent terminator is observed
+
+Do not store raw stream content in normal telemetry.
+
+A temporary isolated diagnostic artifact may contain only enough synthetic framing information to debug the parser.
+
+==================================================
+6. DETERMINE FAILURE LOCATION
+==================================================
+
+Classify G into exactly one:
+
+A. PROVIDER_FIRST_BYTE_DELAY
+B. PROVIDER_STREAM_STALL
+C. SIRIUSX_UPSTREAM_CONNECTION_DELAY
+D. SSE_BUFFERING_OR_PARSER_DELAY
+E. CLIENT_FORWARDING_DELAY
+F. STAGING_HARNESS_TIMEOUT
+G. PROVIDER_ACCOUNTING_ONLY
+H. UNKNOWN
+
+Evidence must support the classification.
+
+==================================================
+7. IMPORTANT DECISION RULES
+==================================================
+
+If DIRECT also takes >30 seconds before first useful stream data:
+    classify as provider latency behavior.
+
+If DIRECT streams promptly but SiriusX receives no upstream bytes:
+    investigate SiriusX/provider transport configuration.
+
+If SiriusX receives upstream bytes promptly but does not emit client bytes:
+    investigate SSE parsing/buffering/forwarding.
+
+If SiriusX sends client bytes promptly but the staging harness still times out:
+    investigate staging harness consumption/timeout logic.
+
+Do NOT modify RC1 until the failure is proven to be an RC1 defect.
+
+==================================================
+8. IF AN RC1 DEFECT IS FOUND
+==================================================
+
+STOP.
+
+Do not alter 0.1.0-rc.1.
+
+Prepare a minimal defect report containing:
+
+- reproduction
+- affected component
+- root cause
+- proposed fix
+- regression tests required
+
+Any actual runtime fix must become:
+
+0.1.0-rc.2
+
+Do not silently patch frozen RC1.
+
+==================================================
+9. IF G PASSES
+==================================================
+
+If direct and SiriusX streaming parity passes under investigation:
+
+rerun G enough times to establish it is not a one-off timing result.
+
+Use minimal additional live calls.
+
+Then mark:
+
+STREAMING FUNCTIONAL PARITY: PASSED
+
+Do not yet mark full staging passed.
+
+==================================================
+10. FINISH CACHE TRIALS NEXT
+==================================================
+
+Only after streaming G is resolved:
+
+run the remaining cache trials.
+
+Use repeated identical static-prefix requests.
+
+Record:
+
+- prompt_tokens
+- cached_input_tokens
+- TTFT
+- total latency
+- request order
+- route
+- provider/model
+- response status
+
+Do NOT interpret provider billing beyond what evidence supports.
+
+Because Inception token accounting is already known to vary, keep:
+
+ECONOMIC CALIBRATION: BLOCKED BY PROVIDER ACCOUNTING
+
+unless new evidence actually resolves it.
+
+==================================================
+11. KEEP FUNCTIONAL AND ECONOMIC GATES SEPARATE
+==================================================
+
+At the end report:
+
+FUNCTIONAL STAGING:
+- request parity
+- non-stream parity
+- stream parity
+- tools
+- Unicode
+- structured output
+- failure handling
+- cache functional behavior
+
+ECONOMIC CALIBRATION:
+- token accounting repeatability
+- cache accounting
+- cost-model reliability
+
+Functional staging may PASS while economic calibration remains BLOCKED.
+
+==================================================
+12. UPDATE REPORT
+==================================================
+
+Update:
+
+STAGING_REPORT_RC1.md
+
+Include:
+
+Streaming G root cause:
+Direct first-byte latency:
+SiriusX upstream first-byte latency:
+SiriusX client first-byte latency:
+Stream completion latency:
+Request body parity:
+SSE parser status:
+Cache trials status:
+Functional staging status:
+Economic calibration status:
+Budget used:
+Live attempts:
+RC1 changed: NO
+
+==================================================
+13. FINAL OUTPUT
+==================================================
+
+If functional parity, streaming, and cache-functional checks pass:
+
+print:
+
+SIRIUSX CONTEXT OPTIMIZER 0.1.0-rc.1
+FUNCTIONAL STAGING GATE: PASSED
+ECONOMIC CALIBRATION: BLOCKED BY PROVIDER ACCOUNTING
+
+If streaming still fails:
+
+print:
+
+FUNCTIONAL STAGING GATE: BLOCKED
+
+and identify exactly which stage of the stream path failed.
+
+Do NOT deploy.
+Do NOT enable optimization.
+Do NOT modify RC1.

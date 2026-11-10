@@ -1,0 +1,22 @@
+{
+  "base_version": "0.1.0-beta.7",
+  "beta7_source_unchanged": true,
+  "kind": "OWNER_INCEPTION_RESPONSE_VALIDATION_PRIVATE_BETA",
+  "provider_calls_during_release_gate": 0,
+  "report_sha256": "5e38e8977c3e8f53a2802f970e71a0cfef65b54dcf22c4c3630750b5278e9c72",
+  "source_sha256": {
+    "README.md": "99b92b088852ac3dbc103496994c95e106681866771fac74a6d382ccc84b2dc9",
+    "packaged_smoke.py": "ba7139a2dc617acf3e9a05917007835fb425090e2b16a1dfd8a82ed17b6e00ce",
+    "pyproject.toml": "6d235ad935a626e4472b2db3987fff45f459468bb84bfc482f82073dc8f8a35c",
+    "release_gate.py": "6b672b656d05d9b5d95b253342d9c7ee02bda23366a9a01893bf45380ef3ffd1",
+    "siriusx_beta8/__init__.py": "7ff402bb599c03133f30fa51a9ec5e0e6ae2af8b29091e05692c3ff2e11d3f1f",
+    "siriusx_beta8/app.py": "77553f860f444e50c575dfa23aaa29af0cfc7e5f32b4b9de25da535a672e88f2",
+    "siriusx_beta8/diagnostics.py": "ccd4268baac4f954b621a9e6a04847c0b4b22f5f1c3a82b46b52287aa040feaa",
+    "siriusx_beta8/provider.py": "cf32d2a6de0c746f7c78d50cdde2ee2c73e159a6249dfa424cc041b3fa24d0f9",
+    "siriusx_beta8/response.py": "67e2560d793fb0e0b47fc7f10519306dcb49aff19c8441ae2d0aa45d8acb1092",
+    "siriusx_beta8/service.py": "f3218438d35845a823323549d01170e08f9b7b217d7aa04aeb0462f79c240b97",
+    "tests/test_inception_response.py": "871452c83397b700d70f84a315dcc6ea6223038ffb83e48ed361b1f64ebef928"
+  },
+  "version": "0.1.0-beta.8",
+  "wheel_sha256": "fe36040c86feb3e87507a5213ae1ce075a29d40d9a131e2b478f6a8336dd47de"
+}

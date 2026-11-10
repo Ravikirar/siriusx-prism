@@ -1,0 +1,45 @@
+[
+  {
+    "pair": "SYN-02",
+    "route": "DIRECT",
+    "model": "gemini-3.8-flash",
+    "operation": "BILLABLE_GENERATION",
+    "request_id": "8a4e4a66-330d-4d66-b90a-568a53fdcc47",
+    "reserved_usd": "0.004395",
+    "http_status": 200,
+    "body_sha256": "a0f8d62f5d9eb1d0d2d2b5edb0dcb1cce96ebc78224605b942ae58a2dd34b225",
+    "body_bytes": 11681,
+    "attempted": true,
+    "completed": true,
+    "error": null,
+    "provider_request_id": null,
+    "usage": {
+      "promptTokenCount": 3247,
+      "cachedContentTokenCount": null,
+      "candidatesTokenCount": 49,
+      "thoughtsTokenCount": null,
+      "totalTokenCount": 3296
+    },
+    "returned_model": "gemini-3.8-flash",
+    "quality": "PASS",
+    "ttft_ms": 6407.730200095102,
+    "latency_ms": 6417.7257001865655
+  },
+  {
+    "pair": "SYN-02",
+    "route": "SIRIUSX",
+    "model": "gemini-3.8-flash",
+    "operation": "BILLABLE_GENERATION",
+    "request_id": "8a4e4a66-330d-4d66-b90a-568a53fdcc47",
+    "reserved_usd": "0.004395",
+    "http_status": 503,
+    "body_sha256": "add2171907fdec8f549681f6356467d365db870a4722465ba02430bcda41161e",
+    "body_bytes": 4601,
+    "attempted": true,
+    "completed": false,
+    "error": "PROVIDER_HTTP_ERROR",
+    "optimization_ms": 64.15640003979206,
+    "provider_request_id": null,
+    "latency_ms": 2309.6666999626905
+  }
+]

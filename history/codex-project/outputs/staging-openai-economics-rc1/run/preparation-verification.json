@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "frozen_source_release_inventory": true,
+    "second_provider_prepared_no_calls": true,
+    "inherited_ledger_unchanged": true,
+    "production_optimization_disabled": true,
+    "unknown_overhead_blocks_proof": true,
+    "body_whitelist_bounded": true,
+    "combined_caps_preserved": true,
+    "no_profile_runner_lock": true,
+    "no_persisted_key_pattern": true,
+    "no_raw_fixture_or_test_secret_persisted": true
+  },
+  "passed": 10,
+  "failed": 0,
+  "frozen_inventory_files": 99,
+  "external_tests_windows": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0
+  },
+  "external_tests_linux_network_disabled": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0
+  },
+  "inception_regressions_windows": {
+    "total": 106,
+    "passed": 106,
+    "failed": 0
+  },
+  "application_suite": "RETAINED_1476_PASS_VERIFICATION_SOURCE_UNCHANGED",
+  "compose_validation": "PASSED",
+  "ruff": "PASSED",
+  "powershell_launcher_parsing": "PASSED",
+  "new_real_provider_calls": 0,
+  "cumulative_attempts": 87,
+  "charged_or_reserved_usd": "0.03835523",
+  "maximum_new_reservation_usd": "0.0878592",
+  "credential_availability": "USER_CONFIRMED_UNAVAILABLE",
+  "live_economic_calibration": "PENDING_SECOND_PROVIDER_CREDENTIAL",
+  "measured_net_saving_usd": null,
+  "production_optimization_enabled": false,
+  "report_sha256": "649bfa59094730c6db70eeaaff78c8705af73d0fb2df3beed05dca58a0039d08"
+}

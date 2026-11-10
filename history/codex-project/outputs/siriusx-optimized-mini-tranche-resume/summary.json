@@ -1,0 +1,38 @@
+{
+  "stage": "STOPPED",
+  "success": false,
+  "original_503_classification": "PROVIDER_TRANSIENT_503",
+  "exact_gate": "PROVIDER_TRANSIENT_503",
+  "combined_generation_attempts": 6,
+  "combined_generation_completions": 4,
+  "maximum_generation_attempts": 7,
+  "maximum_generation_completions": 6,
+  "completed_pairs": 2,
+  "original_failed_reservation_usd": "0.004395",
+  "gross_saving_usd": "0.00329025",
+  "gross_saving_percent": "67.80525502318392581143740340",
+  "modelled_net_saving_usd": "0.00298746840008385479",
+  "modelled_net_percent": "34.36834512607253137762438884",
+  "cache_economics": "UNVERIFIED",
+  "tests_passed": 63,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "preservation_checks_passed": 260,
+  "budget": {
+    "before": {
+      "beta_dispatches": 78,
+      "beta_reserved_usd": "0.14287325",
+      "lifetime_reserved_usd": "0.35202298",
+      "cap_usd": "1.00"
+    },
+    "after": {
+      "beta_dispatches": 93,
+      "beta_reserved_usd": "0.16484825",
+      "lifetime_reserved_usd": "0.37399798",
+      "cap_usd": "1.00"
+    }
+  },
+  "rc1_changed": false,
+  "beta2_policy_changed": false,
+  "automatic_retries": 0
+}

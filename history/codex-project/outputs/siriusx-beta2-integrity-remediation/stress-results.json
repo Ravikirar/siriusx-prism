@@ -1,0 +1,79 @@
+{
+  "memory": [
+    {
+      "job": {
+        "cohort": "MAXIMUM",
+        "layout": "INTERLEAVED",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "quality": "PASS",
+      "bytes": 325000,
+      "python_peak_bytes": 4641268,
+      "python_remaining_bytes": 1929284,
+      "network_calls": 0,
+      "timing_is_qualification": false,
+      "diagnostic_memory_limit_bytes": 33554432
+    },
+    {
+      "job": {
+        "cohort": "MAXIMUM",
+        "layout": "TAIL",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "quality": "PASS",
+      "bytes": 325000,
+      "python_peak_bytes": 4634284,
+      "python_remaining_bytes": 1922859,
+      "network_calls": 0,
+      "timing_is_qualification": false,
+      "diagnostic_memory_limit_bytes": 33554432
+    },
+    {
+      "job": {
+        "cohort": "MAXIMUM",
+        "layout": "REVERSED",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "quality": "PASS",
+      "bytes": 325000,
+      "python_peak_bytes": 4634438,
+      "python_remaining_bytes": 1923013,
+      "network_calls": 0,
+      "timing_is_qualification": false,
+      "diagnostic_memory_limit_bytes": 33554432
+    },
+    {
+      "job": {
+        "cohort": "MAXIMUM",
+        "layout": "REPETITIVE",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "quality": "PASS",
+      "bytes": 325000,
+      "python_peak_bytes": 3559933,
+      "python_remaining_bytes": 844444,
+      "network_calls": 0,
+      "timing_is_qualification": false,
+      "diagnostic_memory_limit_bytes": 33554432
+    },
+    {
+      "job": {
+        "cohort": "MAXIMUM",
+        "layout": "UNICODE",
+        "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "quality": "PASS",
+      "bytes": 325000,
+      "python_peak_bytes": 4830004,
+      "python_remaining_bytes": 2127891,
+      "network_calls": 0,
+      "timing_is_qualification": false,
+      "diagnostic_memory_limit_bytes": 33554432
+    }
+  ],
+  "malformed_refused": 500,
+  "network_calls": 0,
+  "live_calls": 0,
+  "process_isolation_unchanged": true,
+  "rss_limit_not_inferred_from_tracemalloc": true
+}

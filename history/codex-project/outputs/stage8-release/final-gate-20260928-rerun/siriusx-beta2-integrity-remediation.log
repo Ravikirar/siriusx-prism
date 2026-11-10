@@ -1,0 +1,27 @@
+........................................................................ [ 80%]
+...............F.                                                        [100%]
+================================== FAILURES ===================================
+____________ test_spawn_import_does_not_load_gateway_or_benchmark _____________
+
+    def test_spawn_import_does_not_load_gateway_or_benchmark():
+        code = (
+            'import runpy, sys, socket; '
+            'socket.socket.connect=lambda *a, **k: (_ for _ in ()).throw(AssertionError("NETWORK_FORBIDDEN")); '
+            'socket.create_connection=socket.socket.connect; '
+            'runpy.run_path(sys.argv[1], run_name="__mp_main__"); '
+            'assert "integrity_worker" in sys.modules; '
+            'assert "siriusx_beta2.app" not in sys.modules; '
+            'assert not any(n.startswith(("httpx", "fastapi", "cryptography")) '
+            'for n in sys.modules), "SPAWN_ENTRY_LOADED_PARENT"'
+        )
+        result = subprocess.run([sys.executable, '-c', code, str(ENTRY)],
+                                capture_output=True, timeout=10)
+>       assert result.returncode == 0, 'SPAWN_ENTRY_IMPORT_FAILED'
+E       AssertionError: SPAWN_ENTRY_IMPORT_FAILED
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\w...from probe_common import Job, Timings, fixture, contract\r\nModuleNotFoundError: No module named \'probe_common\'\r\n').returncode
+
+tests\test_spawn_entry.py:22: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_spawn_entry.py::test_spawn_import_does_not_load_gateway_or_benchmark
+1 failed, 88 passed in 69.87s (0:01:09)

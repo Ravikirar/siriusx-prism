@@ -1,0 +1,59 @@
+{
+  "kind": "EXPLICIT_G_STREAM_PATH_INVESTIGATION",
+  "plan": [
+    {
+      "case": "G",
+      "route": "DIRECT",
+      "repetition": 0
+    },
+    {
+      "case": "G",
+      "route": "SIRIUSX",
+      "repetition": 0
+    },
+    {
+      "case": "G",
+      "route": "DIRECT",
+      "repetition": 1
+    },
+    {
+      "case": "G",
+      "route": "SIRIUSX",
+      "repetition": 1
+    },
+    {
+      "case": "K",
+      "route": "DIRECT",
+      "repetition": 0
+    },
+    {
+      "case": "K",
+      "route": "DIRECT",
+      "repetition": 1
+    },
+    {
+      "case": "K",
+      "route": "DIRECT",
+      "repetition": 2
+    },
+    {
+      "case": "L",
+      "route": "SIRIUSX",
+      "repetition": 0
+    },
+    {
+      "case": "L",
+      "route": "SIRIUSX",
+      "repetition": 1
+    },
+    {
+      "case": "L",
+      "route": "SIRIUSX",
+      "repetition": 2
+    }
+  ],
+  "trial": "27191062-4e80-495b-9f11-e88e5fd1260f",
+  "initial_attempts": 74,
+  "initial_charged_or_reserved_usd": "0.02884835",
+  "maximum_new_reserved_usd": "0.0337280"
+}

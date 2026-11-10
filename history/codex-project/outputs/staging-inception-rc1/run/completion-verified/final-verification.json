@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "same_exact_frozen_image": true,
+    "normal_gateway_restored": true,
+    "frozen_source_release_inventory": true,
+    "normal_gateway_ready": true,
+    "normal_gateway_version": true,
+    "temporary_observer_endpoint_removed": true,
+    "metadata_dashboard_ready": true,
+    "functional_and_economic_status_separated": true,
+    "no_optimizer_saving_claimed": true,
+    "no_persisted_key_matches": true,
+    "no_persisted_raw_reply_matches": true,
+    "no_live_runner_lock": true,
+    "ledger_retained": true
+  },
+  "passed": 13,
+  "failed": 0,
+  "external_tests_windows": {
+    "total": 106,
+    "passed": 106,
+    "failed": 0
+  },
+  "external_tests_linux": {
+    "total": 106,
+    "passed": 106,
+    "failed": 0
+  },
+  "application_tests_windows": {
+    "total": 1476,
+    "passed": 1476,
+    "failed_remaining": 0,
+    "restricted_suite_passed": 1475,
+    "restricted_process_inspection_failure": 1,
+    "host_process_inspection_rerun_passed": 1,
+    "note": "Windows CIM access was denied in the restricted run. The unchanged failing security test passed with host read access."
+  },
+  "attempts": 87,
+  "charged_or_reserved_usd": "0.03835523",
+  "functional_staging": "PASSED",
+  "economic_calibration": "BLOCKED_BY_PROVIDER_ACCOUNTING",
+  "optimization_enabled": false,
+  "real_provider_calls": 0,
+  "report_sha256": "18d0681de5b20299f8f7f45fb9405ddced905a182f967738b054420b36664b73"
+}

@@ -1,0 +1,26 @@
+param([switch]$EconomicProof)
+$ErrorActionPreference = 'Stop'
+$taskRoot = $PSScriptRoot
+$taskWorkspace = Split-Path (Split-Path $taskRoot -Parent) -Parent
+$taskPython = Join-Path $taskWorkspace 'work\rc1-final-wheel\Scripts\python.exe'
+$taskEntry = if ($EconomicProof) { 'gemini_proof.py' } else { 'gemini_calibration.py' }
+& $taskPython -B (Join-Path $taskRoot $taskEntry) --prepare
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$taskLinuxRoot = '/mnt/' + $taskRoot.Substring(0,1).ToLowerInvariant() + $taskRoot.Substring(2).Replace('\','/')
+$taskReady = $false
+try { $taskReady = (Invoke-RestMethod 'http://127.0.0.1:8187/health/ready' -TimeoutSec 2).status -eq 'ready' } catch {}
+if (-not $taskReady) {
+    Start-Process wsl.exe -ArgumentList ('-u root -- /usr/bin/python3 "' + $taskLinuxRoot + '/keep-services-alive.py"') -WindowStyle Hidden
+    $taskDeadline = (Get-Date).AddSeconds(30)
+    do {
+        Start-Sleep -Milliseconds 250
+        try { $taskReady = (Invoke-RestMethod 'http://127.0.0.1:8187/health/ready' -TimeoutSec 2).status -eq 'ready' } catch {}
+    } until ($taskReady -or (Get-Date) -ge $taskDeadline)
+    if (-not $taskReady) { throw 'GEMINI_STAGING_GATEWAY_NOT_READY' }
+}
+Write-Host 'Gemini native usage diagnostic. $1 cap. No retries. Frozen RC1 unchanged.'
+Write-Host 'No provider requests until you enter the key at the hidden local prompt.'
+if (-not $EconomicProof) { Write-Host '11 generations, each preceded by countTokens. NO_OP only. Optimization remains disabled.' }
+$taskLinuxWorkspace = '/mnt/' + $taskWorkspace.Substring(0,1).ToLowerInvariant() + $taskWorkspace.Substring(2).Replace('\','/')
+& wsl.exe -u root -- docker run --rm -it --network host --read-only --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges --tmpfs '/tmp:rw,noexec,nosuid,size=32m,mode=1777' --memory 512m --cpus 1 --pids-limit 64 --log-driver none -v "${taskLinuxWorkspace}:/workspace:ro" -v "${taskLinuxRoot}:/workspace/outputs/staging-gemini-economics-rc1:rw" -v "${taskLinuxWorkspace}/outputs/staging-openai-economics-rc1:/workspace/outputs/staging-openai-economics-rc1:rw" -v "${taskLinuxWorkspace}/outputs/staging-inception-rc1:/workspace/outputs/staging-inception-rc1:rw" -v "${taskLinuxWorkspace}/outputs/staging-rc1:/workspace/outputs/staging-rc1:rw" -w /workspace sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe python -B "outputs/staging-gemini-economics-rc1/$taskEntry"
+exit $LASTEXITCODE

@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-27",
+  "user_authorized_overall_provider_http_attempt_limit": 145,
+  "retained_total_spend_cap_usd": "1.00",
+  "retained_per_request_cap_usd": "0.02",
+  "scope": "NINE_SYNTHETIC_DEDUPLICATE_PAIRS_EACH_WITH_TWO_COUNT_PREFLIGHTS",
+  "prior_attempt_limit": 113,
+  "prior_cumulative_attempts": 109,
+  "prior_charged_or_reserved_usd": "0.05660973",
+  "automatic_retries": false
+}

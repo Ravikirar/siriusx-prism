@@ -1,0 +1,19 @@
+{
+  "date": "2026-09-27",
+  "attempt_limit": 145,
+  "spending_cap_usd": "1.00",
+  "per_request_cap_usd": "0.02",
+  "cumulative_attempts": 145,
+  "charged_or_reserved_usd": "0.20914973",
+  "automatic_retries": 0,
+  "source_ledgers": [
+    "staging-inception-rc1/run/spend-ledger.json",
+    "staging-gemini-economics-rc1/run/ledger.json",
+    "staging-gemini-dedup-rc1/run/ledger.json"
+  ],
+  "new_live_calls_remaining_under_current_attempt_limit": 0,
+  "inception_accounting": "BLOCKED_BY_PROVIDER_ACCOUNTING",
+  "gemini_input_accounting": "PASSED",
+  "cache_economics": "UNVERIFIED",
+  "account_billing_reconciliation": "UNVERIFIED"
+}

@@ -1,0 +1,22 @@
+{
+  "base_version": "0.1.0-beta.5",
+  "beta5_source_unchanged": true,
+  "kind": "INCEPTION_OWNER_ROUTE_LOCAL_PRIVATE_BETA",
+  "provider_calls_during_release_gate": 0,
+  "source_sha256": {
+    "README.md": "e51af09c6d60217e2cc12384fe2583cda5e4549d73643fc759f511ca9295ae23",
+    "packaged_smoke.py": "63b2818af03db899c64f82a71bd34364a6c2d39cfd396a5ea59f2513624c90fe",
+    "pyproject.toml": "631354ca9407c4bcd6140b6a8c6b92e778709adeaa3bbe5ec933ed0f1a4bb56e",
+    "release_gate.py": "bd4921fa3a70e0a110bfa299c830c2ceffb9627a18047cb25b6cce5ebeb27a7b",
+    "siriusx_beta6/__init__.py": "6150af2a8052588778b488c33702327ac444ee8bd09afc1a74825e5600efdc6a",
+    "siriusx_beta6/adapter.py": "887a8f40580be8fa54bc18ad30d60ee7b6d73ed1220fd0c52074a2bfe1ce6c61",
+    "siriusx_beta6/app.py": "0097f9069f13f5eed85b1a80115d12b105db5781cf3ed3ee7c4e212144dec1fd",
+    "siriusx_beta6/ledger.py": "75c50672f0fbca56c7436d762f6ee155ca575fcc0339417f3fc2337b89d2579f",
+    "siriusx_beta6/provider.py": "d4c6e6392b54088abbef9ca65dab910e5b15547b4760af2e1df500b9063de411",
+    "siriusx_beta6/service.py": "cef7b6072d21c5dcf74d5a96ead69ba90605288a1912cf5525c5a17d0cab2dcf",
+    "siriusx_beta6/telemetry.py": "ac62a3937d198ad34888a16d1382500e8698d8cfa198d9c904b18a3c3b443a3e",
+    "tests/test_inception_owner.py": "bb4299cdd0f16ce5579db219c25be0421922352b2f15673a39205f07c8150256"
+  },
+  "version": "0.1.0-beta.6",
+  "wheel_sha256": "bbbcb849206298c237438c4e77d034b41e2e8d2b25c680bbef3298f313e4ae95"
+}

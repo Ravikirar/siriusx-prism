@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/var/tmp/siriusx-rc1/trivy/trivy",
+    "image",
+    "--format",
+    "cyclonedx",
+    "--output",
+    "/mnt/c/Users/Admin/Documents/Codex/2026-09-26/https-chatgpt-com-share-6ab730e7-0e6c/work/security-closure/candidate-sbom.cdx.json",
+    "siriusx-optimizer:rc1-security-candidate"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "2026-09-26T15:18:36Z\tINFO\t\"--format cyclonedx\" disables security scanning. Specify \"--scanners vuln\" explicitly if you want to include vulnerabilities in the \"cyclonedx\" report.\n2026-09-26T15:18:36Z\tINFO\tDetected OS\tfamily=\"debian\" version=\"12.15\"\n2026-09-26T15:18:36Z\tINFO\tNumber of language-specific files\tnum=1\n"
+}

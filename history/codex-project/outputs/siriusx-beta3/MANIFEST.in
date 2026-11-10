@@ -1,0 +1,3 @@
+recursive-include siriusx_beta3/dashboard *.html *.css *.mjs
+recursive-exclude tests *
+recursive-exclude .pytest-tmp *

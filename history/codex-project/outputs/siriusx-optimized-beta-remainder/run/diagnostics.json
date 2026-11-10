@@ -1,0 +1,22 @@
+[
+  {
+    "failure_classification": "PROVIDER_UNAVAILABLE",
+    "failure_stage": "RESPONSE_HEADERS",
+    "exception_type": "HTTPStatus",
+    "exception_message": "HTTP 503",
+    "elapsed_ms": 3434.1872001532465,
+    "os_socket_error_code": null,
+    "http_status": 503,
+    "provider_request_id": null
+  },
+  {
+    "failure_classification": "PROVIDER_UNAVAILABLE",
+    "failure_stage": "RESPONSE_HEADERS",
+    "exception_type": "HTTPStatus",
+    "exception_message": "HTTP 503",
+    "elapsed_ms": 1893.9476001542062,
+    "os_socket_error_code": null,
+    "http_status": 503,
+    "provider_request_id": null
+  }
+]

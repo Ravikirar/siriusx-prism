@@ -1,0 +1,391 @@
+Continue SiriusX Prism private beta work.
+
+DO NOT run additional live beta traffic yet.
+DO NOT approve requests 26–100.
+DO NOT modify frozen RC1.
+DO NOT weaken the cache-accounting safety policy.
+DO NOT increase spend or latency thresholds just to make the beta pass.
+
+CURRENT RESULT
+
+SIRIUSX PRISM 0.1.0-beta.1
+
+PRIVATE BETA TRANCHE 1: PASSED
+OPERATIONAL BETA: PASSED
+OPTIMIZATION BETA: BLOCKED BY CACHE-ACCOUNTING POLICY
+
+Observed:
+- 20 requests attempted
+- 13 successful NO_OP
+- 7 safely blocked
+- 0 optimized
+- 0 privacy incidents
+- 0 quality incidents
+- 0 tool-integrity incidents
+- 0 secret incidents
+- hourly spend cap triggered correctly
+- $0.09654 reserved this tranche
+- $0.30569 lifetime
+- P95 added overhead = 2.38 seconds
+- configured optimization overhead limit = 500 ms
+- provider gross saving = $0
+- completed-request modelled net = -$0.04842
+- rollback/shutdown passed
+- RC1 unchanged
+
+MISSION
+
+Resolve the two blockers:
+
+A. high NO_OP/gateway latency overhead
+B. cache uncertainty preventing deterministic deduplication eligibility
+
+Do this OFFLINE where possible.
+
+Do not make live provider calls until a new pre-flight report is ready.
+
+==================================================
+1. DECOMPOSE THE 2.38 SECOND OVERHEAD
+==================================================
+
+Do not assume this is optimizer latency.
+
+For each Tranche 1 successful request, reconstruct the timing chain from existing metadata where possible:
+
+- client -> SiriusX arrival
+- authentication
+- request parsing
+- analyzer
+- token counting
+- cache classification
+- planner
+- economic estimator
+- quality/policy prechecks
+- provider request dispatch
+- provider headers
+- provider first byte
+- provider completion
+- SiriusX post-processing
+- telemetry
+- client response completion
+
+Calculate separately:
+
+SIRIUSX_PRE_PROVIDER_OVERHEAD
+PROVIDER_UPSTREAM_LATENCY
+SIRIUSX_POST_PROVIDER_OVERHEAD
+TOTAL_GATEWAY_ADDED_OVERHEAD
+
+Also distinguish:
+
+TTFT overhead
+total-completion overhead
+
+Do NOT count ordinary provider latency itself as SiriusX overhead.
+
+==================================================
+2. VERIFY THE METRIC DEFINITION
+==================================================
+
+Compare how DIRECT and SIRIUSX latency were measured.
+
+Confirm both clocks use:
+- monotonic timers
+- same start boundary
+- same end boundary
+- same streaming semantics
+
+Check whether the 2.38-second P95 is caused by:
+- provider variability
+- sequential baseline/gateway calls
+- DNS/TLS connection establishment
+- fresh HTTP clients
+- worker startup
+- tokenization
+- telemetry
+- authentication
+- dashboard instrumentation
+- incorrect subtraction
+- actual SiriusX processing
+
+If the metric is wrong:
+fix the beta measurement harness only.
+
+If SiriusX genuinely adds >500 ms:
+identify the responsible stage.
+
+==================================================
+3. NO_OP FAST-PATH AUDIT
+==================================================
+
+A request that is ultimately NO_OP should not pay unnecessary expensive work.
+
+Audit whether NO_OP requests perform:
+
+- redundant tokenization
+- repeated serialization
+- repeated provider capability lookup
+- evaluator work that is irrelevant before transformation
+- isolated-plugin startup
+- unnecessary process IPC
+- blocking telemetry writes
+- repeated pricing parsing
+- repeated schema validation
+- duplicate scans after strategy is already ineligible
+
+Do NOT bypass:
+- privacy gate
+- route policy
+- required authentication
+- spend control
+- required planner decision
+
+But avoid unnecessary optimization work after NO_OP is certain.
+
+Do not change implementation yet unless a genuine defect/performance bug is proven.
+
+==================================================
+4. OFFLINE LATENCY BENCHMARK
+==================================================
+
+Using mock provider responses, benchmark at least:
+
+100 small NO_OP requests
+100 medium NO_OP requests
+100 large NO_OP requests
+
+Measure:
+
+median
+P90
+P95
+P99
+
+for SiriusX-only processing.
+
+Exclude provider/network latency.
+
+Report:
+
+auth
+analysis
+planner
+telemetry
+total local overhead
+
+This becomes the authoritative gateway overhead baseline.
+
+==================================================
+5. CACHE POLICY — DO NOT WEAKEN IT
+==================================================
+
+Current rule:
+
+UNKNOWN CACHE IMPACT
+=> DEDUPLICATION INELIGIBLE
+
+KEEP THIS RULE.
+
+Instead identify cases where cache impact can be classified as:
+
+NOT_APPLICABLE
+
+or demonstrably:
+
+CACHE_INELIGIBLE
+
+using evidence already available.
+
+Do not simply convert UNKNOWN into NOT_APPLICABLE.
+
+==================================================
+6. DEFINE PROVABLY CACHE-INELIGIBLE BETA COHORT
+==================================================
+
+Create a separate synthetic/private-beta cohort designed so provider-cache benefit cannot reasonably be destroyed.
+
+Use only methods supported by provider behavior and the existing policy.
+
+Potential qualifying evidence may include:
+
+- provider-supported explicit cache disable, if available
+- request structure known not to satisfy cache requirements
+- no reusable stable prefix
+- unique synthetic request content such that reuse is structurally absent
+- request below provider cache eligibility threshold, if documented
+- another deterministic capability signal already supported by SiriusX
+
+Do NOT rely on guesswork.
+
+For qualifying requests set:
+
+cache_impact = NOT_APPLICABLE
+
+only when evidence proves that classification.
+
+Otherwise leave:
+
+cache_impact = UNKNOWN
+
+and NO_OP.
+
+==================================================
+7. DO NOT USE RANDOM NONCES AS A FAKE FIX
+==================================================
+
+A nonce may be useful in synthetic calibration to prevent repeat reuse,
+but do not treat arbitrary nonce insertion as proof that all real beta traffic is cache-ineligible.
+
+Document exactly what evidence makes a request eligible.
+
+==================================================
+8. DEDUPLICATION PRE-FLIGHT
+==================================================
+
+Using the cache-ineligible synthetic cohort OFFLINE, verify that requests with:
+
+10%
+20%
+30%
+40%
+
+exact duplicate density become eligible when all other gates pass.
+
+Confirm:
+
+- deterministic duplicate detection
+- protected fields retained
+- tool integrity
+- numeric integrity
+- negation integrity
+- economic calculation
+- post-transform re-pricing
+- latency limit
+- quality PASS
+
+No live provider calls yet.
+
+==================================================
+9. ECONOMIC POLICY CHECK
+==================================================
+
+The completed-request modelled net value was negative during Tranche 1.
+
+Determine why.
+
+Separate:
+
+NO_OP gateway operational cost
+from
+optimization execution cost.
+
+A NO_OP request cannot produce provider savings, so do not interpret its negative modeled net result as evidence that deduplication is uneconomic.
+
+For an eligible dedupe request calculate:
+
+provider gross saving
+- dedupe execution cost
+- configured latency penalty
+= modeled net saving
+
+Use the previously verified Gemini dedupe economics as the reference.
+
+==================================================
+10. 500 MS LIMIT
+==================================================
+
+DO NOT raise the 500 ms limit yet.
+
+First determine whether actual local optimizer overhead exceeds it.
+
+If local P95 processing is already <500 ms but live paired measurements show >500 ms because of provider noise:
+
+fix/report the measurement methodology.
+
+If genuine SiriusX local overhead exceeds 500 ms:
+
+optimize the responsible implementation in a new beta version.
+
+Any runtime code change must become:
+
+0.1.0-beta.2
+
+Frozen RC1 stays unchanged.
+
+==================================================
+11. SPENDING
+==================================================
+
+Do not make live Gemini requests during this remediation.
+
+The next live tranche should not begin until:
+
+- latency measurement is understood
+- local P95 overhead is known
+- at least one policy-valid cache-ineligible cohort exists
+  OR cache uncertainty is explicitly documented as still blocking optimization
+
+Do not increase hourly spend limits yet.
+
+==================================================
+12. REQUIRED OUTPUT
+==================================================
+
+Create:
+
+PRIVATE_BETA_REMEDIATION_REPORT.md
+
+Report:
+
+Tranche 1 P95 measured overhead:
+True SiriusX local P95 overhead:
+True SiriusX TTFT overhead:
+Provider variance contribution:
+Metric bug found: YES/NO
+
+NO_OP unnecessary work found:
+Performance changes required:
+
+Cache UNKNOWN count:
+Provably CACHE_INELIGIBLE cases:
+Cache NOT_APPLICABLE cases:
+
+Offline dedupe eligibility:
+10% duplicates:
+20% duplicates:
+30% duplicates:
+40% duplicates:
+
+Expected provider gross saving:
+Expected execution cost:
+Expected latency penalty:
+Expected modeled net saving:
+
+RC1 changed: NO
+beta.2 required: YES/NO
+
+==================================================
+13. NEXT GATE
+==================================================
+
+If the latency issue is understood and a safe optimization cohort exists, print:
+
+PRIVATE BETA TRANCHE 2 PRE-FLIGHT: READY
+
+Then STOP.
+
+Do not make any live calls.
+
+If cache uncertainty still prevents all real dedupe eligibility:
+
+print:
+
+OPTIMIZATION BETA: STILL BLOCKED BY CACHE ACCOUNTING
+
+If genuine >500 ms SiriusX overhead remains:
+
+print:
+
+OPTIMIZATION BETA: BLOCKED BY LATENCY
+
+Do not approve requests 26–100 automatically.

@@ -1,0 +1,6 @@
+{
+  "provider": "OPENAI",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "attempts": 1,
+  "charged_or_reserved_usd": "0.0067584"
+}

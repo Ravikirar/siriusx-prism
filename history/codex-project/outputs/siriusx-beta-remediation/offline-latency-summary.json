@@ -1,0 +1,378 @@
+{
+  "SMALL": {
+    "local_total_ms": {
+      "samples": 100,
+      "median_ms": 625.4791000392288,
+      "p90_ms": 700.3485999302939,
+      "p95_ms": 723.7530001439154,
+      "p99_ms": 829.4658999657258
+    },
+    "asgi_client_completion_ms": {
+      "samples": 100,
+      "median_ms": 626.4646999770775,
+      "p90_ms": 701.6751000192016,
+      "p95_ms": 724.906700081192,
+      "p99_ms": 831.0394000727683
+    },
+    "siriusx_pre_provider_ms": {
+      "samples": 100,
+      "median_ms": 567.1845000470057,
+      "p90_ms": 640.5323001090437,
+      "p95_ms": 668.9408000092953,
+      "p99_ms": 767.1964999753982
+    },
+    "siriusx_post_provider_ms": {
+      "samples": 100,
+      "median_ms": 58.03130008280277,
+      "p90_ms": 61.9629001012072,
+      "p95_ms": 63.00860003102571,
+      "p99_ms": 68.98370000999421
+    },
+    "local_ttft_ms": {
+      "samples": 100,
+      "median_ms": 625.478700036183,
+      "p90_ms": 700.3471999196336,
+      "p95_ms": 723.7525001401082,
+      "p99_ms": 829.4647999573499
+    },
+    "auth_ms": {
+      "samples": 100,
+      "median_ms": 318.6901,
+      "p90_ms": 385.7896,
+      "p95_ms": 394.9937,
+      "p99_ms": 406.0479
+    },
+    "analysis_ms": {
+      "samples": 100,
+      "median_ms": 5.621900000000002,
+      "p90_ms": 9.021700000000003,
+      "p95_ms": 12.172899999999998,
+      "p99_ms": 15.200700000000001
+    },
+    "planner_ms": {
+      "samples": 100,
+      "median_ms": 3.2354,
+      "p90_ms": 5.2142,
+      "p95_ms": 6.704,
+      "p99_ms": 9.843
+    },
+    "telemetry_ms": {
+      "samples": 100,
+      "median_ms": 1.6244,
+      "p90_ms": 2.5954,
+      "p95_ms": 2.8229,
+      "p99_ms": 3.2184
+    },
+    "worker_wall_ms": {
+      "samples": 100,
+      "median_ms": 50.1212,
+      "p90_ms": 77.0262,
+      "p95_ms": 95.056,
+      "p99_ms": 136.8832
+    },
+    "worker_internal_ms": {
+      "samples": 100,
+      "median_ms": 38.2354,
+      "p90_ms": 56.2616,
+      "p95_ms": 75.7279,
+      "p99_ms": 93.9108
+    },
+    "worker_startup_ipc_scheduler_residual_ms": {
+      "samples": 100,
+      "median_ms": 11.4722,
+      "p90_ms": 16.382499999999993,
+      "p95_ms": 18.676900000000003,
+      "p99_ms": 45.5014
+    }
+  },
+  "MEDIUM": {
+    "local_total_ms": {
+      "samples": 100,
+      "median_ms": 680.4309000726789,
+      "p90_ms": 760.5729999486357,
+      "p95_ms": 811.5236999001354,
+      "p99_ms": 856.0395000968128
+    },
+    "asgi_client_completion_ms": {
+      "samples": 100,
+      "median_ms": 682.7374999411404,
+      "p90_ms": 762.4926000135019,
+      "p95_ms": 813.3295000297949,
+      "p99_ms": 857.6726000756025
+    },
+    "siriusx_pre_provider_ms": {
+      "samples": 100,
+      "median_ms": 620.5467999679968,
+      "p90_ms": 704.6440000412986,
+      "p95_ms": 754.864199901931,
+      "p99_ms": 796.6743999859318
+    },
+    "siriusx_post_provider_ms": {
+      "samples": 100,
+      "median_ms": 58.374300017021596,
+      "p90_ms": 64.5864000543952,
+      "p95_ms": 67.91660003364086,
+      "p99_ms": 69.3948999978602
+    },
+    "local_ttft_ms": {
+      "samples": 100,
+      "median_ms": 680.4231000132859,
+      "p90_ms": 760.5601999675855,
+      "p95_ms": 811.4992998307571,
+      "p99_ms": 856.0385000891984
+    },
+    "auth_ms": {
+      "samples": 100,
+      "median_ms": 326.5423,
+      "p90_ms": 385.4208,
+      "p95_ms": 406.8801,
+      "p99_ms": 427.5015
+    },
+    "analysis_ms": {
+      "samples": 100,
+      "median_ms": 14.352499999999965,
+      "p90_ms": 27.437400000000014,
+      "p95_ms": 29.961699999999986,
+      "p99_ms": 36.218899999999984
+    },
+    "planner_ms": {
+      "samples": 100,
+      "median_ms": 2.9688,
+      "p90_ms": 6.0769,
+      "p95_ms": 6.4502,
+      "p99_ms": 7.274
+    },
+    "telemetry_ms": {
+      "samples": 100,
+      "median_ms": 1.7768,
+      "p90_ms": 2.5123,
+      "p95_ms": 2.6278,
+      "p99_ms": 2.7639
+    },
+    "worker_wall_ms": {
+      "samples": 100,
+      "median_ms": 107.5889,
+      "p90_ms": 153.278,
+      "p95_ms": 184.3808,
+      "p99_ms": 244.2256
+    },
+    "worker_internal_ms": {
+      "samples": 100,
+      "median_ms": 94.52949999999996,
+      "p90_ms": 136.70349999999996,
+      "p95_ms": 153.33649999999994,
+      "p99_ms": 208.86469999999997
+    },
+    "worker_startup_ipc_scheduler_residual_ms": {
+      "samples": 100,
+      "median_ms": 12.204699999999974,
+      "p90_ms": 16.799000000000035,
+      "p95_ms": 18.31990000000002,
+      "p99_ms": 31.816399999999973
+    }
+  },
+  "LARGE": {
+    "local_total_ms": {
+      "samples": 100,
+      "median_ms": 828.9475998608395,
+      "p90_ms": 957.6789999846369,
+      "p95_ms": 998.8968998659402,
+      "p99_ms": 1101.4429001370445
+    },
+    "asgi_client_completion_ms": {
+      "samples": 100,
+      "median_ms": 830.5637999437749,
+      "p90_ms": 959.0129000134766,
+      "p95_ms": 1000.822399975732,
+      "p99_ms": 1103.590700076893
+    },
+    "siriusx_pre_provider_ms": {
+      "samples": 100,
+      "median_ms": 769.7872000280768,
+      "p90_ms": 896.6095000505447,
+      "p95_ms": 940.4416000470519,
+      "p99_ms": 1040.5873000854626
+    },
+    "siriusx_post_provider_ms": {
+      "samples": 100,
+      "median_ms": 58.5137999150902,
+      "p90_ms": 63.90289997216314,
+      "p95_ms": 67.59640004020184,
+      "p99_ms": 69.65800002217293
+    },
+    "local_ttft_ms": {
+      "samples": 100,
+      "median_ms": 828.9470998570323,
+      "p90_ms": 957.6782000949606,
+      "p95_ms": 998.8962998613715,
+      "p99_ms": 1101.4348001917824
+    },
+    "auth_ms": {
+      "samples": 100,
+      "median_ms": 312.1877,
+      "p90_ms": 375.2046,
+      "p95_ms": 398.8645,
+      "p99_ms": 524.4341
+    },
+    "analysis_ms": {
+      "samples": 100,
+      "median_ms": 38.68100000000004,
+      "p90_ms": 60.153499999999866,
+      "p95_ms": 62.84779999999959,
+      "p99_ms": 72.06749999999981
+    },
+    "planner_ms": {
+      "samples": 100,
+      "median_ms": 3.5737,
+      "p90_ms": 7.1876,
+      "p95_ms": 9.0044,
+      "p99_ms": 10.5774
+    },
+    "telemetry_ms": {
+      "samples": 100,
+      "median_ms": 1.8155,
+      "p90_ms": 2.439,
+      "p95_ms": 2.5349,
+      "p99_ms": 2.8368
+    },
+    "worker_wall_ms": {
+      "samples": 100,
+      "median_ms": 253.8321,
+      "p90_ms": 338.5807,
+      "p95_ms": 374.4932,
+      "p99_ms": 399.5337
+    },
+    "worker_internal_ms": {
+      "samples": 100,
+      "median_ms": 234.91470000000024,
+      "p90_ms": 317.22089999999946,
+      "p95_ms": 354.72789999999947,
+      "p99_ms": 374.8190000000002
+    },
+    "worker_startup_ipc_scheduler_residual_ms": {
+      "samples": 100,
+      "median_ms": 15.342499999999973,
+      "p90_ms": 18.91940000000011,
+      "p95_ms": 19.97489999999999,
+      "p99_ms": 28.061200000000497
+    }
+  },
+  "all": {
+    "local_total_ms": {
+      "samples": 300,
+      "median_ms": 700.9747999254614,
+      "p90_ms": 868.77779988572,
+      "p95_ms": 934.6388000994921,
+      "p99_ms": 1101.4429001370445
+    },
+    "asgi_client_completion_ms": {
+      "samples": 300,
+      "median_ms": 702.667300007306,
+      "p90_ms": 870.8136000204831,
+      "p95_ms": 936.4703000755981,
+      "p99_ms": 1103.590700076893
+    },
+    "siriusx_pre_provider_ms": {
+      "samples": 300,
+      "median_ms": 643.4627999551594,
+      "p90_ms": 812.9492000443861,
+      "p95_ms": 878.7681999383494,
+      "p99_ms": 1040.5873000854626
+    },
+    "siriusx_post_provider_ms": {
+      "samples": 300,
+      "median_ms": 58.30070003867149,
+      "p90_ms": 63.34330001845956,
+      "p95_ms": 66.4321999065578,
+      "p99_ms": 69.44790005218238
+    },
+    "local_ttft_ms": {
+      "samples": 300,
+      "median_ms": 700.9744999231771,
+      "p90_ms": 868.7699999427423,
+      "p95_ms": 934.6304000355303,
+      "p99_ms": 1101.4348001917824
+    },
+    "auth_ms": {
+      "samples": 300,
+      "median_ms": 319.9185,
+      "p90_ms": 385.1442,
+      "p95_ms": 399.3501,
+      "p99_ms": 478.6161
+    },
+    "analysis_ms": {
+      "samples": 300,
+      "median_ms": 14.490499999999958,
+      "p90_ms": 50.88949999999946,
+      "p95_ms": 56.75879999999971,
+      "p99_ms": 65.40379999999945
+    },
+    "planner_ms": {
+      "samples": 300,
+      "median_ms": 3.2763,
+      "p90_ms": 6.4523,
+      "p95_ms": 7.1876,
+      "p99_ms": 10.0719
+    },
+    "telemetry_ms": {
+      "samples": 300,
+      "median_ms": 1.765,
+      "p90_ms": 2.5123,
+      "p95_ms": 2.6898,
+      "p99_ms": 3.0463
+    },
+    "worker_wall_ms": {
+      "samples": 300,
+      "median_ms": 109.8964,
+      "p90_ms": 291.2741,
+      "p95_ms": 324.612,
+      "p99_ms": 399.5337
+    },
+    "worker_internal_ms": {
+      "samples": 300,
+      "median_ms": 94.91909999999997,
+      "p90_ms": 271.65900000000005,
+      "p95_ms": 302.0968,
+      "p99_ms": 360.48089999999985
+    },
+    "worker_startup_ipc_scheduler_residual_ms": {
+      "samples": 300,
+      "median_ms": 12.700899999999997,
+      "p90_ms": 17.910300000000007,
+      "p95_ms": 19.645599999999945,
+      "p99_ms": 45.5014
+    }
+  },
+  "outcomes": {
+    "SMALL": {
+      "successful_noop": 100,
+      "quality_PASS": 100,
+      "fallbacks": 0
+    },
+    "MEDIUM": {
+      "successful_noop": 100,
+      "quality_PASS": 100,
+      "fallbacks": 0
+    },
+    "LARGE": {
+      "successful_noop": 100,
+      "quality_PASS": 100,
+      "fallbacks": 0
+    }
+  },
+  "method": {
+    "clock": "perf_counter monotonic",
+    "provider_network_calls": 0,
+    "provider_network_latency_ms": 0,
+    "transport": "IN_PROCESS_ASGI_WITH_NO_SOCKET_PROVIDER_STUB",
+    "configuration_changed": false,
+    "durable_reservations_and_telemetry_included": true,
+    "rate_wait_excluded": true,
+    "mock_spend_epoch_reset_between_requests": true,
+    "large_mock_input_count": 64000,
+    "large_actual_native_counts_from_tranche_exceeded_admission_cap": true,
+    "no_op_cause": "unchanged unknown-cache economics; full beta.1 path, not bypass",
+    "samples_include_first_cold_request_of_each_size": true,
+    "instrumentation": "metadata-only parent and killable child monotonic spans"
+  }
+}

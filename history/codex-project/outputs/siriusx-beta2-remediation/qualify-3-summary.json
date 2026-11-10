@@ -1,0 +1,1175 @@
+{
+  "SMALL": {
+    "samples": 100,
+    "local_wall_ms": {
+      "median": 111.03450006339699,
+      "p90": 149.63110000826418,
+      "p95": 154.68199993483722,
+      "p99": 164.95009989012033
+    },
+    "local_cpu_ms": {
+      "median": 109.375,
+      "p90": 140.625,
+      "p95": 156.25,
+      "p99": 156.25
+    },
+    "stages": {
+      "authentication": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "request_validation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "serialization_deserialization": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "provider_capability_lookup": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "pricing_lookup": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "token_counting": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "request_analysis": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "duplicate_detection": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "planner": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "policy_checks": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "economic_estimation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "post_transform_repricing": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "integrity_evaluation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "telemetry_write": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "dashboard_publication": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "process_ipc": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "object_copying": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "strategy_execution": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "spend_control": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      }
+    },
+    "successes": 100,
+    "quality_pass": 100,
+    "deduplicated": 0,
+    "worker_quality_pass": 0,
+    "worker_repriced": 0,
+    "margin_below_500_ms": 345.3180000651628
+  },
+  "MEDIUM": {
+    "samples": 100,
+    "local_wall_ms": {
+      "median": 122.45659995824099,
+      "p90": 156.2225999077782,
+      "p95": 162.0175999123603,
+      "p99": 167.73419990204275
+    },
+    "local_cpu_ms": {
+      "median": 109.375,
+      "p90": 140.625,
+      "p95": 156.25,
+      "p99": 171.875
+    },
+    "stages": {
+      "authentication": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "request_validation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "serialization_deserialization": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "provider_capability_lookup": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "pricing_lookup": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "token_counting": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "request_analysis": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "duplicate_detection": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "planner": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "policy_checks": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "economic_estimation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "post_transform_repricing": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "integrity_evaluation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "telemetry_write": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "dashboard_publication": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "process_ipc": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "object_copying": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "strategy_execution": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "spend_control": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      }
+    },
+    "successes": 100,
+    "quality_pass": 100,
+    "deduplicated": 0,
+    "worker_quality_pass": 0,
+    "worker_repriced": 0,
+    "margin_below_500_ms": 337.9824000876397
+  },
+  "LARGE": {
+    "samples": 100,
+    "local_wall_ms": {
+      "median": 127.42340005934238,
+      "p90": 169.4403999717906,
+      "p95": 175.29749998357147,
+      "p99": 180.4194999858737
+    },
+    "local_cpu_ms": {
+      "median": 109.375,
+      "p90": 156.25,
+      "p95": 171.875,
+      "p99": 187.5
+    },
+    "stages": {
+      "authentication": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "request_validation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "serialization_deserialization": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "provider_capability_lookup": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "pricing_lookup": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "token_counting": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "request_analysis": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "duplicate_detection": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "planner": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "policy_checks": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "economic_estimation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "post_transform_repricing": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "integrity_evaluation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "telemetry_write": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "dashboard_publication": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "process_ipc": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "object_copying": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "strategy_execution": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "spend_control": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      }
+    },
+    "successes": 100,
+    "quality_pass": 100,
+    "deduplicated": 0,
+    "worker_quality_pass": 0,
+    "worker_repriced": 0,
+    "margin_below_500_ms": 324.70250001642853
+  },
+  "DEDUPE": {
+    "samples": 100,
+    "local_wall_ms": {
+      "median": 794.5591000607237,
+      "p90": 1040.6863000243902,
+      "p95": 1125.3448000643402,
+      "p99": 1452.7016000356525
+    },
+    "local_cpu_ms": {
+      "median": 250.0,
+      "p90": 312.5,
+      "p95": 328.125,
+      "p99": 390.625
+    },
+    "stages": {
+      "authentication": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "request_validation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "serialization_deserialization": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "provider_capability_lookup": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "pricing_lookup": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "token_counting": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "request_analysis": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "duplicate_detection": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "planner": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "policy_checks": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "economic_estimation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "post_transform_repricing": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "integrity_evaluation": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "telemetry_write": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "dashboard_publication": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "process_ipc": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "object_copying": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "strategy_execution": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      },
+      "spend_control": {
+        "wall_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "cpu_ms": {
+          "median": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        }
+      }
+    },
+    "successes": 100,
+    "quality_pass": 100,
+    "deduplicated": 0,
+    "worker_quality_pass": 100,
+    "worker_repriced": 100,
+    "margin_below_500_ms": -625.3448000643402
+  },
+  "method": {
+    "network_calls": 0,
+    "same_auth_parameters": true,
+    "rate_wait_excluded": true,
+    "mock_spend_reset_outside_timer": true,
+    "large_and_dedupe_native_counts": "DETERMINISTIC_TEST_DATA_UTF8_BYTES_DIVIDED_BY_5",
+    "first_cold_samples_included": true,
+    "durable_spend_and_telemetry_included": true,
+    "cpu_clock": "process_time_ns; Windows granularity may round short stages to zero",
+    "dedupe_service": "SEALED_OFFLINE_SUBCLASS_NOT_LIVE_GATEWAY",
+    "dedupe_isolated_worker_retained": true,
+    "scrypt_backend": "cryptography50.0.1",
+    "instrumentation_included_in_wall_time": false,
+    "worker_stage_instrumentation": false,
+    "cpu_scope": "PARENT_ONLY",
+    "dashboard_publication_in_request_path": false
+  }
+}

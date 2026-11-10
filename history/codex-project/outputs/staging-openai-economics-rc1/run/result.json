@@ -1,0 +1,14 @@
+{
+  "provider": "OPENAI",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "functional_parity": "UNVERIFIED",
+  "accounting_repeatability": "UNVERIFIED",
+  "economic_optimization": "BLOCKED_UNPRICED_OVERHEAD_OR_UNMEASURED_PROOF",
+  "optimization_enabled": false,
+  "new_attempts": 0,
+  "cumulative_attempts": 87,
+  "total_charged_or_reserved_usd": "0.03835523",
+  "provider_exposed_cost": "UNAVAILABLE",
+  "billing_reconciliation": "UNVERIFIED",
+  "stop_reason": "NONE"
+}

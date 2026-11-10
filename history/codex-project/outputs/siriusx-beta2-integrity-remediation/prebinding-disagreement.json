@@ -1,0 +1,10 @@
+{
+  "case": "SNAPSHOT_TOOL_PROTOCOL_CHANGED_AFTER_PREPARATION",
+  "reference": "REFUSED",
+  "preliminary_candidate": "PASS",
+  "disagreements": 1,
+  "qualification_stopped": true,
+  "fixed_context_binding_added": true,
+  "preliminary_source_reconstructed_from_exact_guard_patch": true,
+  "live_calls": 0
+}

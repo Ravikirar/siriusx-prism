@@ -1,0 +1,13 @@
+{
+  "status": "PREFLIGHT_READY_KEY_PROMPT_CLOSED",
+  "automatic_approval_rejections": 2,
+  "rejected_action": "OPEN_VISIBLE_LOCAL_POWERSHELL_WINDOW_FOR_NON_ECHOING_KEY_INPUT",
+  "stated_reason": "VISIBLE_CREDENTIAL_ENTRY_SURFACE_DESPITE_HIDDEN_CHARACTER_INPUT",
+  "user_approval_requested": true,
+  "user_approved_visible_window": true,
+  "window_opened": true,
+  "launcher_pid": 13904,
+  "provider_operations": 14,
+  "generation_calls": 0,
+  "echo_fallback_refused": true
+}

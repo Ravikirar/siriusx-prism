@@ -1,0 +1,394 @@
+Continue the existing SiriusX Context Optimizer project.
+
+RC1 HAS PASSED ITS RELEASE CANDIDATE AND SECURITY GATES.
+
+DO NOT MODIFY RC1 ARTIFACTS IN PLACE.
+
+Current immutable RC1 image digest:
+
+sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe
+
+If source changes become necessary, version them as 0.1.0-rc.2.
+
+MISSION
+
+Create a CONTROLLED STAGING deployment and validate the first real provider traffic through SiriusX.
+
+THIS IS NOT A PUBLIC PRODUCTION DEPLOYMENT.
+
+==================================================
+1. FREEZE RC1
+==================================================
+
+Preserve:
+
+- wheel
+- sdist
+- dashboard bundle
+- Docker image
+- SBOM
+- RELEASE_MANIFEST.json
+- AUDIT.md
+- DEPENDENCY_SECURITY_ASSESSMENT.md
+
+Verify hashes once more.
+
+Create a release tag/identifier where repository tooling permits:
+
+v0.1.0-rc.1
+
+Do not rebuild RC1 unless artifact integrity fails.
+
+==================================================
+2. STAGING ENVIRONMENT
+==================================================
+
+Create an isolated staging configuration.
+
+Requirements:
+
+- not publicly exposed by default
+- localhost/private-network binding
+- separate staging credentials
+- no production secrets
+- metadata-only telemetry
+- low concurrency
+- conservative worker limits
+- strict provider allowlist
+- strict model allowlist
+- explicit cost caps
+
+Do not use customer data.
+
+==================================================
+3. PROVIDER ADAPTER
+==================================================
+
+Start with ONE real provider only.
+
+Prefer the provider whose API contract is already best supported by the gateway.
+
+Implement/configure the adapter without changing planner semantics.
+
+Verify support for:
+
+- authentication
+- non-streaming requests
+- streaming
+- system/user/assistant messages
+- tool definitions
+- tool calls where supported
+- provider errors
+- timeouts
+- token usage reporting
+
+Do not expose provider API keys in logs or telemetry.
+
+==================================================
+4. REAL-TRAFFIC SAFETY LIMITS
+==================================================
+
+For the first staging run configure:
+
+- maximum requests: 100
+- low total spend ceiling
+- low per-request spend ceiling
+- conservative context limit
+- semantic compression disabled initially
+- model routing disabled initially
+
+Begin with:
+
+NO_OP
+CACHE_ALIGN
+DEDUPE
+
+Only.
+
+This establishes a safe baseline before enabling lossy optimization.
+
+==================================================
+5. BASELINE REQUESTS
+==================================================
+
+Create a controlled evaluation corpus using synthetic/non-sensitive data.
+
+Include:
+
+A. small prompt
+B. large static-prefix prompt
+C. duplicated RAG context
+D. long conversation history
+E. tool schema request
+F. JSON structured-output request
+G. Unicode/Hindi content
+H. code
+I. numerical constraints
+J. negations and mandatory instructions
+
+Run each request DIRECTLY against the provider first.
+
+Record:
+
+- provider
+- model
+- input tokens
+- cached tokens if exposed
+- output tokens
+- TTFT
+- total latency
+- provider cost
+- output/evaluation result
+
+This is the baseline.
+
+==================================================
+6. RUN THROUGH SIRIUSX
+==================================================
+
+Run the same corpus through SiriusX.
+
+For every request capture metadata only:
+
+- strategy selected
+- reason code
+- original token count
+- forwarded token count
+- cache impact
+- cost before
+- cost after
+- optimization cost
+- net saving
+- latency delta
+- evaluation result
+- fallback action
+
+Do not log raw prompts/responses in normal telemetry.
+
+The evaluation harness may retain the synthetic corpus separately.
+
+==================================================
+7. NO-OP PARITY
+==================================================
+
+First prove:
+
+SiriusX NO_OP output behavior matches direct provider behavior within expected nondeterminism.
+
+Verify:
+
+- request fields preserved
+- tool schemas preserved
+- streaming preserved
+- response format preserved
+- provider errors preserved appropriately
+- usage accounting correct
+
+If NO_OP proxy behavior differs materially:
+
+STOP.
+
+Do not enable optimization.
+
+==================================================
+8. CACHE TEST
+==================================================
+
+Test repeated large static-prefix requests.
+
+Determine whether:
+
+- provider-native cache is actually used
+- SiriusX preserves the cacheable prefix
+- second/subsequent request cost changes
+- TTFT changes
+- SiriusX planner economics match observed provider billing
+
+Compare:
+
+DIRECT PROVIDER
+vs
+SIRIUSX CACHE-AWARE
+
+==================================================
+9. DEDUPLICATION TEST
+==================================================
+
+Use synthetic RAG context containing deliberate exact duplicates.
+
+Compare:
+
+DIRECT
+vs
+SIRIUSX DEDUPE
+
+Verify:
+
+- duplicated context removed
+- protected facts retained
+- numerical values retained
+- constraints retained
+- output quality passes evaluation
+- net dollar saving is positive
+
+==================================================
+10. ECONOMIC CALIBRATION
+==================================================
+
+Compare predicted vs observed:
+
+- input tokens
+- cache tokens
+- provider cost
+- optimization cost
+- latency
+- net saving
+
+Calculate prediction error.
+
+Do not tune thresholds using raw customer content.
+
+If estimates are systematically inaccurate, adjust provider pricing/capability configuration rather than planner semantics unless there is a confirmed planner defect.
+
+==================================================
+11. FAILURE INJECTION
+==================================================
+
+In staging simulate:
+
+- invalid provider key
+- provider timeout
+- provider 429
+- provider 500
+- broken stream
+- optimizer failure
+- evaluator failure
+- callback timeout
+- queue saturation
+- network disconnect
+
+Verify frozen fallback behavior remains correct.
+
+Especially verify:
+
+PRIVACY BLOCK
+=> STOP
+
+Never raw-forward due to privacy failure.
+
+==================================================
+12. FIRST REAL REQUEST
+==================================================
+
+After synthetic validation passes, send ONE benign real request through SiriusX.
+
+Use no private/sensitive information.
+
+Record only metadata.
+
+Report:
+
+Provider:
+Model:
+Strategy:
+Original input tokens:
+Forwarded input tokens:
+Cached tokens:
+Provider cost direct estimate:
+SiriusX cost:
+Optimization overhead:
+Net saving:
+TTFT:
+Total latency:
+Quality status:
+Fallback:
+Errors:
+
+==================================================
+13. ENABLE SEMANTIC COMPRESSION LATER
+==================================================
+
+DO NOT enable semantic compression during initial staging.
+
+Only enable it after:
+
+- NO_OP parity passes
+- cache behavior is verified
+- deterministic dedupe passes
+- provider usage/cost accounting matches reality
+
+Then create a separate test phase.
+
+==================================================
+14. STAGING DASHBOARD
+==================================================
+
+Verify dashboard shows:
+
+- request volume
+- strategies
+- input tokens before/after
+- net dollar savings
+- latency impact
+- cache behavior
+- fallback rate
+- evaluator result
+
+No prompt or response text by default.
+
+==================================================
+15. STAGING REPORT
+==================================================
+
+Create:
+
+STAGING_REPORT_RC1.md
+
+Include:
+
+Provider tested:
+Model tested:
+Number of requests:
+Direct baseline cost:
+SiriusX total cost:
+Gross savings:
+Optimization cost:
+Net savings:
+Token reduction:
+Cache hit behavior:
+Mean latency delta:
+P95 latency delta:
+Quality regressions:
+Fallback count:
+Errors:
+Privacy violations:
+Tool/streaming failures:
+
+==================================================
+STAGING GATE
+==================================================
+
+Controlled staging passes only if:
+
+- NO_OP parity passes
+- streaming passes
+- provider authentication is secret-safe
+- provider usage accounting is accurate
+- deterministic optimizations preserve quality
+- planner estimated economics reasonably match observed economics
+- privacy STOP semantics remain intact
+- no high-severity regression is discovered
+- no unexpected secret/raw-content persistence occurs
+
+If passed print:
+
+SIRIUSX CONTEXT OPTIMIZER 0.1.0-rc.1
+CONTROLLED STAGING GATE: PASSED
+
+Do NOT make the service public.
+
+If staging exposes a code defect:
+
+STOP.
+
+Create 0.1.0-rc.2 rather than modifying the frozen RC1 artifacts.

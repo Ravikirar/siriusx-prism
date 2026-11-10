@@ -1,0 +1,10 @@
+{
+  "same_frozen_image": true,
+  "same_complete_environment": true,
+  "same_user": true,
+  "same_security_resource_and_port_settings": true,
+  "observer_launcher_only": true,
+  "observer_mount_readonly": true,
+  "original_container_stopped_not_reconfigured": true,
+  "real_provider_calls": 0
+}

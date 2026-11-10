@@ -1,0 +1,32 @@
+services:
+  beta:
+    image: siriusx-prism:0.1.0-beta.1
+    build:
+      context: ../releases/v0.1.0-beta.1/container
+      dockerfile: Dockerfile.beta
+      network: none
+    ports:
+      - "127.0.0.1:8191:8191"
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 64
+    init: true
+    stdin_open: true
+    tty: true
+    restart: "no"
+    logging:
+      driver: none
+    volumes:
+      - beta_state:/var/lib/siriusx
+      - ../STAGING_BUDGET_LEDGER.json:/var/lib/siriusx-parent-ledger.json:ro
+    environment:
+      SIRIUSX_PARENT_LEDGER_PATH: /var/lib/siriusx-parent-ledger.json
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,uid=10001,gid=10001,mode=0700
+volumes:
+  beta_state:
+    name: siriusx-prism-beta-state

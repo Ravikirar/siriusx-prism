@@ -1,0 +1,17 @@
+[
+  {
+    "pair": "SYN-02",
+    "route": "DIRECT",
+    "model": "gemini-3.8-flash",
+    "operation": "BILLABLE_GENERATION",
+    "request_id": "0901de1e-7c6d-4986-aa21-2c8dc99b76f9",
+    "reserved_usd": "0.004395",
+    "http_status": null,
+    "body_sha256": "a0f8d62f5d9eb1d0d2d2b5edb0dcb1cce96ebc78224605b942ae58a2dd34b225",
+    "body_bytes": 11681,
+    "attempted": true,
+    "completed": false,
+    "error": "PROVIDER_PROTOCOL_ERROR",
+    "latency_ms": 149.70019995234907
+  }
+]

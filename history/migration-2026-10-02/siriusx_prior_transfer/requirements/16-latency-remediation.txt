@@ -1,0 +1,513 @@
+Continue SiriusX Prism Beta.2 remediation OFFLINE.
+
+DO NOT deploy.
+DO NOT run live provider calls.
+DO NOT modify frozen RC1.
+DO NOT approve Tranche 2.
+DO NOT raise the 500 ms latency limit.
+DO NOT weaken any integrity, quality, privacy, economic, or cache rule.
+
+CURRENT FINDINGS
+
+- NO_OP path is healthy.
+- Actual deterministic duplicate removal is only a few milliseconds.
+- IPC/serialization is not the dominant cost.
+- Integrity/evaluation is currently the largest dedupe latency contributor.
+- Isolated dedupe exceeds 500 ms P95.
+- Experimental trusted in-process dedupe also exceeds 500 ms on larger inputs.
+- In-process cancellation does not provide the same hard execution boundary.
+- Therefore do NOT remove process isolation merely for speed.
+- Gemini cache state remains UNKNOWN => live dedupe remains ineligible.
+
+MISSION
+
+Optimize the INTEGRITY / EVALUATION pipeline while preserving exactly the same safety semantics.
+
+First complete and preserve the current final benchmark.
+Do not discard failed or slow samples.
+
+==================================================
+1. PRODUCE THE CURRENT BASELINE TABLE
+==================================================
+
+Before changing code, report:
+
+duplicate transform:
+- median
+- P95
+
+worker startup/lease:
+- median
+- P95
+
+serialization + IPC:
+- median
+- P95
+
+integrity/evaluation:
+- median
+- P95
+
+token recount:
+- median
+- P95
+
+post-transform repricing:
+- median
+- P95
+
+final policy/pre-dispatch checks:
+- median
+- P95
+
+TOTAL isolated path:
+- median
+- P95
+
+TOTAL experimental in-process path:
+- median
+- P95
+
+Identify the top 3 contributors.
+
+==================================================
+2. AUDIT THE EVALUATOR FOR REPEATED WORK
+==================================================
+
+Trace every pass over:
+
+- original request
+- transformed request
+- message arrays
+- tool structures
+- protected anchors
+- numbers
+- negations
+- constraints
+- JSON/schema structures
+- provenance records
+- token counters
+
+Look for duplicated work such as:
+
+- parsing the same request multiple times
+- extracting numbers more than once
+- extracting protected anchors more than once
+- repeated JSON serialization
+- repeated schema traversal
+- repeated tool-call graph construction
+- repeated Unicode normalization
+- repeated tokenization
+- repeated hash generation
+- repeated message flattening
+
+Document each repeated pass.
+
+==================================================
+3. BUILD A SINGLE DERIVED INTEGRITY SNAPSHOT
+==================================================
+
+Create an immutable derived structure, for example:
+
+IntegritySnapshot
+
+computed once for the ORIGINAL request.
+
+It may contain derived metadata such as:
+
+- protected numeric values
+- dates
+- IDs
+- negation markers
+- hard constraints
+- template variables
+- tool-call graph
+- tool/result IDs
+- JSON/schema structural signature
+- provenance anchors
+- protected exact substrings where required
+- message-role structure
+
+Do NOT persist it.
+
+Do NOT put raw prompt content in telemetry.
+
+Use it only in request memory.
+
+==================================================
+4. TRANSFORM DELTA INSTEAD OF FULL RECONSTRUCTION
+==================================================
+
+The deduplicator already knows exactly which context units it removed.
+
+Represent that as a deterministic TransformDelta:
+
+- removed unit IDs
+- retained unit IDs
+- ordering
+- byte/token counts
+- protected-unit flags
+
+Use the delta to avoid re-analyzing unaffected portions of the request where mathematically safe.
+
+Example:
+
+If an unchanged protected unit is retained byte-for-byte,
+do not run expensive semantic verification over it again.
+
+BUT:
+
+Do not skip checks merely because content "looks unchanged."
+
+Require exact identity / deterministic evidence.
+
+==================================================
+5. SINGLE-PASS INTEGRITY EXTRACTION
+==================================================
+
+Where possible, combine compatible checks into one traversal.
+
+For example, one traversal may extract:
+
+- numbers
+- negations
+- template variables
+- protected anchors
+- role/tool metadata
+
+instead of five independent scans.
+
+Do not combine checks if doing so makes correctness harder to prove.
+
+Correctness > speed.
+
+==================================================
+6. TOOL GRAPH OPTIMIZATION
+==================================================
+
+Build tool-call/tool-result mapping using indexed dictionaries/sets.
+
+Avoid repeated list scans.
+
+Complexity target:
+
+O(n)
+
+for ordinary tool-chain validation.
+
+Test:
+
+- multiple tool calls
+- reordered responses
+- duplicate IDs
+- missing results
+- orphaned results
+- malformed entries
+
+==================================================
+7. NUMERIC / CONSTRAINT VALIDATION
+==================================================
+
+Avoid repeated regex scans of the entire request.
+
+Extract protected numeric/constraint metadata once from the original.
+
+Then compare against transformed output.
+
+Preserve:
+
+- value
+- units
+- sign
+- percentages
+- dates
+- versions
+- IDs
+- inequality/comparator where relevant
+
+No weakening of integrity semantics.
+
+==================================================
+8. TOKEN RECOUNT
+==================================================
+
+Audit whether the transformed request is tokenized more than once.
+
+Aim for:
+
+one authoritative transformed token count
+
+reused by:
+
+- economics
+- repricing
+- telemetry
+- decision explanation
+
+Do not recompute unless provider-specific logic genuinely requires it.
+
+==================================================
+9. ECONOMIC REPRICING
+==================================================
+
+Ensure repricing consumes already-derived values rather than rebuilding request analysis.
+
+Inputs should ideally be:
+
+- actual transformed token count
+- cached/uncached classification
+- execution cost
+- latency
+- quality-risk metadata
+
+No full prompt re-analysis merely to price the request.
+
+==================================================
+10. TELEMETRY OFF CRITICAL PATH
+==================================================
+
+Audit whether metadata telemetry blocks provider dispatch.
+
+If safe:
+
+buffer/enqueue metadata writes after all safety decisions are complete.
+
+Requirements:
+
+- bounded queue
+- no unbounded memory growth
+- no raw content
+- telemetry failure must not corrupt request processing
+- privacy/security events that must be recorded synchronously may remain synchronous
+
+Do not postpone privacy decisions themselves.
+
+==================================================
+11. RETAIN HARD SAFETY BOUNDARIES
+==================================================
+
+Do NOT change:
+
+PRIVACY BLOCK => STOP
+
+QUALITY FAIL => transformed request not forwarded
+
+UNKNOWN CACHE => NO_OP
+
+POST-TRANSFORM NEGATIVE ECONOMICS => NO OPTIMIZED FORWARDING
+
+External/custom callbacks => supervised process isolation
+
+Do not move untrusted code into the gateway process.
+
+==================================================
+12. BENCHMARK AFTER EACH OPTIMIZATION
+==================================================
+
+Use the same frozen benchmark corpus.
+
+Run:
+
+100 medium dedupe requests
+100 large dedupe requests
+100 very-large dedupe requests
+
+Repeat complete benchmark 3 times.
+
+Measure:
+
+transform P95
+integrity P95
+repricing P95
+total optimization P95
+
+No heavy profiler instrumentation in release-gate timing.
+
+Keep a separate instrumented diagnostic run if needed.
+
+==================================================
+13. TARGET
+==================================================
+
+Required:
+
+complete pre-provider optimized path P95 <= 500 ms
+
+for the approved beta workload.
+
+Also report:
+
+P50
+P90
+P95
+P99
+
+Do not average three bad P95 runs into one passing value.
+
+==================================================
+14. ADVERSARIAL REGRESSION
+==================================================
+
+After performance changes, re-run adversarial cases for:
+
+- changed number
+- removed number
+- changed date
+- must -> may
+- include -> exclude
+- removed negation
+- lost template variable
+- malformed JSON
+- broken schema
+- orphaned tool result
+- missing tool result
+- duplicate tool ID
+- altered protected anchor
+- provenance corruption
+- Unicode
+- huge request
+- pathological duplicate distribution
+
+All must preserve previous behavior.
+
+==================================================
+15. PROPERTY / DIFFERENTIAL TESTING
+==================================================
+
+Run old evaluator and optimized evaluator against the same large synthetic corpus.
+
+For every case require:
+
+OLD_RESULT == NEW_RESULT
+
+for:
+
+PASS/WARN/FAIL
+failed checks
+protected anchors
+tool integrity
+numeric integrity
+constraint integrity
+fallback decision
+
+Any disagreement:
+STOP and investigate.
+
+Do not accept performance improvement with semantic drift.
+
+==================================================
+16. KEEP PROCESS ISOLATION DECISION CONSERVATIVE
+==================================================
+
+Do NOT adopt the experimental in-process dedupe path merely because it is somewhat faster.
+
+Retain the isolated path unless:
+
+- it is necessary for the performance target
+AND
+- bounded execution is proven
+AND
+- cancellation/availability safety is equivalent
+
+Current evidence favors keeping isolation.
+
+==================================================
+17. CACHE BLOCKER REMAINS OPEN
+==================================================
+
+Do NOT change Gemini cache classification.
+
+Report separately:
+
+LATENCY GATE
+CACHE ELIGIBILITY GATE
+
+Passing latency does not authorize live dedupe while cache remains UNKNOWN.
+
+==================================================
+18. FULL REGRESSION
+==================================================
+
+Run:
+
+- full Python tests
+- frontend tests
+- privacy tests
+- evaluator tests
+- economic tests
+- callback isolation tests
+- worker hang/crash tests
+- tool integrity tests
+- dedupe tests
+- RC1 retention checks
+
+RC1 must remain unchanged.
+
+==================================================
+19. FINAL REPORT
+==================================================
+
+Update:
+
+PRIVATE_BETA_REMEDIATION_REPORT.md
+
+Report:
+
+Old evaluator P95:
+New evaluator P95:
+Evaluator latency reduction:
+
+Old total dedupe P95:
+New total dedupe P95:
+Total latency reduction:
+
+Repeated benchmark P95s:
+Run 1:
+Run 2:
+Run 3:
+
+500 ms latency gate:
+PASS / FAIL
+
+Old-vs-new evaluator disagreements:
+0 required
+
+Safety semantics changed:
+NO
+
+External isolation changed:
+NO unless explicitly proven safe
+
+Cache eligibility:
+STILL UNKNOWN for Gemini
+
+Tests:
+Passed:
+Failed:
+
+RC1 changed:
+NO
+
+==================================================
+20. RESULT
+==================================================
+
+If all repeated P95 runs are <=500 ms:
+
+print:
+
+OPTIMIZATION LATENCY GATE: PASSED
+OPTIMIZATION BETA: STILL BLOCKED BY CACHE ACCOUNTING
+
+Then STOP.
+
+If not:
+
+print:
+
+OPTIMIZATION BETA: BLOCKED BY LATENCY
+
+and identify the largest remaining stage.
+
+Do not deploy.
+Do not make live calls.

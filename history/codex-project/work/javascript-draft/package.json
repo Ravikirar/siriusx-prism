@@ -1,0 +1,10 @@
+{
+  "name": "siriusx-context-optimizer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure cost-aware context planner with hard privacy and quality gates",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "scripts": { "test": "node --test", "demo": "node src/cli.js examples/cache-vs-compress.json" },
+  "engines": { "node": ">=20" }
+}

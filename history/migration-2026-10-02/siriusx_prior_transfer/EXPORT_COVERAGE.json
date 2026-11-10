@@ -1,0 +1,163 @@
+{
+  "source_project_files_seen": 18681,
+  "explicit_omissions": [
+    {
+      "path": ".pytest_cache",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-disconnect-targeted-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-final-acceptance-tests-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-final-cancellation-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-final-io-tests-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-final-tests-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-final-timing-tests-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-full-suite-temp2",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-gap-targeted-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-green-final-tests-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-green-final95-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-test-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-test-temp2",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta-test-temp3",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta2-final-tests-state",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/beta2-pytest-state",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/completion-app-suite-20260927",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/gemini38-budget-targeted-20260927",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/gemini38-draft-targeted-20260928",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/gemini38-targeted-20260927",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/gemini38-targeted-final-20260927",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/p2-cache-targeted-20260927",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/p2-econ-core-tmp-01",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/p2-econ-test-tmp-01",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/p2-econ-test-tmp-02",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/p2-final-policy-test-01",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/p2-final-test-tmp-01",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/p2-final-test-tmp-02",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/p2-final-test-tmp-03",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/rc1-config-tests",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/rc1-final-source-temp-20260926b",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/rc1-targeted-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/tranche-offline-final-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    },
+    {
+      "path": "work/tranche-offline-temp",
+      "reason": "ACCESS_RESTRICTED_TEMPORARY_DIRECTORY"
+    }
+  ],
+  "sqlite_snapshots": [
+    {
+      "path": "project/outputs/siriusx-beta/run/spend.sqlite3",
+      "method": "SQLITE_READ_ONLY_ONLINE_BACKUP",
+      "logical_integrity": "PASS",
+      "original_bytes_unchanged": true
+    }
+  ],
+  "requirements_documents": 20,
+  "included_scope": "All accessible workspace files: source, releases, reports, evidence, dependencies, work artifacts and checkpoint",
+  "not_exported": [
+    "Global Codex account credentials",
+    "Provider API keys",
+    "Unrelated chats/account data",
+    "Full Codex chat database",
+    "Windows ACLs and live processes"
+  ],
+  "source_files_modified": false,
+  "provider_calls": 0,
+  "synthetic_privacy_fixture_patterns_retained": 50,
+  "conservative_lifetime_reservation_usd": "0.37399798",
+  "cap_usd": "1.00"
+}

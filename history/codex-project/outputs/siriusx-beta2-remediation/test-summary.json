@@ -1,0 +1,16 @@
+{
+  "total": 1850,
+  "passed": 1850,
+  "failed": 0,
+  "skipped": 0,
+  "core": 1476,
+  "beta1_operational": 95,
+  "beta2": 253,
+  "frontend": 26,
+  "new_python_testcases": 191,
+  "additional_existing_beta1_frontend_testcases": 5,
+  "increase_in_reported_test_total": 196,
+  "collection_correction": "Beta.1 copied core omitted; original core tested once; helper import path explicit",
+  "targeted_beta2_passed": 253,
+  "targeted_repeats_not_added_to_total": true
+}

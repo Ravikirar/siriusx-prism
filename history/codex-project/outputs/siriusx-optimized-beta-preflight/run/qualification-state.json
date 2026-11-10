@@ -1,0 +1,301 @@
+{
+  "stage": "PASSED",
+  "source": "LIVE_GEMINI_COUNT_TOKENS",
+  "candidates": [
+    {
+      "candidate": "SYN-01",
+      "duplicate_target_percent": 65,
+      "style": "plain",
+      "original_body_sha256": "db8369411b4c596285245c858e6bd4856d532167abd8de59f38be62961a33a64",
+      "transformed_body_sha256": "01f36aeef88804d87431fc52bdf48a6c3d721737c186cd180ada603e2804af02",
+      "original_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3244,
+        "body_sha256": "db8369411b4c596285245c858e6bd4856d532167abd8de59f38be62961a33a64",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "transformed_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 1318,
+        "body_sha256": "01f36aeef88804d87431fc52bdf48a6c3d721737c186cd180ada603e2804af02",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "original_tokens": 3244,
+      "transformed_tokens": 1318,
+      "removed_tokens": 1926,
+      "reduction_percent": "59.37114673242909987669543773",
+      "expected_gross_saving_usd": "0.00144450",
+      "expected_modelled_net_usd": "0.00105620",
+      "quality": "PASS",
+      "cache_state": "CACHE_INELIGIBLE",
+      "estimated_optimization_ms": 376.3,
+      "status": "REJECTED",
+      "reason": "TOO_FEW_DUPLICATES"
+    },
+    {
+      "candidate": "SYN-02",
+      "duplicate_target_percent": 70,
+      "style": "unicode_hindi",
+      "original_body_sha256": "a0f8d62f5d9eb1d0d2d2b5edb0dcb1cce96ebc78224605b942ae58a2dd34b225",
+      "transformed_body_sha256": "add2171907fdec8f549681f6356467d365db870a4722465ba02430bcda41161e",
+      "original_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3247,
+        "body_sha256": "a0f8d62f5d9eb1d0d2d2b5edb0dcb1cce96ebc78224605b942ae58a2dd34b225",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "transformed_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 1107,
+        "body_sha256": "add2171907fdec8f549681f6356467d365db870a4722465ba02430bcda41161e",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "original_tokens": 3247,
+      "transformed_tokens": 1107,
+      "removed_tokens": 2140,
+      "reduction_percent": "65.90699106867878041268863566",
+      "expected_gross_saving_usd": "0.00160500",
+      "expected_modelled_net_usd": "0.00121670",
+      "quality": "PASS",
+      "cache_state": "CACHE_INELIGIBLE",
+      "estimated_optimization_ms": 376.3,
+      "status": "QUALIFIED",
+      "reason": "DEDUPLICATE_ACCEPTED"
+    },
+    {
+      "candidate": "SYN-03",
+      "duplicate_target_percent": 75,
+      "style": "numerical",
+      "original_body_sha256": "0c8af07659e164476561650555a4f970c1869d3967c3f32b185082b54b40cd11",
+      "transformed_body_sha256": "bfd83ede445e79fd48b6103ac8c2e280885221ddc8fe54525cf94b1ce83b279d",
+      "original_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3252,
+        "body_sha256": "0c8af07659e164476561650555a4f970c1869d3967c3f32b185082b54b40cd11",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "transformed_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 1005,
+        "body_sha256": "bfd83ede445e79fd48b6103ac8c2e280885221ddc8fe54525cf94b1ce83b279d",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "original_tokens": 3252,
+      "transformed_tokens": 1005,
+      "removed_tokens": 2247,
+      "reduction_percent": "69.09594095940959409594095941",
+      "expected_gross_saving_usd": "0.00168525",
+      "expected_modelled_net_usd": "0.00129695",
+      "quality": "PASS",
+      "cache_state": "CACHE_INELIGIBLE",
+      "estimated_optimization_ms": 376.3,
+      "status": "QUALIFIED",
+      "reason": "DEDUPLICATE_ACCEPTED"
+    },
+    {
+      "candidate": "SYN-04",
+      "duplicate_target_percent": 65,
+      "style": "negation",
+      "original_body_sha256": "562de2cfde9289ede0815863a9b64028bbb9387a61192f3f67e2b2943fa14d6c",
+      "transformed_body_sha256": "4d16dae77802707432f3eca5134fc621e385c6f66d7b2587e66fddce8c63e431",
+      "original_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3246,
+        "body_sha256": "562de2cfde9289ede0815863a9b64028bbb9387a61192f3f67e2b2943fa14d6c",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "transformed_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 1320,
+        "body_sha256": "4d16dae77802707432f3eca5134fc621e385c6f66d7b2587e66fddce8c63e431",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "original_tokens": 3246,
+      "transformed_tokens": 1320,
+      "removed_tokens": 1926,
+      "reduction_percent": "59.33456561922365988909426987",
+      "expected_gross_saving_usd": "0.00144450",
+      "expected_modelled_net_usd": "0.00105620",
+      "quality": "PASS",
+      "cache_state": "CACHE_INELIGIBLE",
+      "estimated_optimization_ms": 376.3,
+      "status": "REJECTED",
+      "reason": "TOO_FEW_DUPLICATES"
+    },
+    {
+      "candidate": "SYN-05",
+      "duplicate_target_percent": 70,
+      "style": "structured_tool",
+      "original_body_sha256": "a8ef9bc3eae12a9dc4a499408791f631bcc7a184a0e49a8763374a4c6774d2dc",
+      "transformed_body_sha256": "ef4dba8dff7f57b6b12884d238f40bb785c308bb3b490896862be739d13eca97",
+      "original_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3248,
+        "body_sha256": "a8ef9bc3eae12a9dc4a499408791f631bcc7a184a0e49a8763374a4c6774d2dc",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "transformed_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 1108,
+        "body_sha256": "ef4dba8dff7f57b6b12884d238f40bb785c308bb3b490896862be739d13eca97",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "original_tokens": 3248,
+      "transformed_tokens": 1108,
+      "removed_tokens": 2140,
+      "reduction_percent": "65.88669950738916256157635468",
+      "expected_gross_saving_usd": "0.00160500",
+      "expected_modelled_net_usd": "0.00121670",
+      "quality": "PASS",
+      "cache_state": "CACHE_INELIGIBLE",
+      "estimated_optimization_ms": 376.3,
+      "status": "QUALIFIED",
+      "reason": "DEDUPLICATE_ACCEPTED"
+    },
+    {
+      "candidate": "SYN-06",
+      "duplicate_target_percent": 75,
+      "style": "plain",
+      "original_body_sha256": "770cde5ec9bcefc57d3e32b49f8a7714beae3ed8b26e9bf17632629678ceb18a",
+      "transformed_body_sha256": "6bb8175cd1927ca4c0a2c9b3c84ba0f7b0f395020fcb78f74c694d8c47bfb28c",
+      "original_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3244,
+        "body_sha256": "770cde5ec9bcefc57d3e32b49f8a7714beae3ed8b26e9bf17632629678ceb18a",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "transformed_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 997,
+        "body_sha256": "6bb8175cd1927ca4c0a2c9b3c84ba0f7b0f395020fcb78f74c694d8c47bfb28c",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "original_tokens": 3244,
+      "transformed_tokens": 997,
+      "removed_tokens": 2247,
+      "reduction_percent": "69.26633785450061652281134402",
+      "expected_gross_saving_usd": "0.00168525",
+      "expected_modelled_net_usd": "0.00129695",
+      "quality": "PASS",
+      "cache_state": "CACHE_INELIGIBLE",
+      "estimated_optimization_ms": 376.3,
+      "status": "QUALIFIED",
+      "reason": "DEDUPLICATE_ACCEPTED"
+    },
+    {
+      "candidate": "SYN-07",
+      "duplicate_target_percent": 65,
+      "style": "unicode_hindi",
+      "original_body_sha256": "c5ae8f74aca395fb7f8be4cc2149a329178e0ac5b67b64cfc42c5eef7d67b0a0",
+      "transformed_body_sha256": "3e1c190e9c9c62eadbd47fc53bdde490f2c6e7588ad9a3480207f840d7a45738",
+      "original_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3247,
+        "body_sha256": "c5ae8f74aca395fb7f8be4cc2149a329178e0ac5b67b64cfc42c5eef7d67b0a0",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "transformed_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 1321,
+        "body_sha256": "3e1c190e9c9c62eadbd47fc53bdde490f2c6e7588ad9a3480207f840d7a45738",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "original_tokens": 3247,
+      "transformed_tokens": 1321,
+      "removed_tokens": 1926,
+      "reduction_percent": "59.31629196181090237141977210",
+      "expected_gross_saving_usd": "0.00144450",
+      "expected_modelled_net_usd": "0.00105620",
+      "quality": "PASS",
+      "cache_state": "CACHE_INELIGIBLE",
+      "estimated_optimization_ms": 376.3,
+      "status": "REJECTED",
+      "reason": "TOO_FEW_DUPLICATES"
+    },
+    {
+      "candidate": "SYN-08",
+      "duplicate_target_percent": 70,
+      "style": "numerical",
+      "original_body_sha256": "516c49b39a7c6dac7027bab97714d71cf5666eda71cc3f111d8fe13f44d2f991",
+      "transformed_body_sha256": "de2f20037f68725185abbffb7c75dc98aad8d91d5e16dfa3ce72342e033150d4",
+      "original_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3252,
+        "body_sha256": "516c49b39a7c6dac7027bab97714d71cf5666eda71cc3f111d8fe13f44d2f991",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "transformed_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 1112,
+        "body_sha256": "de2f20037f68725185abbffb7c75dc98aad8d91d5e16dfa3ce72342e033150d4",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "original_tokens": 3252,
+      "transformed_tokens": 1112,
+      "removed_tokens": 2140,
+      "reduction_percent": "65.80565805658056580565805658",
+      "expected_gross_saving_usd": "0.00160500",
+      "expected_modelled_net_usd": "0.00121670",
+      "quality": "PASS",
+      "cache_state": "CACHE_INELIGIBLE",
+      "estimated_optimization_ms": 376.3,
+      "status": "QUALIFIED",
+      "reason": "DEDUPLICATE_ACCEPTED"
+    },
+    {
+      "candidate": "SYN-09",
+      "duplicate_target_percent": 75,
+      "style": "negation",
+      "original_body_sha256": "2ada50930de8b4ac0f85479fe7b36b201169c7f2f15dedf13e22c0641a965b03",
+      "transformed_body_sha256": "2333a673fe960bae324311ed43660ba299e521d9e82d9d61e13d4f85d28a606f",
+      "original_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3246,
+        "body_sha256": "2ada50930de8b4ac0f85479fe7b36b201169c7f2f15dedf13e22c0641a965b03",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "transformed_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 999,
+        "body_sha256": "2333a673fe960bae324311ed43660ba299e521d9e82d9d61e13d4f85d28a606f",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "original_tokens": 3246,
+      "transformed_tokens": 999,
+      "removed_tokens": 2247,
+      "reduction_percent": "69.22365988909426987060998152",
+      "expected_gross_saving_usd": "0.00168525",
+      "expected_modelled_net_usd": "0.00129695",
+      "quality": "PASS",
+      "cache_state": "CACHE_INELIGIBLE",
+      "estimated_optimization_ms": 376.3,
+      "status": "QUALIFIED",
+      "reason": "DEDUPLICATE_ACCEPTED"
+    }
+  ],
+  "provider_failures": 0,
+  "count_operations": 18,
+  "generation_calls": 0,
+  "stop_reason": null,
+  "initial_preselection": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "fallback_order": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "maximum_checked": 12,
+  "maximum_qualified": 6,
+  "automatic_retries": 0,
+  "maximum_concurrent_count_requests": 4,
+  "cache_economics": "UNVERIFIED"
+}

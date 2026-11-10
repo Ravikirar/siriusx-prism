@@ -1,0 +1,1 @@
+{"status": "STOPPED", "maximum_requests": 25, "requests_attempted": 20, "provider_operations_maximum": 75, "automatic_retries": 0, "client_id": "f760b31b-7623-46f2-982e-de28f0b3b872", "state_directory": "siriusx-beta/run", "stop_reason": "HARD_SPEND_CAP_REFUSAL"}

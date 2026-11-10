@@ -1,0 +1,33 @@
+{
+  "provider": "INCEPTION",
+  "model": "mercury-2.5",
+  "endpoint": "https://api.inceptionlabs.ai/v1/chat/completions",
+  "gateway_url": "http://127.0.0.1:8183/v1/chat/completions",
+  "maximum_requests": 100,
+  "total_spend_ceiling_usd": "1.00",
+  "per_request_spend_ceiling_usd": "0.02",
+  "maximum_context_tokens": 16384,
+  "maximum_completion_tokens": 128,
+  "maximum_request_bytes": 12000,
+  "provider_timeout_seconds": 30,
+  "request_concurrency": 1,
+  "input_cost_per_million_usd": "0.20",
+  "cached_input_cost_per_million_usd": "0.02",
+  "completion_cost_per_million_usd": "0.75",
+  "pricing_source": "https://docs.inceptionlabs.ai/get-started/models",
+  "pricing_checked_date": "2026-09-27",
+  "pricing_note": "Configurable conservative standard-rate snapshot, not authoritative defaults or an invoice. Reserves use undiscounted rates; launch discount and promotional credit are not assumed. Account grant, remaining balance and eligibility must be checked locally.",
+  "allowed_initial_strategies": [
+    "NO_OP",
+    "CACHE_ALIGN",
+    "DEDUPLICATE"
+  ],
+  "active_strategies": [
+    "NO_OP"
+  ],
+  "semantic_compression_enabled": false,
+  "model_routing_enabled": false,
+  "context_pruning_enabled": false,
+  "native_compaction_enabled": false,
+  "minimum_request_interval_seconds": 10
+}

@@ -1,0 +1,10 @@
+✔ user and owner panels state free testing and metadata-only scope (4.5747ms)
+✔ each credential is cleared before requesting its own metadata endpoint (0.8065ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.342

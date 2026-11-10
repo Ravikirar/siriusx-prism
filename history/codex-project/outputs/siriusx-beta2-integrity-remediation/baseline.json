@@ -1,0 +1,330 @@
+{
+  "samples": 1800,
+  "source_pins": {
+    "outputs\\siriusx-beta2-dedupe-investigation\\final1-samples.json": "16a66b069c8f4c56e824cd142b934b02f42577d0fb0c638d586bc7867cd1a762",
+    "outputs\\siriusx-beta2-dedupe-investigation\\final2-samples.json": "e8245cf92c6b3b7cc37f360937f32990b6542fdfa70a42bddc1db9091dee7083",
+    "outputs\\siriusx-beta2-dedupe-investigation\\final3-samples.json": "48ab70059572edb46cf68dc132a0495a8faa72b6425feb354fb77d977b0f5452",
+    "outputs\\PRIVATE_BETA_REMEDIATION_REPORT.md": "19ef3880f36a98fe895d3ddae328cdb33c670f1000062d36ef8e353df3087c42"
+  },
+  "distributions": {
+    "MEDIUM": {
+      "isolated": {
+        "Duplicate transform": {
+          "n": 299,
+          "median": 3.2425998942926526,
+          "p95": 8.691500057466328
+        },
+        "Worker startup/lease": {
+          "n": 300,
+          "median": 189.0143499476835,
+          "p95": 945.3082999680191
+        },
+        "Serialization + IPC": {
+          "n": 299,
+          "median": 1.0885001393035054,
+          "p95": 2.562299952842295
+        },
+        "Integrity/evaluation": {
+          "n": 299,
+          "median": 93.17750006448478,
+          "p95": 230.11560004670173
+        },
+        "Token recount": {
+          "n": 299,
+          "median": 18.187300069257617,
+          "p95": 31.222299905493855
+        },
+        "Post-transform repricing": {
+          "n": 299,
+          "median": 14.591400045901537,
+          "p95": 25.07169998716563
+        },
+        "Final policy/pre-dispatch checks": {
+          "n": 300,
+          "median": 13.357800024095923,
+          "p95": 17.977300100028515
+        },
+        "Authentication (baseline work)": {
+          "n": 300,
+          "median": 117.23754997365177,
+          "p95": 169.44700002204627
+        },
+        "TOTAL pre-provider path": {
+          "n": 300,
+          "median": 625.4136000061408,
+          "p95": 1600.563499960117
+        },
+        "TOTAL including telemetry": {
+          "n": 300,
+          "median": 628.1225000275299,
+          "p95": 1604.0895000332966
+        }
+      },
+      "trusted": {
+        "Duplicate transform": {
+          "n": 300,
+          "median": 4.948749963659793,
+          "p95": 6.8079999182373285
+        },
+        "Worker startup/lease": {
+          "n": 300,
+          "median": 0.0,
+          "p95": 0
+        },
+        "Serialization + IPC": {
+          "n": 300,
+          "median": 0.0,
+          "p95": 0
+        },
+        "Integrity/evaluation": {
+          "n": 300,
+          "median": 173.86154999257997,
+          "p95": 191.34490005671978
+        },
+        "Token recount": {
+          "n": 300,
+          "median": 58.70589998085052,
+          "p95": 64.45050006732345
+        },
+        "Post-transform repricing": {
+          "n": 300,
+          "median": 15.615049982443452,
+          "p95": 20.686999894678593
+        },
+        "Final policy/pre-dispatch checks": {
+          "n": 300,
+          "median": 15.829549985937774,
+          "p95": 19.37459991313517
+        },
+        "Authentication (baseline work)": {
+          "n": 300,
+          "median": 144.60580004379153,
+          "p95": 159.66060000937432
+        },
+        "TOTAL pre-provider path": {
+          "n": 300,
+          "median": 567.3611499951221,
+          "p95": 631.4622999634594
+        },
+        "TOTAL including telemetry": {
+          "n": 300,
+          "median": 571.6433499474078,
+          "p95": 635.5852999258786
+        }
+      }
+    },
+    "LARGE": {
+      "isolated": {
+        "Duplicate transform": {
+          "n": 298,
+          "median": 12.747650034725666,
+          "p95": 20.816899952478707
+        },
+        "Worker startup/lease": {
+          "n": 300,
+          "median": 0.22440002067014575,
+          "p95": 120.4141000052914
+        },
+        "Serialization + IPC": {
+          "n": 298,
+          "median": 2.4762499961070716,
+          "p95": 4.688999964855611
+        },
+        "Integrity/evaluation": {
+          "n": 298,
+          "median": 518.5102500254288,
+          "p95": 609.1364999301732
+        },
+        "Token recount": {
+          "n": 298,
+          "median": 28.367299993988127,
+          "p95": 59.90959994960576
+        },
+        "Post-transform repricing": {
+          "n": 298,
+          "median": 17.83945003990084,
+          "p95": 25.953499949537218
+        },
+        "Final policy/pre-dispatch checks": {
+          "n": 300,
+          "median": 15.389450010843575,
+          "p95": 19.499799935147166
+        },
+        "Authentication (baseline work)": {
+          "n": 300,
+          "median": 150.13689995976165,
+          "p95": 179.9802000168711
+        },
+        "TOTAL pre-provider path": {
+          "n": 300,
+          "median": 1169.3018499645405,
+          "p95": 1350.7945999735966
+        },
+        "TOTAL including telemetry": {
+          "n": 300,
+          "median": 1173.438849975355,
+          "p95": 1354.225300019607
+        }
+      },
+      "trusted": {
+        "Duplicate transform": {
+          "n": 300,
+          "median": 12.415949953719974,
+          "p95": 16.094899969175458
+        },
+        "Worker startup/lease": {
+          "n": 300,
+          "median": 0.0,
+          "p95": 0
+        },
+        "Serialization + IPC": {
+          "n": 300,
+          "median": 0.0,
+          "p95": 0
+        },
+        "Integrity/evaluation": {
+          "n": 300,
+          "median": 422.90294996928424,
+          "p95": 488.7146999826655
+        },
+        "Token recount": {
+          "n": 300,
+          "median": 65.38149999687448,
+          "p95": 73.42210004571825
+        },
+        "Post-transform repricing": {
+          "n": 300,
+          "median": 3.2272000098600984,
+          "p95": 10.318799992091954
+        },
+        "Final policy/pre-dispatch checks": {
+          "n": 300,
+          "median": 15.492049977183342,
+          "p95": 19.73189995624125
+        },
+        "Authentication (baseline work)": {
+          "n": 300,
+          "median": 143.56319996295497,
+          "p95": 164.49700004886836
+        },
+        "TOTAL pre-provider path": {
+          "n": 300,
+          "median": 887.6792499795556,
+          "p95": 1004.4586999574676
+        },
+        "TOTAL including telemetry": {
+          "n": 300,
+          "median": 890.8265000209212,
+          "p95": 1006.527699995786
+        }
+      }
+    },
+    "VERY_LARGE": {
+      "isolated": {
+        "Duplicate transform": {
+          "n": 296,
+          "median": 19.427399965934455,
+          "p95": 30.845300061628222
+        },
+        "Worker startup/lease": {
+          "n": 300,
+          "median": 0.046900007873773575,
+          "p95": 0.07960002403706312
+        },
+        "Serialization + IPC": {
+          "n": 296,
+          "median": 3.2968498999252915,
+          "p95": 5.88339997921139
+        },
+        "Integrity/evaluation": {
+          "n": 296,
+          "median": 723.1332999654114,
+          "p95": 837.6938999863341
+        },
+        "Token recount": {
+          "n": 296,
+          "median": 33.46604999387637,
+          "p95": 43.38549997191876
+        },
+        "Post-transform repricing": {
+          "n": 296,
+          "median": 17.07785006146878,
+          "p95": 24.333299952559173
+        },
+        "Final policy/pre-dispatch checks": {
+          "n": 300,
+          "median": 15.024800028186291,
+          "p95": 19.317499944008887
+        },
+        "Authentication (baseline work)": {
+          "n": 300,
+          "median": 145.99030005047098,
+          "p95": 172.221599961631
+        },
+        "TOTAL pre-provider path": {
+          "n": 300,
+          "median": 1502.5944499648176,
+          "p95": 1723.2111999765038
+        },
+        "TOTAL including telemetry": {
+          "n": 300,
+          "median": 1506.2620000098832,
+          "p95": 1727.7425000211224
+        }
+      },
+      "trusted": {
+        "Duplicate transform": {
+          "n": 300,
+          "median": 18.597349990159273,
+          "p95": 27.155400021001697
+        },
+        "Worker startup/lease": {
+          "n": 300,
+          "median": 0.0,
+          "p95": 0
+        },
+        "Serialization + IPC": {
+          "n": 300,
+          "median": 0.0,
+          "p95": 0
+        },
+        "Integrity/evaluation": {
+          "n": 300,
+          "median": 629.7778500593267,
+          "p95": 750.4447000101209
+        },
+        "Token recount": {
+          "n": 300,
+          "median": 69.82669996796176,
+          "p95": 79.33139998931438
+        },
+        "Post-transform repricing": {
+          "n": 300,
+          "median": 3.1383500318042934,
+          "p95": 4.585700109601021
+        },
+        "Final policy/pre-dispatch checks": {
+          "n": 300,
+          "median": 15.094900038093328,
+          "p95": 19.996099988929927
+        },
+        "Authentication (baseline work)": {
+          "n": 300,
+          "median": 143.70189991313964,
+          "p95": 168.11229998711497
+        },
+        "TOTAL pre-provider path": {
+          "n": 300,
+          "median": 1173.7092999974266,
+          "p95": 1340.4214999172837
+        },
+        "TOTAL including telemetry": {
+          "n": 300,
+          "median": 1177.7435000403784,
+          "p95": 1343.8901999033988
+        }
+      }
+    }
+  },
+  "live_calls": 0
+}

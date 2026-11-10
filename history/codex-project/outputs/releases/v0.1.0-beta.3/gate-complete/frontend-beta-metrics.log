@@ -1,0 +1,13 @@
+✔ negative net is shown while provider savings remain zero (1.208ms)
+✔ weighted token reduction and cohort economics (0.2262ms)
+✔ nearest-rank percentiles and explicit missing samples (0.1768ms)
+✔ best, median and worst concern accepted samples only (0.1876ms)
+✔ cohorts have documented fixed boundaries (0.1254ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.3127

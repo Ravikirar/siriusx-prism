@@ -1,0 +1,1204 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-beta2-gemini38-economics-correction\economics_correction.py:2:1
+   |
+ 1 |   """Marginal economics correction, outside frozen RC1 and retained beta builds."""
+ 2 | / from dataclasses import replace
+ 3 | | from decimal import Decimal, ROUND_CEILING
+ 4 | | import math
+ 5 | |
+ 6 | | import prism_gemini38_profile as profile
+ 7 | | from siriusx_beta2.cache_applicability import CacheApplicability, CacheState, CacheReason, EvidenceSource
+ 8 | | from siriusx_beta2.errors import Code
+   | |_____________________________________^
+ 9 |
+10 |   LIMITS = replace(profile.LIMITS, count_reservation_usd='0')
+   |
+help: Organize imports
+   |
+1  | """Marginal economics correction, outside frozen RC1 and retained beta builds."""
+2  + import math
+3  | from dataclasses import replace
+   - from decimal import Decimal, ROUND_CEILING
+   - import math
+4  + from decimal import ROUND_CEILING, Decimal
+5  |
+6  | import prism_gemini38_profile as profile
+   - from siriusx_beta2.cache_applicability import CacheApplicability, CacheState, CacheReason, EvidenceSource
+7  + from siriusx_beta2.cache_applicability import (
+8  +     CacheApplicability,
+9  +     CacheReason,
+10 +     CacheState,
+11 +     EvidenceSource,
+12 + )
+13 | from siriusx_beta2.errors import Code
+   |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> outputs\siriusx-beta2-gemini38-economics-correction\economics_correction.py:57:13
+   |
+55 |                 Code.CACHE if applicability.cache_state is not CacheState.CACHE_INELIGIBLE else
+56 |                 Code.SAVING if not monetary else Code.ACCEPTED)
+57 |       terms = dict(baseline_input_usd=baseline_input, optimized_input_usd=optimized_input,
+   |  _____________^
+58 | |         baseline_output_reservation_usd=output, optimized_output_reservation_usd=output,
+59 | |         incremental_output_reservation_usd=Decimal(0), count_tokens_reservation_usd=count_cost,
+60 | |         execution_usd=execution, latency_penalty_usd=penalty, other_fixed_reservation_usd=other,
+61 | |         baseline_total_usd=baseline_total, optimized_total_usd=optimized_provider + execution + penalty + count_cost + other,
+62 | |         provider_gross_saving_usd=gross, modelled_net_usd=net, modelled_net_percent=percent)
+   | |____________________________________________________________________________________________^
+63 |       return dict(accepted=reason is Code.ACCEPTED, reason=reason.value,
+64 |           monetary_thresholds_passed=monetary, original_tokens=original_tokens,
+   |
+help: Rewrite as a literal
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> outputs\siriusx-beta2-gemini38-economics-correction\economics_correction.py:73:16
+   |
+71 |     applicability = classify(native, receipt)
+72 |     if not privacy or not route_allowed:
+73 |         return dict(strategy='STOP', eligible=False, reason='PRIVACY_OR_ROUTE_BLOCKED')
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+74 |     if not capacity_ready or applicability.cache_state is not CacheState.CACHE_INELIGIBLE:
+75 |         return dict(strategy='NO_OP', eligible=False, reason='CACHE_OR_CAPACITY_UNVERIFIED')
+   |
+help: Rewrite as a literal
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> outputs\siriusx-beta2-gemini38-economics-correction\economics_correction.py:75:16
+   |
+73 |         return dict(strategy='STOP', eligible=False, reason='PRIVACY_OR_ROUTE_BLOCKED')
+74 |     if not capacity_ready or applicability.cache_state is not CacheState.CACHE_INELIGIBLE:
+75 |         return dict(strategy='NO_OP', eligible=False, reason='CACHE_OR_CAPACITY_UNVERIFIED')
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+76 |     result = quote(receipt['tokens'], forwarded_tokens, added_ms, applicability, quality=quality)
+77 |     return dict(strategy='DEDUPLICATE' if result['accepted'] else 'NO_OP',
+   |
+help: Rewrite as a literal
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-beta2-integrity-remediation\integrity_snapshot.py:8:1
+   |
+ 6 |   exact string equality, while all non-reflexive validity checks still run.
+ 7 |   """
+ 8 | / from collections import Counter
+ 9 | | from dataclasses import dataclass, field, replace
+10 | | import json
+11 | | import re
+12 | | from time import perf_counter
+13 | |
+14 | | from siriusx_optimizer import evaluation as old
+15 | | from siriusx_optimizer.enums import QualityStatus
+16 | | from siriusx_optimizer.provenance import provenance_preserved
+17 | | from siriusx_optimizer.strategies.base import verify_transform, protected_chunk
+18 | | from siriusx_optimizer.tool_integrity import validate_tool_chains
+19 | | from siriusx_optimizer.enums import Strategy
+20 | | from siriusx_beta2 import fixtures as f
+   | |_______________________________________^
+help: Organize imports
+   |
+7  | """
+8  + import json
+9  + import re
+10 | from collections import Counter
+11 | from dataclasses import dataclass, field, replace
+   - import json
+   - import re
+12 | from time import perf_counter
+13 |
+14 + from siriusx_beta2 import fixtures as f
+15 | from siriusx_optimizer import evaluation as old
+   - from siriusx_optimizer.enums import QualityStatus
+16 + from siriusx_optimizer.enums import QualityStatus, Strategy
+17 | from siriusx_optimizer.provenance import provenance_preserved
+   - from siriusx_optimizer.strategies.base import verify_transform, protected_chunk
+18 + from siriusx_optimizer.strategies.base import protected_chunk, verify_transform
+19 | from siriusx_optimizer.tool_integrity import validate_tool_chains
+   - from siriusx_optimizer.enums import Strategy
+   - from siriusx_beta2 import fixtures as f
+20 |
+   |
+
+FURB167 [*] Use of regular expression alias `re.M`
+  --> outputs\siriusx-beta2-integrity-remediation\integrity_snapshot.py:58:66
+   |
+56 |     if promises_code_integrity:
+57 |         blocks = tuple(match.group() for match in old.CODE.finditer(text))
+58 |         fences = len(re.findall(r'^[ \t]*(?:`{3,}|~{3,})', text, re.M))
+   |                                                                  ^^^^
+59 |         if fences != 2 * len(blocks):
+60 |             failed.append(old.CheckCode.CODE)
+   |
+help: Replace with `re.MULTILINE`
+   |
+57 |         blocks = tuple(match.group() for match in old.CODE.finditer(text))
+   -         fences = len(re.findall(r'^[ \t]*(?:`{3,}|~{3,})', text, re.M))
+58 +         fences = len(re.findall(r'^[ \t]*(?:`{3,}|~{3,})', text, re.MULTILINE))
+59 |         if fences != 2 * len(blocks):
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-beta2-integrity-remediation\integrity_snapshot.py:102:12
+    |
+100 |         snapshot = TextIntegritySnapshot(original, _identity_result(original, **options))
+101 |         return replace(snapshot.identical_result, evaluator_latency_ms=(perf_counter()-start)*1000)
+102 |     except Exception:
+    |            ^^^^^^^^^
+103 |         # No exception/log/content export; frozen routing stops remain intact.
+104 |         return old.evaluate_representation(original, optimized, **options)
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-beta2-integrity-remediation\integrity_snapshot.py:223:12
+    |
+221 |             return f.integrity(original,optimized,ctx), None
+222 |         delta = prove_delta(snapshot,original,optimized)
+223 |     except Exception:
+    |            ^^^^^^^^^
+224 |         # Unusual/malformed structures take the unmodified reference path.
+225 |         return f.integrity(original,optimized,ctx), None
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-beta2\siriusx_beta2\app.py:2:1
+   |
+ 1 |   """Private synthetic beta gateway. No arbitrary customer-content ingress."""
+ 2 | / import asyncio
+ 3 | | from contextlib import asynccontextmanager
+ 4 | | from decimal import Decimal
+ 5 | | import json
+ 6 | | from pathlib import Path
+ 7 | | import secrets
+ 8 | | from time import perf_counter
+ 9 | | from uuid import uuid4
+10 | |
+11 | | from fastapi import FastAPI, Request
+12 | | from fastapi.responses import JSONResponse, FileResponse, StreamingResponse
+13 | | from siriusx_optimizer.plugins.models import PluginLimits
+14 | | from siriusx_optimizer.plugins.supervisor import PluginSupervisor
+15 | | from siriusx_optimizer.analyzer import AnalysisContext, analyze_request
+16 | | from siriusx_optimizer.contracts import ProviderPricing, ProviderCapabilities
+17 | | from siriusx_optimizer.config import default_policy
+18 | | from siriusx_optimizer.enums import PrivacyStatus
+19 | | from siriusx_optimizer.planner import plan_request
+20 | | from siriusx_optimizer.enums import Strategy
+21 | | from dataclasses import replace
+22 | |
+23 | | from .config import BetaConfig
+24 | | from .controls import Admission, AuthStore, Controls, SpendLedger, ParentLedgerGuard
+25 | | from .errors import BetaError, Code
+26 | | from .economics import quote
+27 | | from .cache_applicability import GEMINI_RULES,CacheRequestMetadata,classify_cache
+28 | | from . import fixtures as f
+29 | | from . import protocol as p
+30 | | from .provider import GeminiProvider
+31 | | from .telemetry import MetadataJournal, record
+   | |______________________________________________^
+help: Organize imports
+   |
+2  | import asyncio
+3  + import json
+4  + import secrets
+5  | from contextlib import asynccontextmanager
+6  + from dataclasses import replace
+7  | from decimal import Decimal
+   - import json
+8  | from pathlib import Path
+   - import secrets
+9  | from time import perf_counter
+10 | from uuid import uuid4
+11 |
+12 | from fastapi import FastAPI, Request
+   - from fastapi.responses import JSONResponse, FileResponse, StreamingResponse
+   - from siriusx_optimizer.plugins.models import PluginLimits
+   - from siriusx_optimizer.plugins.supervisor import PluginSupervisor
+13 + from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+14 | from siriusx_optimizer.analyzer import AnalysisContext, analyze_request
+   - from siriusx_optimizer.contracts import ProviderPricing, ProviderCapabilities
+15 | from siriusx_optimizer.config import default_policy
+   - from siriusx_optimizer.enums import PrivacyStatus
+16 + from siriusx_optimizer.contracts import ProviderCapabilities, ProviderPricing
+17 + from siriusx_optimizer.enums import PrivacyStatus, Strategy
+18 | from siriusx_optimizer.planner import plan_request
+   - from siriusx_optimizer.enums import Strategy
+   - from dataclasses import replace
+19 + from siriusx_optimizer.plugins.models import PluginLimits
+20 + from siriusx_optimizer.plugins.supervisor import PluginSupervisor
+21 |
+   - from .config import BetaConfig
+   - from .controls import Admission, AuthStore, Controls, SpendLedger, ParentLedgerGuard
+   - from .errors import BetaError, Code
+   - from .economics import quote
+   - from .cache_applicability import GEMINI_RULES,CacheRequestMetadata,classify_cache
+22 | from . import fixtures as f
+23 | from . import protocol as p
+24 + from .cache_applicability import GEMINI_RULES, CacheRequestMetadata, classify_cache
+25 + from .config import BetaConfig
+26 + from .controls import Admission, AuthStore, Controls, ParentLedgerGuard, SpendLedger
+27 + from .economics import quote
+28 + from .errors import BetaError, Code
+29 | from .provider import GeminiProvider
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-beta2\siriusx_beta2\app.py:261:24
+    |
+259 |                             or type(value['stream']) is not bool):
+260 |                         raise ValueError
+261 |                 except Exception:
+    |                        ^^^^^^^^^
+262 |                     raise BetaError(Code.INVALID_REQUEST, 400) from None
+263 |                 if value['case'] not in allowed:
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-beta2\siriusx_beta2\app.py:292:16
+    |
+290 |                 status='BLOCKED' if error.status < 500 else 'FAILED', fallback_action='STOP', error_category=error.code.value))
+291 |             raise
+292 |         except Exception:
+    |                ^^^^^^^^^
+293 |             # Unknown faults are never an authorization to dispatch any body.
+294 |             service.controls.set(shutdown=True)
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> outputs\siriusx-beta2\siriusx_beta2\cache_applicability.py:6:1
+  |
+4 |   live traffic to the Gemini profile. No nonce or absent usage proves a miss.
+5 |   """
+6 | / from dataclasses import dataclass
+7 | | from enum import StrEnum
+8 | | import math
+  | |___________^
+help: Organize imports
+  |
+5 | """
+6 + import math
+7 | from dataclasses import dataclass
+8 | from enum import StrEnum
+  - import math
+9 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-beta2\siriusx_beta2\cli.py:2:1
+   |
+ 1 |   """Hidden local enrollment/provider prompt and reversible operator controls."""
+ 2 | / import argparse
+ 3 | | from dataclasses import asdict
+ 4 | | import getpass
+ 5 | | import json
+ 6 | | import os
+ 7 | | from pathlib import Path
+ 8 | | import sys
+ 9 | | from uuid import uuid4
+10 | |
+11 | | from .config import BetaConfig
+12 | | from .controls import AuthStore, Controls, atomic_json
+13 | | from .fixtures import CASES
+   | |___________________________^
+help: Organize imports
+  |
+2 | import argparse
+  - from dataclasses import asdict
+3 | import getpass
+4 | import json
+5 | import os
+6 + import sys
+7 + from dataclasses import asdict
+8 | from pathlib import Path
+  - import sys
+9 | from uuid import uuid4
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-beta2\siriusx_beta2\cli.py:68:13
+   |
+66 |               if not key or len(key) > 256 or any(ord(c) < 33 or ord(c) > 126 for c in key):
+67 |                   raise ValueError
+68 | /             from .app import BetaService, create_app
+69 | |             import uvicorn
+   | |__________________________^
+70 |               service = BetaService(state, config, provider_key=key)
+71 |               del key
+   |
+help: Organize imports
+   |
+67 |                 raise ValueError
+   -             from .app import BetaService, create_app
+68 |             import uvicorn
+69 +
+70 +             from .app import BetaService, create_app
+71 |             service = BetaService(state, config, provider_key=key)
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-beta2\siriusx_beta2\cli.py:75:12
+   |
+73 |             uvicorn.run(create_app(service), host=host, port=8191, workers=1,
+74 |                         access_log=False, log_config=None, log_level='critical')
+75 |     except Exception:
+   |            ^^^^^^^^^
+76 |         # Suppress contexts and tracebacks even for local malformed configuration.
+77 |         print('BETA_OPERATOR_COMMAND_FAILED', file=sys.stderr)
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> outputs\siriusx-beta2\siriusx_beta2\config.py:2:1
+  |
+1 |   """Closed beta policy; monetary values are configured snapshots, not live prices."""
+2 | / from dataclasses import asdict, dataclass
+3 | | from decimal import Decimal
+4 | | import json
+5 | | from pathlib import Path
+6 | |
+7 | | from .protocol import MODEL
+  | |___________________________^
+help: Organize imports
+  |
+1 | """Closed beta policy; monetary values are configured snapshots, not live prices."""
+2 + import json
+3 | from dataclasses import asdict, dataclass
+4 | from decimal import Decimal
+  - import json
+5 | from pathlib import Path
+  |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-beta2\siriusx_beta2\config.py:57:24
+   |
+55 |                     if not number.is_finite() or number < 0 or len(value) > 32:
+56 |                         raise ValueError
+57 |                 except Exception:
+   |                        ^^^^^^^^^
+58 |                     raise ValueError('BETA_CONFIGURATION_INVALID') from None
+59 |             elif type(value) is not int or not 0 < value <= 1000000:
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-beta2\siriusx_beta2\config.py:82:16
+   |
+80 |                 raise ValueError
+81 |             return cls(**values)
+82 |         except Exception:
+   |                ^^^^^^^^^
+83 |             raise ValueError('BETA_CONFIGURATION_INVALID') from None
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-beta2\siriusx_beta2\controls.py:2:1
+   |
+ 1 |   """Durable metadata-only state and deny-by-default operational controls."""
+ 2 | / from contextlib import asynccontextmanager
+ 3 | | import asyncio
+ 4 | | from collections import deque
+ 5 | | from decimal import Decimal
+ 6 | | import hashlib
+ 7 | | import hmac
+ 8 | | import json
+ 9 | | import os
+10 | | from pathlib import Path
+11 | | import re
+12 | | import secrets
+13 | | import sqlite3
+14 | | import time
+15 | | from uuid import UUID
+16 | |
+17 | | from .errors import BetaError, Code
+18 | | from .fixtures import CASES
+19 | | from .kdf import verifier
+   | |_________________________^
+help: Organize imports
+   |
+1  | """Durable metadata-only state and deny-by-default operational controls."""
+   - from contextlib import asynccontextmanager
+2  | import asyncio
+   - from collections import deque
+   - from decimal import Decimal
+3  | import hashlib
+4  | import hmac
+5  | import json
+6  | import os
+   - from pathlib import Path
+7  | import re
+8  | import secrets
+9  | import sqlite3
+10 | import time
+11 + from collections import deque
+12 + from contextlib import asynccontextmanager
+13 + from decimal import Decimal
+14 + from pathlib import Path
+15 | from uuid import UUID
+   |
+
+RUF012 Mutable default value for class attribute
+  --> outputs\siriusx-beta2\siriusx_beta2\controls.py:43:16
+   |
+42 |   class Controls:
+43 |       defaults = {'optimization_enabled': True, 'live_approved': False, 'shutdown': False,
+   |  ________________^
+44 | |                 'privacy_allowed': True, 'route_allowed': True}
+   | |_______________________________________________________________^
+45 |
+46 |       def __init__(self, path):
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-beta2\siriusx_beta2\controls.py:59:16
+   |
+57 |                 raise ValueError
+58 |             return value
+59 |         except Exception:
+   |                ^^^^^^^^^
+60 |             raise BetaError(Code.PRIVACY, 403) from None
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-beta2\siriusx_beta2\controls.py:104:16
+    |
+102 |                     raise ValueError
+103 |             return entries
+104 |         except Exception:
+    |                ^^^^^^^^^
+105 |             raise BetaError(Code.AUTH_REQUIRED, 401) from None
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-beta2\siriusx_beta2\controls.py:145:16
+    |
+143 |                 raise ValueError
+144 |             return client, frozenset(entry['cases'])
+145 |         except Exception:
+    |                ^^^^^^^^^
+146 |             raise BetaError(Code.AUTH_REQUIRED, 401) from None
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-beta2\siriusx_beta2\controls.py:215:16
+    |
+213 |         except BetaError:
+214 |             raise
+215 |         except Exception:
+    |                ^^^^^^^^^
+216 |             raise BetaError(Code.SPEND_LIMIT, 429) from None
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-beta2\siriusx_beta2\controls.py:245:16
+    |
+243 |                     or Decimal(value['spending_cap_usd']) != Decimal(1)):
+244 |                 raise ValueError
+245 |         except Exception:
+    |                ^^^^^^^^^
+246 |             raise BetaError(Code.SPEND_LIMIT, 429) from None
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> outputs\siriusx-beta2\siriusx_beta2\economics.py:2:1
+  |
+1 |   """Cache-conservative decision accounting. Never infer an uncached baseline."""
+2 | / from dataclasses import dataclass, asdict
+3 | | from decimal import Decimal, ROUND_CEILING
+4 | | import math
+5 | | from .errors import Code
+6 | | from .cache_applicability import CacheApplicability
+  | |___________________________________________________^
+help: Organize imports
+  |
+1 | """Cache-conservative decision accounting. Never infer an uncached baseline."""
+  - from dataclasses import dataclass, asdict
+  - from decimal import Decimal, ROUND_CEILING
+2 | import math
+  - from .errors import Code
+3 + from dataclasses import asdict, dataclass
+4 + from decimal import ROUND_CEILING, Decimal
+5 +
+6 | from .cache_applicability import CacheApplicability
+7 + from .errors import Code
+8 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-beta2\siriusx_beta2\fixtures.py:2:1
+   |
+ 1 |   """Public fictional fixtures. Content exists only in active calls, never journals."""
+ 2 | / import json
+ 3 | | from dataclasses import replace
+ 4 | | from time import perf_counter, process_time
+ 5 | |
+ 6 | | from . import protocol as p
+ 7 | | from siriusx_optimizer.analyzer import AnalysisContext, analyze_request
+ 8 | | from siriusx_optimizer.config import default_policy
+ 9 | | from siriusx_optimizer.enums import PrivacyStatus, QualityStatus, Strategy
+10 | | from siriusx_optimizer.evaluation import evaluate_representation
+11 | | from siriusx_optimizer.fallback import FallbackController
+12 | | from siriusx_optimizer.planner import plan_request
+13 | | from siriusx_optimizer.strategies import (
+14 | |     ChunkPermissions,
+15 | |     DeduplicateStrategy,
+16 | |     ExecutionContext,
+17 | | )
+18 | | from siriusx_optimizer.strategies.base import clone_payload, verify_transform
+19 | | from siriusx_optimizer.strategy_estimator import StrategyProjection, estimate_strategy
+20 | | from siriusx_optimizer.structure import inspect_structure
+21 | | from siriusx_optimizer.tokenization import HeuristicTokenCounter
+22 | | from siriusx_optimizer.tool_integrity import validate_tool_transform
+   | |____________________________________________________________________^
+23 |
+24 |   SIZES = {'SMALL': 80, 'MEDIUM': 320, 'LARGE': 800}
+   |
+help: Organize imports
+   |
+5  |
+   - from . import protocol as p
+6  | from siriusx_optimizer.analyzer import AnalysisContext, analyze_request
+--------------------------------------------------------------------------------
+22 |
+23 + from . import protocol as p
+24 +
+25 | SIZES = {'SMALL': 80, 'MEDIUM': 320, 'LARGE': 800}
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> outputs\siriusx-beta2\siriusx_beta2\protocol.py:2:1
+  |
+1 |   """Reviewed native Gemini parser, inherited from successful calibration. No persistence."""
+2 | / import json, re
+3 | | from decimal import Decimal
+  | |___________________________^
+4 |   MODEL = "gemini-3.1-flash-lite"
+5 |   class Stop(ValueError):
+  |
+help: Organize imports
+  |
+1 | """Reviewed native Gemini parser, inherited from successful calibration. No persistence."""
+  - import json, re
+2 + import json
+3 + import re
+4 | from decimal import Decimal
+5 +
+6 | MODEL = "gemini-3.1-flash-lite"
+  |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-beta2\siriusx_beta2\protocol.py:42:12
+   |
+40 |         return {'promptTokenCount': prompt, 'cachedContentTokenCount': cached,
+41 |             'candidatesTokenCount': output, 'thoughtsTokenCount': thoughts, 'totalTokenCount': total}
+42 |     except Exception:
+   |            ^^^^^^^^^
+43 |         raise Stop('USAGE_INVALID') from None
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-beta2\siriusx_beta2\protocol.py:88:12
+   |
+86 |     except Stop:
+87 |         raise
+88 |     except Exception:
+   |            ^^^^^^^^^
+89 |         raise Stop('QUALITY_FAIL') from None
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-beta2\siriusx_beta2\protocol.py:144:16
+    |
+142 |         except Stop:
+143 |             raise
+144 |         except Exception:
+    |                ^^^^^^^^^
+145 |             raise Stop('STREAM_INVALID') from None
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> outputs\siriusx-beta2\siriusx_beta2\provider.py:2:1
+  |
+1 |   """Native accounting adapter; fixed route, timeout, no redirects or retries."""
+2 | / import time
+3 | | import httpx
+4 | |
+5 | | from siriusx_optimizer.gateway.security import disable_transport_logging
+6 | | from . import protocol as p
+7 | | from .errors import BetaError, Code
+  | |___________________________________^
+8 |
+9 |   BASE = 'https://generativelanguage.googleapis.com/v1beta/models/' + p.MODEL
+  |
+help: Organize imports
+  |
+2 | import time
+3 +
+4 | import httpx
+  -
+5 | from siriusx_optimizer.gateway.security import disable_transport_logging
+6 +
+7 | from . import protocol as p
+  |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-beta2\siriusx_beta2\provider.py:51:16
+   |
+49 |         except httpx.TimeoutException:
+50 |             raise BetaError(Code.TIMEOUT, 504) from None
+51 |         except Exception:
+   |                ^^^^^^^^^
+52 |             raise BetaError(Code.UPSTREAM, 502) from None
+53 |         finally:
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-beta2\siriusx_beta2\provider.py:61:16
+   |
+59 |         try:
+60 |             return p.integer(value['totalTokens'], zero=False)
+61 |         except Exception:
+   |                ^^^^^^^^^
+62 |             raise BetaError(Code.ACCOUNTING, 502) from None
+   |
+
+RUF059 Unpacked variable `done` is never used
+  --> outputs\siriusx-beta2\siriusx_beta2\provider.py:83:23
+   |
+81 |             else:
+82 |                 value = await self._json(response)
+83 |                 text, done = p.candidate(value, final=True)
+   |                       ^^^^
+84 |                 counts, model = p.usage(value), p.model_id(value['modelVersion'])
+85 |             return text, counts, model, ttft, (time.perf_counter() - start) * 1000
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-beta2\siriusx_beta2\provider.py:90:16
+   |
+88 |         except httpx.TimeoutException:
+89 |             raise BetaError(Code.TIMEOUT, 504) from None
+90 |         except Exception:
+   |                ^^^^^^^^^
+91 |             raise BetaError(Code.UPSTREAM, 502) from None
+92 |         finally:
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-beta2\siriusx_beta2\telemetry.py:2:1
+   |
+ 1 |   """Closed metadata journal; values and keys cannot carry arbitrary content."""
+ 2 | / from dataclasses import asdict, dataclass
+ 3 | | from datetime import datetime, timezone
+ 4 | | from decimal import Decimal
+ 5 | | import json
+ 6 | | import math
+ 7 | | import os
+ 8 | | from pathlib import Path
+ 9 | | import threading
+10 | | from uuid import UUID
+11 | |
+12 | | from .errors import Code
+13 | | from .protocol import MODEL
+14 | | from .cache_applicability import CacheApplicability,CacheState,CacheReason,EvidenceSource
+   | |_________________________________________________________________________________________^
+help: Organize imports
+   |
+1  | """Closed metadata journal; values and keys cannot carry arbitrary content."""
+2  + import json
+3  + import math
+4  + import os
+5  + import threading
+6  | from dataclasses import asdict, dataclass
+7  | from datetime import datetime, timezone
+8  | from decimal import Decimal
+   - import json
+   - import math
+   - import os
+9  | from pathlib import Path
+   - import threading
+10 | from uuid import UUID
+11 |
+12 + from .cache_applicability import (
+13 +     CacheApplicability,
+14 +     CacheReason,
+15 +     CacheState,
+16 +     EvidenceSource,
+17 + )
+18 | from .errors import Code
+19 | from .protocol import MODEL
+   - from .cache_applicability import CacheApplicability,CacheState,CacheReason,EvidenceSource
+20 |
+   |
+
+DTZ007 Naive datetime constructed using `datetime.datetime.strptime()` without %z
+  --> outputs\siriusx-beta2\siriusx_beta2\telemetry.py:76:21
+   |
+74 |             if type(value[name]) is not str or str(UUID(value[name])) != value[name]:
+75 |                 raise ValueError
+76 |         timestamp = datetime.strptime(value['timestamp_bucket'], '%Y-%m-%dT%H:00:00Z')
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+77 |         if timestamp.strftime('%Y-%m-%dT%H:00:00Z') != value['timestamp_bucket']:
+78 |             raise ValueError
+   |
+help: Call `.replace(tzinfo=<timezone>)` or `.astimezone()` to convert to an aware datetime
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-beta2\siriusx_beta2\telemetry.py:121:12
+    |
+119 |             raise ValueError
+120 |         return value
+121 |     except Exception:
+    |            ^^^^^^^^^
+122 |         raise ValueError('BETA_TELEMETRY_REJECTED') from None
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-beta2\siriusx_beta2\worker.py:2:1
+   |
+ 1 |   """One-shot supervised beta work. Only public fixture IDs and counts cross IPC."""
+ 2 | / from dataclasses import replace
+ 3 | | from time import perf_counter
+ 4 | |
+ 5 | | from siriusx_optimizer.config import default_policy
+ 6 | | from siriusx_optimizer.contracts import ProviderPricing, ProviderCapabilities
+ 7 | | from siriusx_optimizer.enums import Strategy
+ 8 | | from siriusx_optimizer.fallback import FallbackController
+ 9 | | from siriusx_optimizer.strategies import DeduplicateStrategy
+10 | | from siriusx_optimizer.tokenization import TokenCount
+11 | |
+12 | | from .config import BetaConfig
+13 | | from . import fixtures as f
+   | |___________________________^
+help: Organize imports
+   |
+5  | from siriusx_optimizer.config import default_policy
+   - from siriusx_optimizer.contracts import ProviderPricing, ProviderCapabilities
+6  + from siriusx_optimizer.contracts import ProviderCapabilities, ProviderPricing
+7  | from siriusx_optimizer.enums import Strategy
+--------------------------------------------------------------------------------
+11 |
+12 + from . import fixtures as f
+13 | from .config import BetaConfig
+   - from . import fixtures as f
+14 |
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-beta2\siriusx_beta2\worker.py:52:12
+   |
+50 |     except f.p.Stop:
+51 |         return {'quality': 'FAIL', 'reason': 'QUALITY_BELOW_FLOOR', 'transform_ms': (perf_counter()-start)*1000}
+52 |     except Exception:
+   |            ^^^^^^^^^
+53 |         return {'quality': 'UNKNOWN', 'reason': 'EVALUATOR_FAILED', 'transform_ms': (perf_counter()-start)*1000}
+54 |     gate = FallbackController().handle_execution(result, features, pricing, caps, policy,
+   |
+
+RUF059 Unpacked variable `ratio` is never used
+   --> outputs\siriusx-optimized-beta-preflight\beta_tranche.py:112:5
+    |
+111 | def offline_candidate(index, cohort, protocol):
+112 |     ratio, style, original = candidate(index, cohort)
+    |     ^^^^^
+113 |     transformed, integrity = cohort.transform(original)
+114 |     before, after = cohort.native(original), cohort.native(transformed)
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-optimized-beta-preflight\live_policy.py:2:1
+   |
+ 1 |   """Runtime gates for the six receipt-bound synthetic workloads only."""
+ 2 | / from dataclasses import replace
+ 3 | | from hashlib import sha256
+ 4 | | from time import perf_counter
+ 5 | |
+ 6 | | import beta_tranche as beta
+ 7 | | import calibration
+ 8 | | import high_duplicate_cohort as cohort
+ 9 | | import mini_policy
+10 | | import native_protocol as protocol
+11 | | from siriusx_beta2 import fixtures
+12 | | from siriusx_optimizer.enums import Strategy
+13 | | from siriusx_optimizer.planner import plan_request
+14 | | from siriusx_optimizer.plugins import PluginSpec, PluginSupervisor
+15 | | from siriusx_optimizer.plugins.models import PluginCode, failure
+16 | | from siriusx_optimizer.strategy_estimator import StrategyProjection, estimate_strategy
+17 | | from siriusx_optimizer.strategies.base import clone_payload, verify_transform
+18 | | from siriusx_optimizer.tool_integrity import validate_tool_transform
+   | |____________________________________________________________________^
+19 |
+20 |   ALLOWED = frozenset((2, 3, 5, 6, 8, 9))
+   |
+help: Organize imports
+   |
+15 | from siriusx_optimizer.plugins.models import PluginCode, failure
+16 + from siriusx_optimizer.strategies.base import clone_payload, verify_transform
+17 | from siriusx_optimizer.strategy_estimator import StrategyProjection, estimate_strategy
+   - from siriusx_optimizer.strategies.base import clone_payload, verify_transform
+18 | from siriusx_optimizer.tool_integrity import validate_tool_transform
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-optimized-beta-preflight\live_policy.py:61:12
+   |
+59 |         outcome = supervisor.call(PluginSpec(module='live_worker', function='transform'),
+60 |             {'index': index}, timeout_ms=remaining)
+61 |     except Exception:
+   |            ^^^^^^^^^
+62 |         calibration.guard()
+63 |         raise calibration.Stop('OPTIMIZER_FAILED') from None
+   |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> outputs\siriusx-optimized-beta-preflight\live_policy.py:98:22
+    |
+ 96 |       if final_elapsed > 500:
+ 97 |           raise calibration.Stop('LATENCY_GATE_FAIL')
+ 98 |       return outbound, dict(strategy='DEDUPLICATE', reason='DEDUPLICATE_ACCEPTED',
+    |  ______________________^
+ 99 | |         quality='PASS', fallback_action='NONE', transform_ms=value['transform_ms'],
+100 | |         worker_ms=value['worker_ms'], capacity_ready=True,
+101 | |         optimization_ms=final_elapsed, economic_quote=revised)
+    | |______________________________________________________________^
+help: Rewrite as a literal
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-optimized-beta-preflight\live_run.py:2:1
+   |
+ 1 |   """Single-use, receipt-bound six-workload live beta. No retry or public gateway change."""
+ 2 | / import asyncio
+ 3 | | from decimal import Decimal
+ 4 | | import getpass
+ 5 | | from hashlib import sha256
+ 6 | | import json
+ 7 | | import logging
+ 8 | | import os
+ 9 | | from pathlib import Path
+10 | | import sys
+11 | | from statistics import median
+12 | | from time import perf_counter
+13 | | from uuid import uuid4
+14 | | import warnings
+15 | |
+16 | | import httpx
+   | |____________^
+17 |
+18 |   HERE = Path(__file__).resolve().parent
+   |
+help: Organize imports
+   |
+2  | import asyncio
+   - from decimal import Decimal
+3  | import getpass
+   - from hashlib import sha256
+4  | import json
+5  | import logging
+6  | import os
+7  + import sys
+8  + import warnings
+9  + from decimal import Decimal
+10 + from hashlib import sha256
+11 | from pathlib import Path
+   - import sys
+12 | from statistics import median
+13 | from time import perf_counter
+14 | from uuid import uuid4
+   - import warnings
+15 |
+   |
+
+FURB157 [*] Verbose expression in `Decimal` constructor
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:132:74
+    |
+130 |         raise calibration.Stop('TRANCHE_SPENDING_CAP')
+131 |     current = ledger.snapshot()
+132 |     if Decimal(current['lifetime_reserved_usd']) + RESERVATION > Decimal('1'):
+    |                                                                          ^^^
+133 |         raise calibration.Stop('STAGING_SPENDING_CAP')
+134 |     return current
+    |
+help: Replace with `1`
+    |
+131 |     current = ledger.snapshot()
+    -     if Decimal(current['lifetime_reserved_usd']) + RESERVATION > Decimal('1'):
+132 +     if Decimal(current['lifetime_reserved_usd']) + RESERVATION > Decimal(1):
+133 |         raise calibration.Stop('STAGING_SPENDING_CAP')
+    |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:154:12
+    |
+152 |                                         'INCOMPLETE_PROVIDER_FAILURE')
+153 |                        for row in rows) if state['stage'] != 'RUNNING' else 0
+154 |       return dict(stage=state['stage'], stop_reason=state['stop_reason'],
+    |  ____________^
+155 | |         workloads_attempted=len(rows), matched_pairs_completed=len(completed),
+156 | |         provider_unavailable=sum(row['status'] in ('PROVIDER_UNAVAILABLE', 'OPTIMIZED_PROVIDER_UNAVAILABLE',
+157 | |                                                   'INCOMPLETE_PROVIDER_FAILURE')
+158 | |                                  for row in rows),
+159 | |         direct_provider_errors=sum(op['route'] == 'DIRECT' and op['attempted'] and
+160 | |             (beta.provider_unavailable(op['http_status']) or op['error'] in ('PROVIDER_PROTOCOL_ERROR', 'PROVIDER_TIMEOUT')) for op…
+161 | |         optimized_provider_errors=sum(op['route'] == 'SIRIUSX' and op['attempted'] and
+162 | |             (beta.provider_unavailable(op['http_status']) or op['error'] in ('PROVIDER_PROTOCOL_ERROR', 'PROVIDER_TIMEOUT')) for op…
+163 | |         unclassified_transport_errors=len(unknown_transport_errors),
+164 | |         optimized_requests_completed=sum(op['route'] == 'SIRIUSX' and op['completed'] for op in operations),
+165 | |         no_ops=state['no_ops'], blocked=state['blocked']+unresolved,
+166 | |         baseline_input_tokens=before, optimized_input_tokens=after, tokens_removed=before-after,
+167 | |         aggregate_reduction_percent=str(Decimal(before-after)*100/before) if before else None,
+168 | |         verified_provider_input_saving_usd=str(gross),
+169 | |         verified_saving_percent=str(gross*100/baseline) if baseline else None,
+170 | |         siriusx_execution_cost_usd=str(execution), modeled_net_saving_usd=str(net),
+171 | |         modeled_net_saving_percent=str(net*100/policy_baseline) if policy_baseline else None,
+172 | |         optimization_latency_p50_ms=median(latency) if latency else None,
+173 | |         optimization_latency_max_ms=max(latency) if latency else None,
+174 | |         quality_pass=len(completed), quality_fail=state['quality_fail'],
+175 | |         provider_failures=len(provider_http_errors)+len(unknown_transport_errors),
+176 | |         confirmed_http_429_5xx=len(provider_http_errors), privacy_incidents=state['privacy_incidents'],
+177 | |         tool_integrity_incidents=state['tool_integrity_incidents'],
+178 | |         secret_incidents=state['secret_incidents'],
+179 | |         generation_attempts=sum(op['attempted'] for op in operations),
+180 | |         generation_completions=sum(op['completed'] for op in operations),
+181 | |         tranche_reserved_usd=str(tranche_reserved(operations)),
+182 | |         lifetime_reserved_usd=ledger.snapshot()['lifetime_reserved_usd'],
+183 | |         spending_cap_usd='1', completed_pair_metrics=completed)
+    | |_______________________________________________________________^
+help: Rewrite as a literal
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:209:19
+    |
+207 |       lines += [f"Confirmed HTTP 429/5xx: {summary['confirmed_http_429_5xx']}"]
+208 |       if summary['unclassified_transport_errors']:
+209 |           lines += ['DIRECT transport/protocol failure had no observed HTTP status; root cause is unverified. '
+    |  ___________________^
+210 | |                   'It is not classified as provider unavailability, SiriusX optimization failure, quality failure, '
+211 | |                   'cache failure, or economic failure. No retry occurred.']
+    | |__________________________________________________________________________^
+212 |       lines += ['', f"Generation attempts/completions: {summary['generation_attempts']}/{summary['generation_completions']}",
+213 |                 f"New tranche reservation: ${summary['tranche_reserved_usd']} / ${SUBCAP}",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:243:13
+    |
+241 |       observer.HERE = RUN/'observer'
+242 |       (observer.HERE/'run').mkdir(parents=True, exist_ok=True)
+243 |       state = dict(stage='RUNNING', source='LIVE' if transport is None else 'TEST_DATA',
+    |  _____________^
+244 | |         stop_reason=None, rows=[], no_ops=0, blocked=0,
+245 | |         quality_fail=0, privacy_incidents=0, tool_integrity_incidents=0, secret_incidents=0)
+    | |____________________________________________________________________________________________^
+246 |       operations = []
+247 |       diagnostics = []
+    |
+help: Rewrite as a literal
+
+F841 [*] Local variable `error` is assigned to but never used
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:274:36
+    |
+272 |                 pair=pair, route=route, expected=expected, source='LIVE_GEMINI_COUNT_TOKENS',
+273 |                 diagnostics=diagnostics, **kwargs)
+274 |         except calibration.Stop as error:
+    |                                    ^^^^^
+275 |             save('diagnostics.json', diagnostics)
+276 |             if len(operations) == old_count:
+    |
+help: Remove assignment to unused variable `error`
+    |
+273 |                 diagnostics=diagnostics, **kwargs)
+    -         except calibration.Stop as error:
+274 +         except calibration.Stop:
+275 |             save('diagnostics.json', diagnostics)
+    |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:305:23
+    |
+303 |                       break
+304 |                   label = f'SYN-{index:02d}'
+305 |                   row = dict(pair=label, status='PENDING', direct=None, optimized=None,
+    |  _______________________^
+306 | |                     before_receipt=chosen[label]['original_receipt'],
+307 | |                     after_receipt=chosen[label]['transformed_receipt'], economics=None, completed=False)
+    | |________________________________________________________________________________________________________^
+308 |                   state['rows'].append(row); save('state.json', state)
+309 |                   try:
+    |
+help: Rewrite as a literal
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:395:34
+    |
+393 |                   if stop_on_first_pair_failure and index == IDS[0] and not row['completed']:
+394 |                       state.update(stage='STOPPED', stop_reason='BLOCKED_RESULT'); break
+395 |                   print(json.dumps(dict(pair=label, status=row['status'],
+    |  __________________________________^
+396 | |                     removed=proof['actual_tokens_removed'], optimization_ms=preparation['optimization_ms'])), flush=True)
+    | |___________________________________________________________________________________________________________^
+397 |           provisional = metrics(state['rows'], operations, state, ledger)
+398 |           if state['stage'] == 'RUNNING':
+    |
+help: Rewrite as a literal
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:415:12
+    |
+413 |     except BetaError as error:
+414 |         state.update(stage='STOPPED', stop_reason=error.code.value)
+415 |     except Exception:
+    |            ^^^^^^^^^
+416 |         state.update(stage='STOPPED', stop_reason='LIVE_BETA_FAILED_CLOSED')
+417 |     finally:
+    |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:420:29
+    |
+418 |         save('state.json', state)
+419 |         save('diagnostics.json', diagnostics)
+420 |         save('budget.json', dict(before=budget_before, after=ledger.snapshot()))
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+421 |         summary = metrics(state['rows'], operations, state, ledger)
+422 |         write_report(summary)
+    |
+help: Rewrite as a literal
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:454:35
+    |
+452 |           supervisor.startup(warm_workers=2, timeout_seconds=15)
+453 |           if not supervisor.ready(): raise calibration.Stop('WORKER_NOT_READY')
+454 |           save('prompt-ready.json', dict(ready=True, pid=os.getpid(), model='gemini-3.8-flash',
+    |  ___________________________________^
+455 | |             maximum_generations=12, tranche_subcap_usd=str(SUBCAP),
+456 | |             worker_capacity_ready=True))
+    | |_______________________________________^
+457 |           print('LIVE OPTIMIZED BETA: six fixed workloads, at most 12 generations, no retries.', flush=True)
+458 |           print('Hidden Gemini key prompt ready. Shared $1 ledger and $0.22 tranche cap retained.', flush=True)
+    |
+help: Rewrite as a literal
+
+BLE001 Do not catch blind exception: `Exception`
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:468:12
+    |
+466 |             print('OPTIMIZED PRIVATE BETA: PASSED\nLIVE SAVINGS VERIFIED', flush=True)
+467 |         return 0 if result['stage'] == 'PASSED' else 1
+468 |     except Exception:
+    |            ^^^^^^^^^
+469 |         print('LIVE_BETA_STOPPED: LOCAL_POLICY_OR_INPUT_FAILURE', flush=True)
+470 |         return 1
+    |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> outputs\siriusx-optimized-beta-preflight\live_run.py:474:35
+    |
+472 |         key = None
+473 |         supervisor.close()
+474 |         save('prompt-ready.json', dict(ready=False, pid=os.getpid(), model='gemini-3.8-flash'))
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Rewrite as a literal
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> outputs\siriusx-optimized-mini-tranche\mini_policy.py:2:1
+   |
+ 1 |   """Metadata admission plus existing planner, executor and integrity checks."""
+ 2 | / from dataclasses import replace
+ 3 | | from decimal import Decimal
+ 4 | | from hashlib import sha256
+ 5 | | from time import perf_counter, monotonic
+ 6 | |
+ 7 | | import calibration
+ 8 | | import count_only
+ 9 | | import economics_correction as e
+10 | | import high_duplicate_cohort as h
+11 | | import mini_worker
+12 | | import native_protocol as p
+13 | | import prism_gemini38_profile as profile
+14 | | from siriusx_beta2 import fixtures as f
+15 | | from siriusx_optimizer.enums import Strategy, ReasonCode
+16 | | from siriusx_optimizer.planner import plan_request, fallback_decision
+17 | | from siriusx_optimizer.plugins import PluginSupervisor, PluginSpec
+18 | | from siriusx_optimizer.plugins.models import PluginCode, PluginLimits, failure
+19 | | from siriusx_optimizer.strategy_estimator import StrategyProjection, estimate_strategy
+20 | | from siriusx_optimizer.strategies.base import clone_payload, verify_transform
+21 | | from siriusx_optimizer.tool_integrity import validate_tool_transform
+   | |____________________________________________________________________^
+help: Organize imports
+   |
+4  | from hashlib import sha256
+   - from time import perf_counter, monotonic
+5  + from time import monotonic, perf_counter
+6  |
+--------------------------------------------------------------------------------
+14 | from siriusx_beta2 import fixtures as f
+   - from siriusx_optimizer.enums import Strategy, ReasonCode
+   - from siriusx_optimizer.planner import plan_request, fallback_decision
+   - from siriusx_optimizer.plugins import PluginSupervisor, PluginSpec
+15 + from siriusx_optimizer.enums import ReasonCode, Strategy
+16 + from siriusx_optimizer.planner import fallback_decision, plan_request
+17 + from siriusx_optimizer.plugins import PluginSpec, PluginSupervisor
+18 | from siriusx_optimizer.plugins.models import PluginCode, PluginLimits, failure
+19 + from siriusx_optimizer.strategies.base import clone_payload, verify_transform
+20 | from siriusx_optimizer.strategy_estimator import StrategyProjection, estimate_strategy
+   - from siriusx_optimizer.strategies.base import clone_payload, verify_transform
+21 | from siriusx_optimizer.tool_integrity import validate_tool_transform
+   |
+
+F401 [*] `prism_gemini38_profile` imported but unused
+  --> outputs\siriusx-optimized-mini-tranche\mini_policy.py:13:34
+   |
+11 | import mini_worker
+12 | import native_protocol as p
+13 | import prism_gemini38_profile as profile
+   |                                  ^^^^^^^
+14 | from siriusx_beta2 import fixtures as f
+15 | from siriusx_optimizer.enums import Strategy, ReasonCode
+   |
+help: Remove unused import: `prism_gemini38_profile`
+   |
+12 | import native_protocol as p
+   - import prism_gemini38_profile as profile
+13 | from siriusx_beta2 import fixtures as f
+   |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> outputs\siriusx-optimized-mini-tranche\mini_policy.py:67:31
+   |
+65 |       def no_op(reason):
+66 |           guard()
+67 |           return native_before, dict(strategy='NO_OP', reason=reason, quality='UNKNOWN',
+   |  _______________________________^
+68 | |             fallback_action='RAW_FORWARD', transform_ms=0,
+69 | |             optimization_ms=(perf_counter()-started)*1000, capacity_ready=False)
+   | |________________________________________________________________________________^
+70 |       admission = proof(native_before, native_after, before, after, ready=supervisor.ready())
+71 |       if not admission.get('eligible'):
+   |
+help: Rewrite as a literal
+
+BLE001 Do not catch blind exception: `Exception`
+  --> outputs\siriusx-optimized-mini-tranche\mini_policy.py:91:12
+   |
+89 |         outcome = supervisor.call(PluginSpec(module='mini_worker', function='transform'),
+90 |             {'case': case}, timeout_ms=remaining)
+91 |     except Exception:
+   |            ^^^^^^^^^
+92 |         guard()
+93 |         fallback = fallback_decision(features, ctx.pricing, ctx.capabilities, ctx.policy, ReasonCode.OPTIMIZER_FAILED)
+   |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> outputs\siriusx-optimized-mini-tranche\mini_policy.py:128:22
+    |
+126 |           return no_op(revised['reason'])
+127 |       guard()
+128 |       return outbound, dict(strategy='DEDUPLICATE', reason='DEDUPLICATE_ACCEPTED',
+    |  ______________________^
+129 | |         quality='PASS', fallback_action='NONE', transform_ms=value['transform_ms'],
+130 | |         worker_ms=value['worker_ms'], capacity_ready=True,
+131 | |         optimization_ms=(perf_counter()-started)*1000, economic_quote=revised)
+    | |______________________________________________________________________________^
+help: Rewrite as a literal
+
+Found 63 errors.
+[*] 21 fixable with the `--fix` option (16 hidden fixes can be enabled with the `--unsafe-fixes` option).

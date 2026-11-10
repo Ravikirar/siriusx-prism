@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "image_digest": "sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe",
+  "files_inspected": 3566,
+  "application_bytecode_files": 0,
+  "pinned_interpreter_stdlib_bytecode_files": 156,
+  "forbidden_files_or_secret_markers": 0,
+  "image_archive": "siriusx-image-0.1.0-rc.1.tar.gz",
+  "size_bytes": 27595247,
+  "sha256": "fce5dae7371fdcc353386ad76b99db3fcaf737f908ce008f983d2997fb3a87a2",
+  "final_layer_count": 1,
+  "removed_package_bytes_in_final_ancestor_layers": false
+}

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools==82.0.1", "wheel==0.46.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "siriusx-prism-beta9-overlay"
+version = "0.1.0b9"
+description = "Inception owner completion budget fix for SiriusX Prism"
+requires-python = ">=3.12"
+dependencies = ["siriusx-prism-beta8-overlay==0.1.0b8", "fastapi>=0.115,<1", "httpx>=0.28,<1", "uvicorn>=0.34,<1"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["siriusx_beta9*"]

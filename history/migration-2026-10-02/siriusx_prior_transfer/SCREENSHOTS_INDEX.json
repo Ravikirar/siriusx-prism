@@ -1,0 +1,18 @@
+[
+  {
+    "file": "screenshots/inception-launch-lock.png",
+    "status": "COPIED_USER_SUPPLIED_IMAGE"
+  },
+  {
+    "file": "screenshots/inception-nonstream-results.png",
+    "status": "COPIED_USER_SUPPLIED_IMAGE"
+  },
+  {
+    "file": "screenshots/inception-checkpoint-stop.png",
+    "status": "COPIED_USER_SUPPLIED_IMAGE"
+  },
+  {
+    "file": "screenshots/gemini-launch-stop.png",
+    "status": "COPIED_USER_SUPPLIED_IMAGE"
+  }
+]

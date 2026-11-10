@@ -1,0 +1,16 @@
+include pyproject.toml README.md SECURITY.md PRIVACY.md Dockerfile .dockerignore docker-compose*.yml .env.example
+recursive-include siriusx_optimizer *.py *.json *.html *.css *.mjs
+recursive-include requirements *.lock *.in
+recursive-include dashboard *.html *.css *.mjs package.json package-lock.json
+recursive-exclude dashboard/tests *
+recursive-include scripts *.py *.sh
+recursive-exclude scripts/verification *
+recursive-include config *.json
+global-exclude *.py[cod] __pycache__ .env
+prune tests
+prune dist
+prune work
+prune .git
+prune .pytest_cache
+prune .ruff_cache
+prune siriusx_optimizer.egg-info

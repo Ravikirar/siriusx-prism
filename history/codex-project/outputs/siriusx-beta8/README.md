@@ -1,0 +1,11 @@
+# SiriusX Prism 0.1.0-beta.8
+
+Beta.8 changes only the Inception owner response-validation path. Beta.7 and all earlier releases remain unchanged. The Beta.7 phase deadlines, owner admission, privacy and route controls, per-user/shared spend holds, circuit breaker, NO_OP optimizer policy, and no-retry behavior remain inherited.
+
+The successful historical staging harness extracted assistant content with `message.get("content") or ""` and accepted extra response fields. Beta.7 instead required a nonempty string and an explicit `finish_reason == "stop"`, while rejecting all other completion shapes with one generic 502. The live response body was intentionally not retained, so its exact incompatible field is **unknown**. Beta.8 ports the staging harness's safe flat/nested usage handling into a single closed owner normalizer, preserves provider usage as validated numeric fields, and ignores bounded harmless extras. It accepts absent/null usage as unavailable and nullable optional fields. Tool calls, non-stop finishes, non-text assistant content, and unsupported structured-output requests remain blocked by existing policy. Historical staging code remains as frozen evidence, not a runtime parser.
+
+The official [Inception chat-completion example](https://docs.inceptionlabs.ai/api-reference/chat/create-a-chat-completion) (retrieved 2026-09-30) shows `mercury-2.5`, a single assistant text choice with `finish_reason: stop`, and flat `reasoning_tokens` and `cached_input_tokens` usage fields. Beta.8 tests that shape offline. No live response body was captured or inferred from the example.
+
+Validation failures produce a separate metadata-only `response-validation-beta8.jsonl` entry with a fixed code, path, expected/observed type, recognized top-level field names, unknown field count, and required-field presence. Unknown field *names* are not retained. Values, generated text, arguments, credentials, and full bodies are not written. The owner API still returns the generic upstream error.
+
+Use `siriusx_beta8.service.InceptionOwnerService` with `siriusx_beta8.app.create_app`. The Gemini route is inherited unchanged from Beta.7. Credentials are provided only to runtime service memory. The release gate and packaged smoke make no provider calls.

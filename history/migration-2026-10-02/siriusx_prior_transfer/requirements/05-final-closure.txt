@@ -1,0 +1,320 @@
+Continue the existing SiriusX Context Optimizer repository.
+
+This is the FINAL CROSS-PLATFORM RELEASE GATE before packaging.
+
+DO NOT package.
+DO NOT deploy.
+DO NOT add product features.
+DO NOT weaken any existing tests or safety invariants.
+
+CURRENT VERIFIED WINDOWS STATUS
+
+- 1,434 Python tests passed
+- 0 failed
+- 15/15 dashboard tests passed
+- Mypy passed
+- Ruff passed
+- Browser checks passed
+- P0 = 0
+- P1 = 0
+- synchronous Process.start() has been removed from PluginSupervisor.call()
+- gateway prewarms supervised workers during ASGI startup
+- each isolated worker executes one request and is then terminated/reaped
+- callback isolation bypass has been eliminated
+- nested/lambda/unisolatable callbacks remain rejected
+- privacy/fallback semantics remain unchanged
+
+REMAINING RELEASE QUESTION
+
+POSIX/Linux lifecycle and cleanup have not yet been independently verified.
+
+MISSION
+
+Verify the exact current tree on Linux/POSIX without changing architecture unless a genuine cross-platform defect is reproduced.
+
+==================================================
+1. RUN ON LINUX
+==================================================
+
+Use a clean Linux environment matching production as closely as practical.
+
+Preferred:
+- Ubuntu current LTS
+- Python 3.12
+
+Run from a fresh environment.
+
+Do not rely on Windows-generated caches or virtualenv files.
+
+Install dependencies from the project's declared dependency files.
+
+==================================================
+2. MULTIPROCESSING START METHODS
+==================================================
+
+Explicitly verify behavior under the multiprocessing mode used in production.
+
+Where supported, exercise:
+
+- spawn
+- forkserver
+
+Also document behavior under fork if Python/runtime permits it.
+
+For external callback isolation, DO NOT introduce unsafe dependence on fork semantics.
+
+The architecture must remain correct when using spawn.
+
+==================================================
+3. WORKER LIFECYCLE
+==================================================
+
+Verify:
+
+- warm worker startup
+- worker lease
+- one-shot execution
+- worker termination
+- worker reap
+- replacement startup
+- queue saturation
+- timeout kill
+- cancellation
+- server shutdown
+
+After shutdown:
+
+owned child workers == 0
+
+No zombies.
+
+Check OS process state, not only internal counters.
+
+Where practical inspect:
+- ps
+- /proc
+- multiprocessing.active_children()
+
+==================================================
+4. ZOMBIE / ORPHAN TESTS
+==================================================
+
+Run repeated stress cycles.
+
+At minimum:
+
+A. 100+ successful isolated callbacks
+B. 100+ timeout callbacks
+C. 100+ crashing callbacks
+D. cancellation during active callback
+E. shutdown while workers are active
+F. saturation followed by recovery
+G. repeated application startup/shutdown cycles
+
+After each group verify:
+
+- no zombie workers
+- no orphan workers
+- process count returns to expected baseline
+- thread count remains bounded
+- healthy work succeeds afterward
+
+==================================================
+5. SIGNAL HANDLING
+==================================================
+
+Linux uses signal semantics that differ from Windows.
+
+Verify correct behavior for:
+
+- SIGTERM
+- SIGINT
+- worker termination
+- parent shutdown
+- child crash
+
+Ensure graceful gateway shutdown reaps idle and active isolated workers.
+
+No process should survive application termination because of SiriusX lifecycle bugs.
+
+==================================================
+6. FORK SAFETY
+==================================================
+
+Audit code for resources that must not be unintentionally inherited:
+
+- event loops
+- locks
+- sockets
+- HTTP clients
+- open descriptors
+- telemetry sinks
+- secrets
+- provider credentials
+
+Do not allow isolated workers to inherit unnecessary provider/network state.
+
+If the runtime uses spawn/forkserver, document that preference.
+
+Do not alter privacy behavior.
+
+==================================================
+7. STARTUP PERFORMANCE
+==================================================
+
+Measure Linux worker startup separately from Windows.
+
+Report:
+
+- first warm worker readiness
+- full configured pool readiness
+- replacement-worker readiness
+- callback execution overhead
+- timeout path latency
+- saturation recovery latency
+
+The existing worker startup ceiling can reach approximately 15 seconds.
+
+Determine whether this is:
+A. only a conservative upper bound
+B. routinely observed
+C. a genuine deployment problem
+
+Do NOT simply increase production deadlines.
+
+If startup regularly approaches the upper bound, identify the cause before release.
+
+==================================================
+8. COLD START BEHAVIOR
+==================================================
+
+Verify gateway behavior when traffic arrives:
+
+- after normal warmup
+- during initial warmup
+- when all warm workers are consumed
+- while replacements are starting
+
+Existing rules remain:
+
+If no safe isolated worker is available within the configured deadline:
+    return structured execution failure
+
+Then existing fallback controller decides:
+
+if raw/original route privacy-permitted:
+    appropriate raw/no-op fallback
+
+else:
+    STOP
+
+Never execute an external synchronous callback directly as a fallback.
+
+==================================================
+9. PRIVACY REGRESSION
+==================================================
+
+Repeat key Linux isolation tests with a synthetic secret.
+
+Verify the secret does NOT appear in:
+
+- logs
+- telemetry
+- process command line
+- process names
+- exception text
+- temporary files created by SiriusX
+- crash diagnostics generated by the application
+
+No persistent payload IPC files.
+
+==================================================
+10. FULL SUITE
+==================================================
+
+On Linux run:
+
+- full Python test suite
+- adversarial suite
+- worker isolation suite
+- callback compatibility suite
+- privacy tests
+- economics tests
+- tool-chain tests
+- dashboard tests
+- browser checks where supported
+- mypy
+- ruff
+
+Do not exclude slow/stress tests.
+
+==================================================
+11. CROSS-PLATFORM COMPARISON
+==================================================
+
+Compare Windows and Linux outcomes.
+
+Report:
+
+WINDOWS:
+Python tests:
+Dashboard tests:
+P0:
+P1:
+Worker leaks:
+Zombie processes:
+Startup characteristics:
+
+LINUX:
+Python tests:
+Dashboard tests:
+P0:
+P1:
+Worker leaks:
+Zombie processes:
+Startup characteristics:
+
+Any behavioral differences must be explained.
+
+==================================================
+12. RELEASE GATE
+==================================================
+
+Update AUDIT.md with a dedicated:
+
+Cross-Platform Release Gate
+
+section.
+
+DO NOT declare Step 12 ready unless:
+
+- Linux full suite passes
+- Windows full suite remains passing
+- P0 = 0
+- P1 = 0
+- no zombie workers reproduced
+- no orphan workers reproduced
+- shutdown fully reaps workers
+- saturation recovers
+- spawn mode works
+- no isolation bypass exists
+- privacy blocked always means STOP
+- economic, quality, and tool-chain invariants remain green
+
+If any release-gate item fails:
+
+STOP.
+
+Do not package.
+Do not deploy.
+
+If all pass, report exactly:
+
+CROSS-PLATFORM RELEASE GATE: PASSED
+
+and provide:
+- exact test totals
+- OS/Python versions
+- process lifecycle results
+- startup benchmarks
+- unresolved P2/P3 observations, if any

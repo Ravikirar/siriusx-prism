@@ -1,0 +1,11 @@
+Continue the existing SiriusX Prism project from this transferred checkpoint; do not rebuild it from scratch.
+
+First read START_HERE.md and HANDOFF.md in the extracted archive root, then project/CLAUDE.md, project/outputs/OPTIMIZED_MINI_TRANCHE_REPORT.md, and project/outputs/siriusx-optimized-mini-tranche-resume/POST_RUN_VERIFICATION.json. Verify FILE_MANIFEST.json with verify_transfer.py before modifying files. The project folder is the extracted project/ directory, which is this chat's workspace.
+
+Current result: FIRST LIVE OPTIMIZATION: BLOCKED BY PROVIDER AVAILABILITY. Live A/B matched pairs passed exact deduplication, native accounting/body/model parity, streaming and quality/integrity, at 115.8 and 174.6 ms complete optimization. Pair C DIRECT returned HTTP 503, optimized C was never sent; no retries. Classified PROVIDER_TRANSIENT_503, root cause unknown, not a SiriusX optimization/quality/cache/economic failure.
+
+Combined generation attempts 6 of 7, completions 4 of 6 planned. Current lifetime conservative reservation $0.37399798 of $1; preserve the shared spend.sqlite3, historical parent ledger, both failed holds, stopped journals and one-use tombstones. A fresh matched C pair needs two additional attempts and exceeds the current remaining one. Do not send another request, replay a launcher, reset a ledger, change the attempt cap or deploy without new explicit authorization.
+
+Freeze RC1 and operational Beta.2 policy. Preserve all privacy/fallback, integrity/economic/capacity checks, 500 ms gate, native original <=3300 and <4096, >=2000 removals and UNKNOWN => NO_OP. No automatic retries, compression, model routing, lossy pruning or public deployment. Cache economics remain UNVERIFIED. Provider keys are deliberately not transferred; never retrieve them from old chat or files.
+
+Use FAST BETA MODE: targeted work only on the current blocker, no repeated broad reviews/calibration/full suite. Previous tests/evidence remain in the archive, including initial full-suite failures and their unchanged focused reruns. Confirm the current checkpoint and await my next instruction; do not begin live traffic automatically.

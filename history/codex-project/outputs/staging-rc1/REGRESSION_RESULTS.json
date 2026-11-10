@@ -1,0 +1,9 @@
+{
+  "tests": 1476,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 1476,
+  "scope": "Full RC1 source suite in disposable Linux checkout; immutable originals unchanged",
+  "exit_code": 0
+}

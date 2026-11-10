@@ -1,0 +1,6 @@
+@echo off
+setlocal
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0run-qualification.ps1"
+echo.
+echo The count-only run has ended. Check OPTIMIZED_BETA_PREFLIGHT_REPORT.md.
+pause

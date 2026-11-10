@@ -1,0 +1,110 @@
+
+=================================== ERRORS ====================================
+_____________ ERROR collecting tests/beta/test_beta_acceptance.py _____________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta\tests\beta\test_beta_acceptance.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\siriusx-beta\tests\beta\test_beta_acceptance.py:7: in <module>
+    from test_beta_gateway import MockProvider, setup, send
+E   ModuleNotFoundError: No module named 'test_beta_gateway'
+______________________ ERROR collecting test_gateway.py _______________________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-gemini-dedup-rc1\tests\test_gateway.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-gemini-dedup-rc1\tests\test_gateway.py:27: in <module>
+    from test_experiment import KEY, SECRET, Chunks, generation, manifest
+E   ModuleNotFoundError: No module named 'test_experiment'
+______________________ ERROR collecting test_gateway.py _______________________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-gemini-economics-rc1\tests\test_gateway.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-gemini-economics-rc1\tests\test_gateway.py:23: in <module>
+    from test_gemini import KEY, SECRET, Chunks, fixture, prices, wire
+E   ModuleNotFoundError: No module named 'test_gemini'
+_______________ ERROR collecting test_calibration_collection.py _______________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-inception-rc1\tests\test_calibration_collection.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-inception-rc1\tests\test_calibration_collection.py:15: in <module>
+    import test_staging as fixtures
+E   ModuleNotFoundError: No module named 'test_staging'
+______________ ERROR collecting test_checkpoint_investigation.py ______________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-inception-rc1\tests\test_checkpoint_investigation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-inception-rc1\tests\test_checkpoint_investigation.py:19: in <module>
+    import test_staging as f
+E   ModuleNotFoundError: No module named 'test_staging'
+_____________________ ERROR collecting test_dashboard.py ______________________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-inception-rc1\tests\test_dashboard.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-inception-rc1\tests\test_dashboard.py:14: in <module>
+    from test_staging import SECRET, receipt
+E   ModuleNotFoundError: No module named 'test_staging'
+___________________ ERROR collecting test_finish_staging.py ___________________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-inception-rc1\tests\test_finish_staging.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-inception-rc1\tests\test_finish_staging.py:19: in <module>
+    import test_staging as f
+E   ModuleNotFoundError: No module named 'test_staging'
+_____________________ ERROR collecting test_inception.py ______________________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-inception-rc1\tests\test_inception.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-inception-rc1\tests\test_inception.py:13: in <module>
+    import test_staging as fixtures
+E   ModuleNotFoundError: No module named 'test_staging'
+_________________ ERROR collecting test_parity_diagnostic.py __________________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-inception-rc1\tests\test_parity_diagnostic.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-inception-rc1\tests\test_parity_diagnostic.py:17: in <module>
+    import test_staging as fixtures
+E   ModuleNotFoundError: No module named 'test_staging'
+____________________ ERROR collecting test_stream_trace.py ____________________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-inception-rc1\tests\test_stream_trace.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-inception-rc1\tests\test_stream_trace.py:24: in <module>
+    import test_staging as f
+E   ModuleNotFoundError: No module named 'test_staging'
+_______________ ERROR collecting test_deterministic_adapter.py ________________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-openai-economics-rc1\tests\test_deterministic_adapter.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-openai-economics-rc1\tests\test_deterministic_adapter.py:10: in <module>
+    import deterministic_adapter as adapter
+outputs\staging-openai-economics-rc1\deterministic_adapter.py:11: in <module>
+    from calibration import MODEL, Stop
+E   ImportError: cannot import name 'MODEL' from 'calibration' (C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx-beta2-gemini38-profile\calibration.py)
+___________________ ERROR collecting test_native_gateway.py ___________________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-openai-economics-rc1\tests\test_native_gateway.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-openai-economics-rc1\tests\test_native_gateway.py:24: in <module>
+    from test_calibration import KEY, SECRET, Chunks, response, wire
+E   ModuleNotFoundError: No module named 'test_calibration'
+_____________________ ERROR collecting test_dashboard.py ______________________
+ImportError while importing test module 'C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\staging-rc1\tests\test_dashboard.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+outputs\staging-rc1\tests\test_dashboard.py:12: in <module>
+    from test_staging import receipt, SECRET
+E   ModuleNotFoundError: No module named 'test_staging'
+=========================== short test summary info ===========================
+ERROR outputs\siriusx-beta\tests\beta\test_beta_acceptance.py
+ERROR outputs\siriusx-beta\test_gateway.py
+ERROR outputs\siriusx-beta\test_gateway.py
+ERROR outputs\siriusx-beta\test_calibration_collection.py
+ERROR outputs\siriusx-beta\test_checkpoint_investigation.py
+ERROR outputs\siriusx-beta\test_dashboard.py
+ERROR outputs\siriusx-beta\test_finish_staging.py
+ERROR outputs\siriusx-beta\test_inception.py
+ERROR outputs\siriusx-beta\test_parity_diagnostic.py
+ERROR outputs\siriusx-beta\test_stream_trace.py
+ERROR outputs\siriusx-beta\test_deterministic_adapter.py
+ERROR outputs\siriusx-beta\test_native_gateway.py
+ERROR outputs\siriusx-beta\test_dashboard.py
+!!!!!!!!!!!!!!!!!! Interrupted: 13 errors during collection !!!!!!!!!!!!!!!!!!!

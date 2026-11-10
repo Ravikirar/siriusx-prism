@@ -1,0 +1,246 @@
+You are the lead systems engineer for SiriusX Context Optimizer.
+
+We are building a provider-agnostic LLM inference optimization gateway.
+
+DO NOT build the entire application yet.
+
+For this phase, create only the repository skeleton and strongly typed domain contracts.
+
+PROJECT GOAL
+
+The system receives an LLM request and decides the safest and economically best strategy among:
+
+- NO_OP
+- CACHE_ALIGN
+- DEDUPLICATE
+- PRUNE_CONTEXT
+- NATIVE_COMPACTION
+- SEMANTIC_COMPRESSION
+- MODEL_ROUTE
+- RAW_FORWARD
+- STOP
+
+The optimizer must never optimize merely to reduce token count.
+
+It must optimize for expected NET VALUE while treating privacy and minimum quality as HARD GATES.
+
+ARCHITECTURE
+
+Raw request
+    ↓
+Ephemeral Request Analyzer
+    ↓
+Derived Features Only
+    ↓
+Request Planner
+    ↓
+Optimization Strategy
+    ↓
+Evaluator / Guardrails
+    ↓
+Allowed optimized request OR fallback action
+    ↓
+Provider API
+
+Telemetry must never persist raw prompts, raw outputs, API keys, full embeddings, or reversible representations of user content.
+
+CREATE THIS STRUCTURE
+
+siriusx_optimizer/
+    __init__.py
+    contracts.py
+    enums.py
+    config.py
+
+tests/
+    test_contracts.py
+
+pyproject.toml
+README.md
+
+DEFINE ENUMS
+
+Strategy:
+- NO_OP
+- CACHE_ALIGN
+- DEDUPLICATE
+- PRUNE_CONTEXT
+- NATIVE_COMPACTION
+- SEMANTIC_COMPRESSION
+- MODEL_ROUTE
+- RAW_FORWARD
+- STOP
+
+QualityStatus:
+- PASS
+- WARN
+- FAIL
+- UNKNOWN
+
+PrivacyStatus:
+- ALLOWED
+- BLOCKED
+- UNKNOWN
+
+CacheImpact:
+- PRESERVED
+- IMPROVED
+- REDUCED
+- DESTROYED
+- NOT_APPLICABLE
+
+FallbackAction:
+- NONE
+- RAW_FORWARD
+- STOP
+
+ReasonCode must include at minimum:
+
+- NO_MEANINGFUL_SAVING
+- NET_VALUE_NEGATIVE
+- NET_VALUE_BELOW_MARGIN
+- CACHE_MORE_ECONOMICAL
+- CACHE_PREFIX_PRESERVED
+- DUPLICATE_CONTEXT_FOUND
+- LOW_RELEVANCE_CONTEXT_FOUND
+- NATIVE_COMPACTION_PREFERRED
+- SEMANTIC_COMPRESSION_PROFITABLE
+- CHEAPER_MODEL_ROUTE_PROFITABLE
+- COMPRESSION_COST_EXCEEDS_SAVING
+- LATENCY_BUDGET_EXCEEDED
+- QUALITY_BELOW_FLOOR
+- QUALITY_UNKNOWN
+- EVALUATOR_FAILED
+- OPTIMIZER_FAILED
+- COMPRESSOR_FAILED
+- PRIVACY_POLICY_BLOCKED
+- PROVIDER_ROUTE_FORBIDDEN
+- USER_BYPASS_REQUESTED
+- RAW_ROUTE_ALLOWED
+- RAW_ROUTE_FORBIDDEN
+
+DEFINE TYPES
+
+ProviderPricing:
+- provider
+- model
+- input_cost_per_million
+- cached_input_cost_per_million
+- output_cost_per_million
+- optional long-context pricing fields
+- currency
+
+ProviderCapabilities:
+- supports_prompt_cache
+- supports_native_compaction
+- supports_streaming
+- supports_tools
+- supports_vision
+- context_window
+- cache_minimum_tokens
+- cache_requires_exact_prefix
+- provider/model identifier
+
+RequestFeatures:
+NO RAW TEXT.
+
+Include:
+- request_id as random opaque ID
+- provider
+- target_model
+- original_input_tokens
+- estimated_output_tokens
+- stable_prefix_tokens
+- dynamic_tokens
+- retrieved_document_count
+- duplicate_token_estimate
+- low_relevance_token_estimate
+- tool_schema_tokens
+- image_count
+- cache_eligible
+- estimated_cache_hit_probability
+- native_compaction_available
+- target_latency_ms
+- semantic_compression_allowed
+- model_routing_allowed
+- privacy_status
+- original_route_allowed
+- high_stakes flag
+- user_bypass flag
+
+PlannerPolicy:
+- minimum_quality_confidence
+- minimum_net_saving_usd
+- minimum_net_saving_percent
+- max_added_latency_ms
+- quality_failure_cost_usd
+- allow_semantic_compression
+- allow_model_routing
+- allow_native_compaction
+- fail_open_on_optimizer_error
+- raw_fallback_allowed only when privacy permits
+
+StrategyEstimate:
+- strategy
+- estimated_target_cost
+- estimated_compressor_cost
+- estimated_added_latency_ms
+- estimated_quality_failure_probability
+- expected_quality_loss_usd
+- cache_discount_destroyed_usd
+- expected_net_value_usd
+- expected_token_reduction
+- cache_impact
+- confidence
+
+PlannerDecision:
+- selected_strategy
+- reason_code
+- target_model
+- expected_net_value_usd
+- expected_cost_before_usd
+- expected_cost_after_usd
+- expected_added_latency_ms
+- quality_risk
+- cache_impact
+- fallback_action
+- raw_forward_permitted
+- considered_strategies
+- explanation using metadata only
+- decision_version
+
+STRICT RULES
+
+Privacy is a HARD GATE.
+
+If privacy_status == BLOCKED or destination route is forbidden:
+    selected_strategy = STOP
+    fallback_action = STOP
+
+NEVER raw-forward because of a privacy failure.
+
+Quality minimum is also a hard gate for lossy strategies.
+
+Economic optimization occurs only AFTER privacy and quality eligibility.
+
+Use Python 3.12 type hints.
+
+Prefer dataclasses and Enum for the pure domain layer.
+
+No FastAPI yet.
+No database.
+No provider API calls.
+No LLM calls.
+No raw logging.
+
+Write comprehensive pytest tests verifying serialization, enum behavior, validation, illegal combinations, and especially:
+
+PRIVACY_POLICY_BLOCKED can never result in RAW_FORWARD.
+
+Run tests and fix all failures before stopping.
+
+At the end, show:
+1. file tree
+2. test count
+3. test result
+4. any architectural assumptions

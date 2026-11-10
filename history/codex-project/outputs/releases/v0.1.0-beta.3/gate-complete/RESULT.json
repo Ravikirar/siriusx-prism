@@ -1,0 +1,183 @@
+{
+  "frontend": {
+    "beta-metrics": {
+      "exit": 0,
+      "passed": 5
+    },
+    "beta2-metrics": {
+      "exit": 0,
+      "passed": 5
+    },
+    "beta3-owner": {
+      "exit": 0,
+      "passed": 2
+    },
+    "dashboard-beta": {
+      "exit": 1,
+      "passed": 0
+    },
+    "dashboard-core": {
+      "exit": 1,
+      "passed": 0
+    }
+  },
+  "frontend_total": 12,
+  "identity": {
+    "beta2_files": 38,
+    "beta2_unchanged": true,
+    "rc1_files": 99,
+    "rc1_unchanged": true
+  },
+  "mypy": true,
+  "packaged_smoke": true,
+  "passed": false,
+  "provider_calls": 0,
+  "python": {
+    "siriusx": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 1476,
+      "skipped": 0,
+      "split_permission": "1475 sandbox PASS + one CIM process-inspection PASS with access"
+    },
+    "siriusx-beta": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 95,
+      "skipped": 0
+    },
+    "siriusx-beta2": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 272,
+      "skipped": 0
+    },
+    "siriusx-beta2-cache-eligibility": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 20,
+      "skipped": 0
+    },
+    "siriusx-beta2-dedupe-investigation": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 78,
+      "skipped": 0
+    },
+    "siriusx-beta2-final-preflight": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 51,
+      "skipped": 0
+    },
+    "siriusx-beta2-gemini38-economics-correction": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 73,
+      "skipped": 0
+    },
+    "siriusx-beta2-gemini38-profile": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 52,
+      "skipped": 0
+    },
+    "siriusx-beta2-integrity-remediation": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 89,
+      "skipped": 0
+    },
+    "siriusx-beta3": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 15,
+      "skipped": 0
+    },
+    "siriusx-optimized-beta-preflight": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 42,
+      "skipped": 0
+    },
+    "siriusx-optimized-mini-tranche": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 36,
+      "skipped": 0
+    },
+    "siriusx-optimized-mini-tranche-resume": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 27,
+      "skipped": 0
+    },
+    "staging-gemini-dedup-rc1": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 51,
+      "skipped": 0
+    },
+    "staging-gemini-economics-rc1": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 50,
+      "skipped": 0
+    },
+    "staging-inception-rc1": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 127,
+      "skipped": 0
+    },
+    "staging-openai-economics-rc1": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 31,
+      "skipped": 0
+    },
+    "staging-rc1": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 53,
+      "skipped": 0
+    }
+  },
+  "python_total": {
+    "failed": 0,
+    "passed": 2638
+  },
+  "ruff": true,
+  "safety": {
+    "siriusx": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 55,
+      "skipped": 0
+    },
+    "siriusx-beta2": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 19,
+      "skipped": 0
+    },
+    "siriusx-beta2-integrity-remediation": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 71,
+      "skipped": 0
+    },
+    "siriusx-beta3": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 15,
+      "skipped": 0
+    }
+  },
+  "safety_total": {
+    "failed": 0,
+    "passed": 160
+  },
+  "secret_scan": true,
+  "version": "0.1.0-beta.3"
+}

@@ -1,0 +1,12 @@
+{
+  "clean_shutdown": "PASS",
+  "eligible_dedupe": "PASS",
+  "health": "PASS",
+  "integrity_safe_fallback": "PASS",
+  "negative_economics_noop": "PASS",
+  "privacy_stop": "PASS",
+  "provider_503_circuit": "PASS",
+  "restart": "PASS",
+  "unavailable_worker_noop": "PASS",
+  "unknown_cache_noop": "PASS"
+}

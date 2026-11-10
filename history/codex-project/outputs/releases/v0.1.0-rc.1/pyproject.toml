@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==82.0.1", "wheel==0.46.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "siriusx-optimizer"
+dynamic = ["version"]
+description = "Provider-agnostic, privacy-gated LLM context optimization gateway"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "fastapi>=0.115,<1", "httpx>=0.28,<1"]
+gateway = ["fastapi>=0.115,<1", "httpx>=0.28,<1", "uvicorn>=0.34,<1"]
+
+[project.scripts]
+siriusx-serve = "siriusx_optimizer.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "siriusx_optimizer.version.__version__"}
+
+[tool.setuptools.package-data]
+siriusx_optimizer = ["build_info.json", "static/dashboard/*"]
+
+[tool.setuptools.packages.find]
+include = ["siriusx_optimizer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = [".", "tests"]

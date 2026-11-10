@@ -1,0 +1,28 @@
+
+> test
+> node --test tests/*.test.mjs
+
+✔ production build is reproducible, versioned, content-blind and dev-server-free (762.2802ms)
+✔ aggregate has exact all-in net value, sent tokens, and operational denominators (9.5084ms)
+✔ cache discount destroyed is explanatory, never charged twice (0.7003ms)
+✔ raw fallback overhead produces negative net value without token savings (1.0542ms)
+✔ privacy stops do not claim avoided upstream tokens or dollars (0.9099ms)
+✔ cache retention excludes misses and stopped requests from denominator (1.2464ms)
+✔ quality FAIL is distinct from evaluator error (1.6686ms)
+✔ empty metrics use N/A for rates and latency (1.0431ms)
+✔ money remains exact for micro-dollar sums and large sums (2.7896ms)
+✔ all filters change the same population used by aggregate metrics and exports (7.187ms)
+✔ negative token reductions are retained instead of clamped into savings (0.9214ms)
+✔ unknown and nested sensitive fields reject the whole export with a fixed error (2.0269ms)
+✔ free-text secrets cannot enter allowlisted model, ID, enums, timestamps or money (2.1588ms)
+✔ invalid values and inconsistent outcomes fail closed (2.6014ms)
+✔ thousands of writes/exported metadata retain exact monetary arithmetic (522.8931ms)
+✔ local static server has a closed file allowlist and no network/content endpoints (357.2981ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1112.4865

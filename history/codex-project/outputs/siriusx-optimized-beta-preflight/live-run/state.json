@@ -1,0 +1,33 @@
+{
+  "stage": "STOPPED",
+  "source": "LIVE",
+  "stop_reason": "PROVIDER_PROTOCOL_ERROR",
+  "rows": [
+    {
+      "pair": "SYN-02",
+      "status": "PENDING",
+      "direct": null,
+      "optimized": null,
+      "before_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3247,
+        "body_sha256": "a0f8d62f5d9eb1d0d2d2b5edb0dcb1cce96ebc78224605b942ae58a2dd34b225",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "after_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 1107,
+        "body_sha256": "add2171907fdec8f549681f6356467d365db870a4722465ba02430bcda41161e",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "economics": null,
+      "completed": false
+    }
+  ],
+  "no_ops": 0,
+  "blocked": 0,
+  "quality_fail": 0,
+  "privacy_incidents": 0,
+  "tool_integrity_incidents": 0,
+  "secret_incidents": 0
+}

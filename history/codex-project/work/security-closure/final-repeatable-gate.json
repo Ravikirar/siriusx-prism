@@ -1,0 +1,87 @@
+{
+  "failure_codes": [],
+  "findings": [
+    {
+      "cve": "CVE-2025-69720",
+      "disposition": "FALSE_POSITIVE",
+      "package": "libncursesw6",
+      "severity": "HIGH"
+    },
+    {
+      "cve": "CVE-2025-7458",
+      "disposition": "NOT_RUNTIME_REACHABLE",
+      "package": "libsqlite3-0",
+      "severity": "CRITICAL"
+    },
+    {
+      "cve": "CVE-2026-11822",
+      "disposition": "NOT_RUNTIME_REACHABLE",
+      "package": "libsqlite3-0",
+      "severity": "HIGH"
+    },
+    {
+      "cve": "CVE-2026-11824",
+      "disposition": "NOT_RUNTIME_REACHABLE",
+      "package": "libsqlite3-0",
+      "severity": "HIGH"
+    },
+    {
+      "cve": "CVE-2025-69720",
+      "disposition": "FALSE_POSITIVE",
+      "package": "libtinfo6",
+      "severity": "HIGH"
+    },
+    {
+      "cve": "CVE-2026-53613",
+      "disposition": "FALSE_POSITIVE",
+      "package": "libuuid1",
+      "severity": "HIGH"
+    },
+    {
+      "cve": "CVE-2026-76642",
+      "disposition": "FALSE_POSITIVE",
+      "package": "libuuid1",
+      "severity": "HIGH"
+    },
+    {
+      "cve": "CVE-2026-78408",
+      "disposition": "FALSE_POSITIVE",
+      "package": "libuuid1",
+      "severity": "HIGH"
+    },
+    {
+      "cve": "CVE-2026-78409",
+      "disposition": "FALSE_POSITIVE",
+      "package": "libuuid1",
+      "severity": "HIGH"
+    },
+    {
+      "cve": "CVE-2026-78410",
+      "disposition": "FALSE_POSITIVE",
+      "package": "libuuid1",
+      "severity": "HIGH"
+    },
+    {
+      "cve": "CVE-2025-69720",
+      "disposition": "FALSE_POSITIVE",
+      "package": "ncurses-base",
+      "severity": "HIGH"
+    },
+    {
+      "cve": "CVE-2023-45853",
+      "disposition": "FALSE_POSITIVE",
+      "package": "zlib1g",
+      "severity": "CRITICAL"
+    }
+  ],
+  "findings_suppressed": false,
+  "gate": "PASSED",
+  "image_digest": "sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe",
+  "raw_high_critical_findings": 12,
+  "raw_severity_totals": {
+    "CRITICAL": 2,
+    "HIGH": 10
+  },
+  "residual_risk_acceptances": [],
+  "scope": "Exact linux/amd64 image; shipped Python launcher and built-in callbacks; unchanged read-only, non-root, cap-drop=ALL, no-new-privileges configuration"
+}

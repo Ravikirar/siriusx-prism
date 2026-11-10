@@ -1,0 +1,68 @@
+{
+  "retained_identical_B": {
+    "direct": {
+      "samples": 5,
+      "minimum": 2265,
+      "maximum": 2355,
+      "median": 2312,
+      "absolute_spread": 90,
+      "percentage_spread_of_minimum": "3.973509933774834437086092715"
+    },
+    "siriusx": {
+      "samples": 4,
+      "minimum": 2272,
+      "maximum": 2331,
+      "median": 2331.0,
+      "absolute_spread": 59,
+      "percentage_spread_of_minimum": "2.596830985915492957746478873"
+    },
+    "siriusx_samples_inside_direct_range": 4,
+    "siriusx_samples_outside_direct_range": 0,
+    "all_siriusx_values_inside_direct_range": true,
+    "limitation": "Observed sample ranges are not confidence intervals or a proven offset; usage is not normalized."
+  },
+  "identical_G_stream": {
+    "direct": {
+      "samples": 2,
+      "minimum": 16,
+      "maximum": 16,
+      "median": 16.0,
+      "absolute_spread": 0,
+      "percentage_spread_of_minimum": "0"
+    },
+    "siriusx": {
+      "samples": 2,
+      "minimum": 16,
+      "maximum": 16,
+      "median": 16.0,
+      "absolute_spread": 0,
+      "percentage_spread_of_minimum": "0"
+    },
+    "siriusx_samples_inside_direct_range": 2,
+    "siriusx_samples_outside_direct_range": 0,
+    "all_siriusx_values_inside_direct_range": true,
+    "limitation": "Observed sample ranges are not confidence intervals or a proven offset; usage is not normalized."
+  },
+  "repeated_cache_payloads_separate_routes": {
+    "direct": {
+      "samples": 3,
+      "minimum": 2305,
+      "maximum": 2383,
+      "median": 2357,
+      "absolute_spread": 78,
+      "percentage_spread_of_minimum": "3.383947939262472885032537961"
+    },
+    "siriusx": {
+      "samples": 3,
+      "minimum": 2317,
+      "maximum": 2370,
+      "median": 2370,
+      "absolute_spread": 53,
+      "percentage_spread_of_minimum": "2.287440656020716443677168753"
+    },
+    "siriusx_samples_inside_direct_range": 3,
+    "siriusx_samples_outside_direct_range": 0,
+    "all_siriusx_values_inside_direct_range": true,
+    "limitation": "K and L have different route-labelled prefixes. Their ranges cannot prove cross-route accounting parity. Each route repeats an identical payload; usage is never normalized."
+  }
+}

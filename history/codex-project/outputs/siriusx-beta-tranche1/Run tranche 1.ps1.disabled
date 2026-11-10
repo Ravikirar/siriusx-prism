@@ -1,0 +1,15 @@
+param([switch]$PrepareOnly)
+$ErrorActionPreference='Stop'
+$trancheRoot=(Resolve-Path -LiteralPath $PSScriptRoot).Path
+$trancheWorkspace=Split-Path (Split-Path $trancheRoot -Parent) -Parent
+$tranchePython=Join-Path $trancheWorkspace 'work\rc1-final-wheel\Scripts\python.exe'
+$trancheEntry=Join-Path $trancheRoot 'tranche.py'
+$env:PYTHONDONTWRITEBYTECODE='1'
+& $tranchePython -B $trancheEntry --prepare
+if ($LASTEXITCODE -ne 0) { throw 'TRANCHE_PREPARATION_STOPPED' }
+if (-not $PrepareOnly) {
+    # No provider key, access token or payload goes into argv or a file.
+    # The child displays only a hidden-entry dialog; network calls follow entry.
+    $trancheProcess=Start-Process -FilePath $tranchePython -ArgumentList @('-B',('"'+$trancheEntry+'"')) -WorkingDirectory $trancheWorkspace -WindowStyle Hidden -PassThru
+    Write-Host ('TRANCHE_HIDDEN_KEY_PROMPT_PROCESS_ID='+$trancheProcess.Id)
+}

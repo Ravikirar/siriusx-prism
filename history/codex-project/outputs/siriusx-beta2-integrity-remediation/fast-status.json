@@ -1,0 +1,117 @@
+{
+  "scope": "FAST_BETA_SINGLE_REPRESENTATIVE_OFFLINE_RUN",
+  "samples": 300,
+  "latency_gate_ms": 500,
+  "latency_gate": "PASS",
+  "cohorts": {
+    "MEDIUM": {
+      "total_preprovider": {
+        "p50": 167.2730499994941,
+        "p90": 198.30380007624626,
+        "p95": 220.70969990454614,
+        "p99": 266.5515999542549,
+        "maximum": 550.8779999800026
+      },
+      "total_preprovider_plus_telemetry": {
+        "p50": 169.03435008134693,
+        "p90": 200.70270006544888,
+        "p95": 222.16519992798567,
+        "p99": 267.73329998832196,
+        "maximum": 554.2029000353068
+      },
+      "worker_lease_startup": {
+        "p50": 9.838400001171976,
+        "p90": 30.732600018382072,
+        "p95": 54.2402999708429,
+        "p99": 107.5774000491947,
+        "maximum": 373.02329996600747
+      },
+      "worker_module_load_wait": {
+        "p50": 0.2596499980427325,
+        "p90": 0.39359997026622295,
+        "p95": 0.43080002069473267,
+        "p99": 0.5895000649616122,
+        "maximum": 0.8271000115200877
+      }
+    },
+    "LARGE": {
+      "total_preprovider": {
+        "p50": 250.31275005312636,
+        "p90": 288.9852999942377,
+        "p95": 308.4935999941081,
+        "p99": 347.4663000088185,
+        "maximum": 619.6213999064639
+      },
+      "total_preprovider_plus_telemetry": {
+        "p50": 251.84360006824136,
+        "p90": 290.2659000828862,
+        "p95": 311.0864000627771,
+        "p99": 349.3669000454247,
+        "maximum": 621.9671998405829
+      },
+      "worker_lease_startup": {
+        "p50": 0.02505001612007618,
+        "p90": 0.03879994619637728,
+        "p95": 0.10409997776150703,
+        "p99": 0.1908999402076006,
+        "maximum": 358.4413999924436
+      },
+      "worker_module_load_wait": {
+        "p50": 0.30559999868273735,
+        "p90": 0.5006000865250826,
+        "p95": 0.6122000049799681,
+        "p99": 0.753499916754663,
+        "maximum": 0.8069999748840928
+      }
+    },
+    "VERY_LARGE": {
+      "total_preprovider": {
+        "p50": 312.3020000057295,
+        "p90": 354.3046999257058,
+        "p95": 376.3101000804454,
+        "p99": 431.04729999322444,
+        "maximum": 767.6284000044689
+      },
+      "total_preprovider_plus_telemetry": {
+        "p50": 314.06944995978847,
+        "p90": 355.7863999158144,
+        "p95": 378.19410010706633,
+        "p99": 433.00990003626794,
+        "maximum": 770.3383000334725
+      },
+      "worker_lease_startup": {
+        "p50": 0.023349944967776537,
+        "p90": 0.037800054997205734,
+        "p95": 0.040199956856667995,
+        "p99": 0.16259995754808187,
+        "maximum": 379.74759994540364
+      },
+      "worker_module_load_wait": {
+        "p50": 0.32249995274469256,
+        "p90": 0.596500001847744,
+        "p95": 0.736100017093122,
+        "p99": 0.9053000248968601,
+        "maximum": 0.965000013820827
+      }
+    }
+  },
+  "quality_passes": 300,
+  "evaluator_disagreements": 0,
+  "tests_passed": 2017,
+  "tests_failed": 0,
+  "full_suite_runs_this_cycle": 1,
+  "cache_accounting_blocker": "OPEN",
+  "gemini_cache": "UNKNOWN",
+  "unknown_cache_action": "NO_OP",
+  "next_priority": "P2_KNOWN_CACHE_PROFILE",
+  "rc1_changed": false,
+  "operational_beta2_source_changed": false,
+  "isolation_changed": false,
+  "safety_semantics_changed": false,
+  "optimization_enabled": false,
+  "deployed": false,
+  "live_calls": 0,
+  "retention_passed": 474,
+  "reserved_lifetime_usd": "0.30568923",
+  "previous_report_sha256": "446829ce65fccf7d61139d5b30cd4c99bf4eecd51f96355999e9ab52540761c2"
+}

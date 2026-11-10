@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "frozen_source_release_inventory": true,
+    "gemini_gateway_keyless_ready": true,
+    "no_gateway_provider_observation": true,
+    "prepared_without_live_provider_calls": true,
+    "inception_parent_ledger_unchanged": true,
+    "user_approved_113_http_attempts_one_dollar": true,
+    "native_bodies_bounded": true,
+    "budget_reservation_preserved": true,
+    "optimization_disabled": true,
+    "unknown_overhead_not_assumed_zero": true,
+    "no_credential_pattern_persisted": true,
+    "no_fixture_reply_or_test_secret_persisted": true,
+    "no_live_runner_lock": true
+  },
+  "passed": 13,
+  "failed": 0,
+  "gemini_tests_windows": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0
+  },
+  "gemini_tests_frozen_linux_network_disabled": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0
+  },
+  "openai_regressions_windows": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0
+  },
+  "inception_regressions_windows": {
+    "total": 106,
+    "passed": 106,
+    "failed": 0
+  },
+  "application_suite": "RETAINED_1476_PASS_VERIFICATION_WITH_UNCHANGED_SOURCE",
+  "ruff": "PASSED",
+  "compose_validation": "PASSED",
+  "powershell_parsing": "PASSED",
+  "container_image": "sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe",
+  "container_isolation": {
+    "loopback_port": 8187,
+    "user": "10001:10001",
+    "read_only": true,
+    "log_driver": "none"
+  },
+  "new_real_provider_http_calls": 0,
+  "cumulative_attempts": 87,
+  "charged_or_reserved_usd": "0.03835523",
+  "maximum_total_attempts": 113,
+  "spending_cap_usd": "1.00",
+  "maximum_new_reservation_usd": ".102856",
+  "hidden_local_key_entry_required_before_live_calls": true,
+  "gemini_live_calibration": "NOT_RUN",
+  "measured_net_saving_usd": null,
+  "inception_functional_staging": "PASSED",
+  "inception_economic_calibration": "BLOCKED_BY_PROVIDER_ACCOUNTING",
+  "report_sha256": "2490be4053d93dbd132ae6696df592635386742e8446557125e3b00b7c9dff9a"
+}

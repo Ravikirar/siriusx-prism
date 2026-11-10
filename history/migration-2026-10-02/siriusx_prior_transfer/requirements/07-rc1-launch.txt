@@ -1,0 +1,229 @@
+Continue the existing SiriusX Context Optimizer RC1.
+
+DO NOT change application behavior.
+DO NOT change planner/privacy/quality/economic semantics.
+DO NOT add features.
+DO NOT deploy.
+
+CURRENT STATUS
+
+- RC1 artifacts built successfully
+- 3,060 test executions passed
+- 0 functional release blockers
+- 20 container lifecycle cycles passed
+- shutdown/OOM/privacy/streaming checks passed
+- frozen semantics unchanged
+- release promotion blocked ONLY by security closure
+
+Scanner currently reports:
+
+CRITICAL: 5
+HIGH: 55
+
+MISSION
+
+Perform a forensic runtime vulnerability triage on the EXACT final RC1 image.
+
+Do not simply rerun the scanner.
+
+For every HIGH and CRITICAL finding determine:
+
+1. CVE/advisory ID
+2. affected package
+3. installed version
+4. fixed version, if available
+5. whether package exists in final image
+6. which image layer introduced it
+7. whether package is required at runtime
+8. whether SiriusX loads/executes the affected component
+9. whether normal remote gateway traffic can reach vulnerable functionality
+10. whether exploitation requires:
+   - local shell
+   - authenticated user
+   - root
+   - malicious plugin
+   - specific file format/input
+   - disabled functionality
+11. vendor status
+12. remediation available
+13. recommended disposition
+
+Classify every finding as exactly one of:
+
+- FIX_REQUIRED
+- REMOVE_PACKAGE
+- BASE_IMAGE_PATCH
+- NOT_PRESENT
+- NOT_RUNTIME_REACHABLE
+- NOT_APPLICABLE
+- FALSE_POSITIVE
+- VENDOR_NO_FIX
+- RESIDUAL_RISK
+
+No finding may remain unclassified.
+
+==================================================
+BASE IMAGE ANALYSIS
+==================================================
+
+Identify the exact current base image and digest.
+
+Check whether a newer patched digest/version of the SAME base-image family removes findings.
+
+Prefer, in order:
+
+1. patched version of existing base image
+2. removal of unnecessary runtime packages
+3. minimal variant of same family
+4. alternate base only if required
+
+Do not switch base-image families merely to make scanner counts look smaller.
+
+Do not use Alpine unless compatibility with:
+- Python multiprocessing spawn
+- worker supervision
+- signal handling
+- required native libraries
+
+is fully verified.
+
+==================================================
+MINIMIZE RUNTIME IMAGE
+==================================================
+
+Determine whether each vulnerable OS package is actually necessary.
+
+Look specifically for unnecessary:
+
+- apt/package-manager tooling
+- build-essential/compiler packages
+- git
+- curl/wget
+- archive utilities
+- development headers
+- npm/node build runtime
+- test tools
+- shells/utilities not needed by production
+
+Remove build-only dependencies from the runtime stage where safe.
+
+Preserve Python components required by multiprocessing and worker startup.
+
+==================================================
+PATCH STRATEGY
+==================================================
+
+If fixed package versions are available:
+
+build a candidate patched image.
+
+Do not upgrade unrelated application dependencies.
+
+Record every package/version change.
+
+Then rescan the exact candidate image.
+
+==================================================
+SECURITY TABLE
+==================================================
+
+Produce a complete table:
+
+CVE
+Severity
+Package
+Installed version
+Fixed version
+Present in final image
+Runtime required
+Remote reachable
+Exploit prerequisites
+Disposition
+Evidence
+Action
+
+Also provide grouped totals:
+
+CRITICAL before:
+CRITICAL fixed:
+CRITICAL not applicable:
+CRITICAL unresolved:
+
+HIGH before:
+HIGH fixed:
+HIGH not applicable:
+HIGH unresolved:
+
+==================================================
+RUNTIME SECURITY GATE
+==================================================
+
+The release may proceed only when:
+
+Critical exploitable runtime findings = 0
+
+AND
+
+High exploitable runtime findings = 0
+unless an explicit residual-risk decision is documented.
+
+A raw scanner finding does NOT automatically fail the release if strong evidence proves it is not present or not applicable.
+
+Likewise, do not dismiss a finding merely because the application does not intentionally call the package.
+
+==================================================
+REGRESSION AFTER IMAGE CHANGES
+==================================================
+
+If the image changes, rerun at minimum:
+
+- all container artifact tests
+- privacy routing tests
+- quality fallback tests
+- economic tests
+- tool-chain integrity tests
+- streaming tests
+- worker timeout/crash tests
+- SIGTERM/SIGINT cleanup
+- OOM/resource-limit tests
+- 20 container start/stop cycles
+- secret leakage tests
+
+If Python/application dependencies change:
+rerun the full source test suites as well.
+
+==================================================
+FINAL OUTPUT
+==================================================
+
+Update:
+
+dist/DEPENDENCY_SECURITY_ASSESSMENT.md
+AUDIT.md
+RELEASE_MANIFEST.json
+SBOM
+image digest/hash
+
+Report:
+
+Critical exploitable runtime findings:
+High exploitable runtime findings:
+Residual risks:
+Image digest:
+Tests rerun:
+Tests passed:
+Tests failed:
+
+If security closure succeeds print exactly:
+
+SIRIUSX CONTEXT OPTIMIZER 0.1.0-rc.1
+SECURITY CLOSURE: PASSED
+RELEASE CANDIDATE GATE: PASSED
+
+If not:
+
+SECURITY CLOSURE: BLOCKED
+
+and list the exact CVEs/packages blocking promotion.
+
+DO NOT DEPLOY.

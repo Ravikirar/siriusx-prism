@@ -1,0 +1,40 @@
+{
+  "local_probes": [
+    {
+      "probe": "/health/live",
+      "status": 200
+    },
+    {
+      "probe": "/health/ready",
+      "status": 200
+    },
+    {
+      "probe": "/version",
+      "status": 200
+    },
+    {
+      "probe": "missing_auth",
+      "status": 401,
+      "reason": "AUTHORIZATION_REQUIRED"
+    },
+    {
+      "probe": "forbidden_route",
+      "status": 403,
+      "reason": "PROVIDER_ROUTE_FORBIDDEN"
+    },
+    {
+      "probe": "malformed_messages",
+      "status": 400,
+      "reason": "INVALID_REQUEST"
+    },
+    {
+      "probe": "empty_real_metadata_dashboard",
+      "status": 200
+    }
+  ],
+  "passed": 7,
+  "failed": 0,
+  "provider_calls": 0,
+  "authentications_attempted": 0,
+  "scope": "Health/version, pre-dispatch denial paths and empty dashboard only"
+}

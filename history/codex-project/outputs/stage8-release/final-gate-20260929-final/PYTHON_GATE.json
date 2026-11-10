@@ -1,0 +1,147 @@
+{
+  "projects": {
+    "siriusx": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 1476,
+      "skipped": 0,
+      "tests": 1476,
+      "warnings": 1
+    },
+    "siriusx-beta": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 95,
+      "skipped": 0,
+      "tests": 95,
+      "warnings": 0
+    },
+    "siriusx-beta2": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 272,
+      "skipped": 0,
+      "tests": 272,
+      "warnings": 0
+    },
+    "siriusx-beta2-cache-eligibility": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 20,
+      "skipped": 0,
+      "tests": 20,
+      "warnings": 0
+    },
+    "siriusx-beta2-dedupe-investigation": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 78,
+      "skipped": 0,
+      "tests": 78,
+      "warnings": 0
+    },
+    "siriusx-beta2-final-preflight": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 51,
+      "skipped": 0,
+      "tests": 51,
+      "warnings": 0
+    },
+    "siriusx-beta2-gemini38-economics-correction": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 73,
+      "skipped": 0,
+      "tests": 73,
+      "warnings": 0
+    },
+    "siriusx-beta2-gemini38-profile": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 52,
+      "skipped": 0,
+      "tests": 52,
+      "warnings": 0
+    },
+    "siriusx-beta2-integrity-remediation": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 89,
+      "skipped": 0,
+      "tests": 89,
+      "warnings": 0
+    },
+    "siriusx-optimized-beta-preflight": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 42,
+      "skipped": 0,
+      "tests": 42,
+      "warnings": 0
+    },
+    "siriusx-optimized-mini-tranche": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 36,
+      "skipped": 0,
+      "tests": 36,
+      "warnings": 0
+    },
+    "siriusx-optimized-mini-tranche-resume": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 27,
+      "skipped": 0,
+      "tests": 27,
+      "warnings": 0
+    },
+    "staging-gemini-dedup-rc1": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 51,
+      "skipped": 0,
+      "tests": 51,
+      "warnings": 0
+    },
+    "staging-gemini-economics-rc1": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 50,
+      "skipped": 0,
+      "tests": 50,
+      "warnings": 0
+    },
+    "staging-inception-rc1": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 127,
+      "skipped": 0,
+      "tests": 127,
+      "warnings": 0
+    },
+    "staging-openai-economics-rc1": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 31,
+      "skipped": 0,
+      "tests": 31,
+      "warnings": 0
+    },
+    "staging-rc1": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 53,
+      "skipped": 0,
+      "tests": 53,
+      "warnings": 0
+    }
+  },
+  "totals": {
+    "failed": 0,
+    "passed": 2623,
+    "skipped": 0,
+    "tests": 2623,
+    "warnings": 1
+  }
+}

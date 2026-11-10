@@ -1,0 +1,22 @@
+{
+  "provider": "GEMINI",
+  "model": "gemini-3.1-flash-lite",
+  "maximum_total_attempts": 113,
+  "total_spend_ceiling_usd": "1.00",
+  "per_request_spend_ceiling_usd": "0.02",
+  "count_request_reservation_usd": "0.001",
+  "input_cost_per_million_usd": "0.25",
+  "cached_input_cost_per_million_usd": "0.025",
+  "output_cost_per_million_usd": "1.50",
+  "maximum_input_tokens": 24576,
+  "maximum_output_tokens": 512,
+  "maximum_body_bytes": 24000,
+  "timeout_seconds": 30,
+  "minimum_interval_seconds": 12,
+  "optimization_infrastructure_usd_per_second": null,
+  "latency_penalty_usd_per_ms": null,
+  "active_strategy": "NO_OP",
+  "pricing_checked_date": "2026-09-27",
+  "pricing_basis": "CONFIGURABLE_PAID_STANDARD_TEXT_SNAPSHOT_NOT_ACCOUNT_BILL",
+  "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing"
+}

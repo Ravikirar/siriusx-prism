@@ -1,0 +1,14 @@
+{
+  "kind": "CREDENTIAL_FREE_CONNECTIVITY_ONLY",
+  "http_requests": 0,
+  "provider_api_calls": 0,
+  "credentials_used": false,
+  "automatic_retries": 0,
+  "dns_ms": 128.6004000576213,
+  "tcp_ms": 69.27949993405491,
+  "tls_ms": 166.85629996936768,
+  "stage_completed": "TLS",
+  "failure_stage": null,
+  "error_category": null,
+  "wall_ms": 365.0694000534713
+}

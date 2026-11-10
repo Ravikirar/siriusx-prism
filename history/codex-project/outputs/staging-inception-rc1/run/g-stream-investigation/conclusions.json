@@ -1,0 +1,20 @@
+{
+  "functional_staging_gate": "BLOCKED",
+  "streaming_G_functional_parity": "BLOCKED",
+  "siriusx_G_partner": "PASSED",
+  "cache_functional_trials": "UNFINISHED",
+  "streaming_G_classification": "UNKNOWN",
+  "blocked_stage": "DIRECT_NO_BODY_SEND_COMPLETION_NO_PROVIDER_HEADERS",
+  "economic_calibration": "BLOCKED_BY_PROVIDER_ACCOUNTING",
+  "economic_accounting": "UNVERIFIED",
+  "new_attempts": 2,
+  "cumulative_attempts": 76,
+  "cumulative_charged_or_reserved_usd": "0.03223335",
+  "rc1_changed": false,
+  "optimization_enabled": false,
+  "automatic_retries": 0,
+  "direct_replayed": false,
+  "repeat_pairs_sent": 0,
+  "cache_calls_sent": 0,
+  "stop_reason": "NETWORK_ERROR"
+}

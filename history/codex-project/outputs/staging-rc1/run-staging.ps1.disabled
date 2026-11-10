@@ -1,0 +1,16 @@
+$ErrorActionPreference = 'Stop'
+$taskStagingRoot = $PSScriptRoot
+$taskWorkspaceRoot = Split-Path (Split-Path $taskStagingRoot -Parent) -Parent
+$taskPython = Join-Path $taskWorkspaceRoot 'work\rc1-final-wheel\Scripts\python.exe'
+if (-not (Test-Path -LiteralPath $taskPython -PathType Leaf)) {
+    Write-Host 'Frozen wheel environment unavailable. Do not install unpinned dependencies or rebuild RC1.'
+    exit 2
+}
+& $taskPython -B (Join-Path $taskStagingRoot 'staging.py') --check
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& (Join-Path $taskStagingRoot 'start-services.ps1')
+Write-Host 'Use a separate OpenAI staging project/key. Caps: 100 attempts, $1 total, $0.02 per request.'
+Write-Host 'Only NO_OP and native cache measurement run. RC1 dedupe integration remains blocked.'
+Write-Host 'The key is read by a hidden interactive prompt; never put it in command arguments or a file.'
+& $taskPython -B (Join-Path $taskStagingRoot 'staging.py')
+exit $LASTEXITCODE

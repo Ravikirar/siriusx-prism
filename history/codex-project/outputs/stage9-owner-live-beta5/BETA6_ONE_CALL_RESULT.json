@@ -1,0 +1,37 @@
+{
+  "body_parity": "PASS",
+  "cache_state": null,
+  "estimated_saving_usd": null,
+  "forwarded_tokens": null,
+  "gateway_http_status": 504,
+  "local_failure": null,
+  "model": "mercury-2.5",
+  "optimization_latency_ms": null,
+  "original_tokens": null,
+  "paid_billing": "DISABLED",
+  "privacy": "PASS",
+  "provider": "INCEPTION",
+  "provider_cost_usd": null,
+  "provider_generations": 1,
+  "provider_latency_ms": null,
+  "provider_stage": "CONNECTION_OR_RESPONSE_HEADERS",
+  "quality": null,
+  "reason": "UPSTREAM_TIMEOUT",
+  "retries": 0,
+  "spend_after": {
+    "beta_dispatches": 3,
+    "beta_reserved_usd": "0.02192975",
+    "cap_usd": "1.00",
+    "lifetime_reserved_usd": "0.23107948"
+  },
+  "spend_before": {
+    "beta_dispatches": 2,
+    "beta_reserved_usd": "0.00192975",
+    "cap_usd": "1.00",
+    "lifetime_reserved_usd": "0.21107948"
+  },
+  "strategy": null,
+  "telemetry_secret_scan": "PASS",
+  "total_latency_ms": 30266.6,
+  "version": "0.1.0-beta.6"
+}

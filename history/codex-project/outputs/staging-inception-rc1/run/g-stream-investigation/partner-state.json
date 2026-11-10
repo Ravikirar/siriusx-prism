@@ -1,0 +1,188 @@
+{
+  "status": "COMPLETE",
+  "observation": {
+    "case": "G",
+    "route": "SIRIUSX",
+    "repetition": 0,
+    "request_order": 2,
+    "observation_timeout_seconds": 90,
+    "quality": "PASS",
+    "error": "NONE",
+    "wall_clock_latency_ms": 1266.8260999489576,
+    "ttft_ms": 1262.4319000169635,
+    "prompt_tokens": 16,
+    "cached_input_tokens": 0,
+    "completion_tokens": 12,
+    "reasoning_tokens": 0,
+    "total_tokens": 28,
+    "returned_model_id": "mercury-2.5",
+    "client_probe": {
+      "role": "SIRIUSX_CLIENT",
+      "clock_domain": "CLIENT_MONOTONIC",
+      "timestamps_monotonic_seconds": {
+        "first_client_byte_forwarded": null,
+        "client_request_body_sent": 967937.4993399,
+        "client_request_start": 967937.4919313,
+        "timeout_error": null,
+        "first_content_delta_received": 967938.7543632,
+        "request_body_received": null,
+        "first_client_byte_received": 967938.7542164,
+        "stream_completed": 967938.7587393,
+        "first_complete_SSE_event_received": 967938.754311,
+        "upstream_stream_closed": null,
+        "provider_request_started": null,
+        "client_headers_received": 967938.6730429,
+        "final_client_event": 967938.7551415
+      },
+      "stage_offsets_ms": {
+        "first_client_byte_forwarded": null,
+        "client_request_body_sent": 7.408599951304495,
+        "client_request_start": 0.0,
+        "timeout_error": null,
+        "first_content_delta_received": 1262.4319000169635,
+        "request_body_received": null,
+        "first_client_byte_received": 1262.2850999468938,
+        "stream_completed": 1266.8079999275506,
+        "first_complete_SSE_event_received": 1262.379699968733,
+        "upstream_stream_closed": null,
+        "provider_request_started": null,
+        "client_headers_received": 1181.111600017175,
+        "final_client_event": 1263.2102000061423
+      },
+      "durations_ms": {
+        "body_send_to_headers": 1173.7030000658706,
+        "headers_to_first_byte": 81.17349992971867,
+        "first_byte_to_first_SSE_event": 0.09460002183914185,
+        "first_SSE_event_to_content": 0.052200048230588436,
+        "content_to_final_event": 0.7782999891787767,
+        "final_event_to_completion": 3.5977999214082956
+      },
+      "http_status": 200,
+      "error": "NONE",
+      "outbound_request": {
+        "sha256": "0729b700dfb5f2b86cd8fb09efa268e57fc22107fdbfbb022dad93f273cfe6f2",
+        "byte_length": 272,
+        "semantic_payload_matches": true,
+        "canonical_bytes_match": true,
+        "model": "mercury-2.5",
+        "stream": true,
+        "tools_present": false,
+        "response_format_present": false,
+        "provider_endpoint": "https://api.inceptionlabs.ai/v1/chat/completions",
+        "non_secret_headers": {
+          "content-type": "application/json",
+          "accept": "text/event-stream",
+          "accept-encoding": "identity"
+        }
+      },
+      "framing": {
+        "network_chunk_count": 3,
+        "network_chunk_sizes_bytes": [
+          629,
+          596,
+          14
+        ],
+        "total_bytes": 1239,
+        "partial_buffer_lengths_bytes": [
+          0,
+          0,
+          0
+        ],
+        "complete_SSE_events": 5,
+        "event_boundaries_span_chunks": false,
+        "UTF8_codepoints_span_chunks": false,
+        "terminator_DONE_observed": true,
+        "parser_status": "NONE",
+        "observer_parse_cpu_ms": 0.0
+      },
+      "production_SSE_parser": "NOT_APPLICABLE_OPAQUE_BYTE_RELAY"
+    },
+    "server_probe": {
+      "role": "SIRIUSX_SERVER",
+      "clock_domain": "SERVER_MONOTONIC",
+      "timestamps_monotonic_seconds": {
+        "provider_request_sent": 21157.423953452,
+        "final_client_event": 21158.243414259,
+        "provider_request_started": 21157.19500502,
+        "request_body_received": 21157.029317546,
+        "final_upstream_event": 21158.240171743,
+        "timeout_error": null,
+        "first_content_delta_parsed": 21158.238896874,
+        "first_client_byte_forwarded": 21158.23911297,
+        "first_upstream_byte_received": 21158.238792525,
+        "first_complete_SSE_event_parsed": 21158.238856913,
+        "stream_completed": 21158.243415627,
+        "upstream_stream_closed": 21158.242393873,
+        "provider_headers_received": 21158.155507338,
+        "SiriusX_request_received": 21156.986606559
+      },
+      "stage_offsets_ms": {
+        "provider_request_sent": 437.34689299890306,
+        "final_client_event": 1256.8076999996265,
+        "provider_request_started": 208.3984609998879,
+        "request_body_received": 42.71098699973663,
+        "final_upstream_event": 1253.565184000763,
+        "timeout_error": null,
+        "first_content_delta_parsed": 1252.2903150020284,
+        "first_client_byte_forwarded": 1252.5064110013773,
+        "first_upstream_byte_received": 1252.1859660009795,
+        "first_complete_SSE_event_parsed": 1252.2503540021717,
+        "stream_completed": 1256.8090679997113,
+        "upstream_stream_closed": 1255.7873139994626,
+        "provider_headers_received": 1168.9007790009782,
+        "SiriusX_request_received": 0.0
+      },
+      "durations_ms": {
+        "body_send_to_headers": 731.5538860020752,
+        "headers_to_first_byte": 83.28518700000132,
+        "first_byte_to_first_SSE_event": 0.06438800119212829,
+        "first_SSE_event_to_content": 0.03996099985670298,
+        "content_to_final_event": 1.2748689987347461,
+        "final_event_to_completion": 3.2438839989481494,
+        "upstream_byte_to_ASGI_client_handoff": 0.32044500039773993,
+        "upstream_final_to_ASGI_client_final": 3.2425159988633823
+      },
+      "http_status": 200,
+      "error": "NONE",
+      "outbound_request": {
+        "sha256": "0729b700dfb5f2b86cd8fb09efa268e57fc22107fdbfbb022dad93f273cfe6f2",
+        "byte_length": 272,
+        "semantic_payload_matches": true,
+        "canonical_bytes_match": true,
+        "model": "mercury-2.5",
+        "stream": true,
+        "tools_present": false,
+        "response_format_present": false,
+        "provider_endpoint": "https://api.inceptionlabs.ai/v1/chat/completions",
+        "non_secret_headers": {
+          "content-type": "application/json",
+          "accept": "text/event-stream",
+          "accept-encoding": "identity"
+        }
+      },
+      "framing": {
+        "network_chunk_count": 3,
+        "network_chunk_sizes_bytes": [
+          629,
+          596,
+          14
+        ],
+        "total_bytes": 1239,
+        "partial_buffer_lengths_bytes": [
+          0,
+          0,
+          0
+        ],
+        "complete_SSE_events": 5,
+        "event_boundaries_span_chunks": false,
+        "UTF8_codepoints_span_chunks": false,
+        "terminator_DONE_observed": true,
+        "parser_status": "NONE",
+        "observer_parse_cpu_ms": 0.32865100000023517
+      },
+      "production_SSE_parser": "NOT_APPLICABLE_OPAQUE_BYTE_RELAY"
+    }
+  },
+  "expected_attempts": 76,
+  "expected_charged_or_reserved_usd": "0.03223335"
+}

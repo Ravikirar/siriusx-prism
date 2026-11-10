@@ -1,0 +1,11 @@
+{
+  "beta8_source_unchanged": true,
+  "exe_sha256": "506e8e51f7ee358c9c579c456f0ac4bd18b8d06548c0eef09c6cecb1a8820be3",
+  "files": 1638,
+  "live_beta9_smoke": "PASS",
+  "live_beta9_smoke_sha256": "1774923cea40c0807d43e591c3102302bfad5923da85a7da85ea4a9d8e7e7c26",
+  "provider_calls_during_build": 0,
+  "secret_scan": "PASS",
+  "version": "0.1.0-beta.9",
+  "zip_sha256": "83edf7d5aba2411c19d59e1db1a44f4726588d11bea01255ea1ddcd9fe870b7c"
+}

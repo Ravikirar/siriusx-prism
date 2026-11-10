@@ -1,0 +1,15 @@
+SiriusX Prism 0.1.0-beta.11 — owner economic test
+
+Run app\SiriusXPrismEconomics\SiriusXPrismEconomics.exe.
+Enter a current Gemini API key in the masked field. The key is held in memory only.
+Click "Load economic test example", then "Send one request" once.
+
+The test sends native Gemini countTokens calls before one generation. It may
+choose NO_OP if any cache, cost, quality, capacity, or privacy gate is not met.
+There are no automatic retries. The existing $1 shared cap and retained ledger
+remain in force. Previous SiriusX releases are unchanged.
+
+The displayed savings use configured standard paid rates and are modeled,
+not an actual invoice or a guarantee of savings on other workloads.
+
+Do not run Beta.10 and Beta.11 simultaneously against the same local state.

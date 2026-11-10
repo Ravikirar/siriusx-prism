@@ -1,0 +1,17 @@
+[
+  {
+    "case": 75,
+    "revision": 1,
+    "representation": "ORIGINAL",
+    "operation": "NON_BILLABLE_TOKEN_COUNT",
+    "endpoint_operation": "models.countTokens",
+    "model": "gemini-3.8-flash",
+    "request_id": "b463c36c-37f5-4ebb-a956-52b69200df48",
+    "reserved_usd": "0",
+    "http_status": 200,
+    "body_sha256": "cc65770c34215071afef121a76d86305ad542372bc00febf75a8813147b5d7b2",
+    "provider_tokens": 3200,
+    "error": null,
+    "wall_clock_latency_ms": 3.5842000506818295
+  }
+]

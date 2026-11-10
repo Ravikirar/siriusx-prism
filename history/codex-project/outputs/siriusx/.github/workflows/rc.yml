@@ -1,0 +1,95 @@
+name: RC verification (no publish or deploy)
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  source-and-wheel:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Locked dependencies
+        shell: bash
+        run: |
+          target=linux
+          if [[ "$RUNNER_OS" == Windows ]]; then target=windows; fi
+          python -m pip install --require-hashes -r requirements/dev-$target.lock -r requirements/build-$target.lock
+      - name: Dashboard tests and production build
+        run: |
+          npm ci --prefix dashboard --ignore-scripts --no-audit --no-fund
+          npm test --prefix dashboard
+          npm run build --prefix dashboard
+      - name: Ruff and Mypy
+        run: |
+          python -m ruff check siriusx_optimizer scripts --select E9,F
+          python -m ruff check tests --select E9
+          python -m mypy siriusx_optimizer --ignore-missing-imports --python-version 3.12
+      - name: Entire Python suite including adversarial/privacy
+        run: python -m pytest tests
+      - name: Wheel and sdist from clean allowlist
+        shell: bash
+        run: |
+          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          python scripts/build_release.py
+      - name: Install and test wheel away from source
+        shell: bash
+        run: |
+          target=linux
+          if [[ "$RUNNER_OS" == Windows ]]; then target=windows; fi
+          python -m venv "$RUNNER_TEMP/wheel-env"
+          probe_python="$RUNNER_TEMP/wheel-env/bin/python"
+          if [[ "$RUNNER_OS" == Windows ]]; then probe_python="$RUNNER_TEMP/wheel-env/Scripts/python.exe"; fi
+          "$probe_python" -m pip install --require-hashes -r requirements/dev-$target.lock
+          "$probe_python" -m pip install --no-deps dist/*.whl
+          mkdir -p "$RUNNER_TEMP/artifact-verification"
+          cp scripts/verification/artifact_*.py "$RUNNER_TEMP/artifact-verification/"
+          cd "$RUNNER_TEMP/artifact-verification"
+          PYTHONDONTWRITEBYTECODE=1 "$probe_python" artifact_runner.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc-${{ runner.os }}
+          path: dist/
+  container:
+    needs: source-and-wheel
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc-Linux
+          path: dist/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build local image from actual wheel
+        run: python scripts/build_container.py
+      - name: Packaged integration, privacy, signals, constraints and 20 leak cycles
+        # /proc namespace/process ownership checks need host inspection access.
+        run: sudo "$(command -v python)" scripts/verification/container_probe.py
+      - name: Runtime dependency audit (no upgrades)
+        run: |
+          python -m pip install pip-audit==2.10.1
+          python -m pip_audit -r requirements/runtime-linux.lock --no-deps --disable-pip -f json -o dist/DEPENDENCY_AUDIT.json
+      - name: Image security gate (raw findings and exact applicability retained)
+        run: |
+          base=https://github.com/aquasecurity/trivy/releases/download/v0.74.0
+          curl -fsSL "$base/trivy_0.74.0_Linux-64bit.tar.gz" -o "$RUNNER_TEMP/trivy_0.74.0_Linux-64bit.tar.gz"
+          curl -fsSL "$base/trivy_0.74.0_checksums.txt" -o "$RUNNER_TEMP/trivy-checksums.txt"
+          (cd "$RUNNER_TEMP" && grep ' trivy_0.74.0_Linux-64bit.tar.gz$' trivy-checksums.txt | sha256sum -c -)
+          tar -xzf "$RUNNER_TEMP/trivy_0.74.0_Linux-64bit.tar.gz" -C "$RUNNER_TEMP" trivy
+          image=$(python -c 'import json; print(json.load(open("dist/RELEASE_MANIFEST.json"))["image_tag"])')
+          "$RUNNER_TEMP/trivy" image --scanners vuln --format json --output dist/IMAGE_DEPENDENCY_AUDIT.json "$image"
+          python scripts/verify_runtime_security.py --image "$image" --scan dist/IMAGE_DEPENDENCY_AUDIT.json --output dist/RUNTIME_SECURITY_GATE.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc-container-verification
+          path: dist/

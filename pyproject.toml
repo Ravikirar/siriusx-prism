@@ -25,3 +25,7 @@ siriusx_prism = ["ui/*"]
 testpaths = ["tests"]
 pythonpath = ["src", "vendor"]
 addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["history", "vendor"]

@@ -1,0 +1,83 @@
+[
+    {
+        "Architecture": "amd64",
+        "Config": {
+            "Cmd": [
+                "python",
+                "-m",
+                "siriusx_beta.cli",
+                "serve",
+                "--state",
+                "/var/lib/siriusx"
+            ],
+            "Env": [
+                "PATH=/opt/runtime/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.14",
+                "PYTHON_SHA256=5c8462af5790baf43a321a1559dbe0db06d1be4300fb85fb53c40060668e548a",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "SIRIUSX_BIND_HOST=0.0.0.0",
+                "SIRIUSX_BIND_PORT=8080",
+                "SIRIUSX_TELEMETRY_ENABLED=false",
+                "PYTHONPATH=/opt/beta",
+                "SIRIUSX_BETA_CONTAINER=true"
+            ],
+            "ExposedPorts": {
+                "8080/tcp": {},
+                "8191/tcp": {}
+            },
+            "Healthcheck": {
+                "Interval": 10000000000,
+                "Retries": 3,
+                "StartPeriod": 20000000000,
+                "Test": [
+                    "NONE"
+                ],
+                "Timeout": 3000000000
+            },
+            "Labels": {
+                "io.siriusx.build-id": "0.1.0-rc.1+d8daea00083e.1790427886.dirty",
+                "io.siriusx.core-version": "0.1.0-rc.1",
+                "org.opencontainers.image.base.digest": "sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e",
+                "org.opencontainers.image.base.name": "python:3.12-slim-bookworm",
+                "org.opencontainers.image.created": "2026-09-26T13:04:46Z",
+                "org.opencontainers.image.revision": "unversioned",
+                "org.opencontainers.image.title": "SiriusX Prism controlled private beta",
+                "org.opencontainers.image.version": "0.1.0-beta.1"
+            },
+            "StopSignal": "SIGTERM",
+            "User": "10001:10001",
+            "WorkingDir": "/opt/beta"
+        },
+        "Created": "2026-09-27T08:15:04.270459324Z",
+        "Descriptor": {
+            "digest": "sha256:c6624ffa6eab3654a6ae6ec65644a2dd25a300640a6b418f23e2c52fa0b9121e",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "size": 1201
+        },
+        "Id": "sha256:c6624ffa6eab3654a6ae6ec65644a2dd25a300640a6b418f23e2c52fa0b9121e",
+        "Metadata": {
+            "LastTagTime": "2026-09-27T08:15:04.358727754Z"
+        },
+        "Os": "linux",
+        "Parent": "sha256:c2cd69941eb5167d846a82e8d17dc3f6066ec68746a4879984ce6532025993a9",
+        "RepoDigests": [
+            "siriusx-prism@sha256:c6624ffa6eab3654a6ae6ec65644a2dd25a300640a6b418f23e2c52fa0b9121e"
+        ],
+        "RepoTags": [
+            "siriusx-prism:0.1.0-beta.1"
+        ],
+        "RootFS": {
+            "Layers": [
+                "sha256:9b29989be09167ee2ba0993cf96873ad9a98137ae1d02fa46f1d0b7b60060301",
+                "sha256:c1da0383c31ecbb19d481d1b6398c3ccfa8b7175078427ee800bdb98ccee5664",
+                "sha256:89fa0e9e6909bb47238a372a66d17c25e134f188be728a8b8281806f32fdc657",
+                "sha256:562167e7dc6ed6f1013dac3081b8f111221f6c993157ff633e86fd863e497980"
+            ],
+            "Type": "layers"
+        },
+        "Size": 27804872
+    }
+]

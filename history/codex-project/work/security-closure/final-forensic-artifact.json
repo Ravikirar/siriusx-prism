@@ -1,0 +1,26 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--memory=512m",
+    "--cpus=1",
+    "--pids-limit=96",
+    "--tmpfs",
+    "/tmp:rw,nosuid,noexec,size=16777216,uid=10001,gid=10001",
+    "--mount",
+    "type=bind,src=/var/tmp/siriusx-security-final/source/scripts/verification,dst=/verification,readonly",
+    "-e",
+    "SIRIUSX_ARTIFACT_CONTAINER=true",
+    "--entrypoint",
+    "python",
+    "siriusx-optimizer:rc1-security-minimal",
+    "/verification/forensic_runner.py"
+  ],
+  "exit_code": 0,
+  "stdout": "........................\n----------------------------------------------------------------------\nRan 24 tests in 35.990s\n\nOK\n\n{\"tests\": 24, \"passed\": 24, \"failed\": 0, \"runtime\": \"3.12.14\"}\nFORENSIC_RESULT={\"mapped_native_libraries\": [\"/opt/runtime/lib/python3.12/site-packages/pydantic_core/_pydantic_core.cpython-312-x86_64-linux-gnu.so\", \"/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\", \"/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4\", \"/usr/lib/x86_64-linux-gnu/libc.so.6\", \"/usr/lib/x86_64-linux-gnu/libcrypto.so.3\", \"/usr/lib/x86_64-linux-gnu/libdl.so.2\", \"/usr/lib/x86_64-linux-gnu/libgcc_s.so.1\", \"/usr/lib/x86_64-linux-gnu/liblzma.so.5.4.1\", \"/usr/lib/x86_64-linux-gnu/libm.so.6\", \"/usr/lib/x86_64-linux-gnu/libpthread.so.0\", \"/usr/lib/x86_64-linux-gnu/librt.so.1\", \"/usr/lib/x86_64-linux-gnu/libssl.so.3\", \"/usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0\", \"/usr/lib/x86_64-linux-gnu/libz.so.1.2.13\", \"/usr/local/lib/libpython3.12.so.1.0\", \"/usr/local/lib/python3.12/lib-dynload/_asyncio.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_bisect.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_blake2.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_contextvars.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_csv.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_datetime.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_decimal.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_heapq.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_multiprocessing.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_opcode.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_pickle.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_posixshmem.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_posixsubprocess.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_queue.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_random.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_sha2.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_socket.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_struct.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_uuid.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/_zoneinfo.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/array.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/binascii.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/fcntl.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/math.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/select.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/unicodedata.cpython-312-x86_64-linux-gnu.so\", \"/usr/local/lib/python3.12/lib-dynload/zlib.cpython-312-x86_64-linux-gnu.so\"], \"native_libraries\": [], \"scope\": \"Parent-side audit hooks during 24 installed-wheel tests; child coverage supplemented by live host maps and static registered-plugin review\", \"shell_execution\": 0, \"sql_imports\": [], \"sqlite_connect\": 0, \"sqlite_modules_loaded\": [], \"subprocess_executables\": []}\n",
+  "stderr": "/opt/runtime/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\n"
+}

@@ -1,0 +1,22 @@
+........................................................................ [ 26%]
+........................................................................ [ 52%]
+........................................................................ [ 79%]
+...............................................F........                 [100%]
+================================== FAILURES ===================================
+_______________ test_qualified_worker_remains_process_isolated ________________
+
+    def test_qualified_worker_remains_process_isolated():
+        worker = LiveReadySupervisor()
+        try:
+            worker.startup(warm_workers=1, timeout_seconds=15)
+            assert worker.ready()
+            result = worker.call(PluginSpec(module="siriusx_beta2_stage7.live_worker",
+                                            function="transform"), {"index": 5}, timeout_ms=500)
+>           assert result.success and result.value["quality"] == "PASS"
+E           AssertionError: assert (False)
+E            +  where False = PluginOutcome(success=False, failure=PluginFailure(code=<PluginCode.EXECUTION_TIMEOUT: 'PLUGIN_EXECUTION_TIMEOUT'>, pl....EXTENSION: 'EXTENSION'>, duration_bucket=<DurationBucket.LONG: '500-1999ms'>, timeout=True, capacity_exhausted=False)).success
+
+tests\test_qualified_gateway.py:200: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_qualified_gateway.py::test_qualified_worker_remains_process_isolated
+1 failed, 271 passed in 218.46s (0:03:38)

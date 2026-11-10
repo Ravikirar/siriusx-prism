@@ -1,0 +1,14 @@
+{
+  "image_digest_verified": true,
+  "running": true,
+  "user": "10001:10001",
+  "read_only": true,
+  "loopback_port": 8183,
+  "docker_logs": "none",
+  "memory_bytes": 536870912,
+  "cpus": 1,
+  "pid_limit": 64,
+  "cap_drop_all": true,
+  "no_new_privileges": true,
+  "credential_environment": false
+}

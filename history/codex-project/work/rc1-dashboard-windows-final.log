@@ -1,0 +1,24 @@
+✔ production build is reproducible, versioned, content-blind and dev-server-free (653.6951ms)
+✔ aggregate has exact all-in net value, sent tokens, and operational denominators (10.0168ms)
+✔ cache discount destroyed is explanatory, never charged twice (0.5173ms)
+✔ raw fallback overhead produces negative net value without token savings (0.4591ms)
+✔ privacy stops do not claim avoided upstream tokens or dollars (0.3343ms)
+✔ cache retention excludes misses and stopped requests from denominator (0.5391ms)
+✔ quality FAIL is distinct from evaluator error (0.3643ms)
+✔ empty metrics use N/A for rates and latency (0.3259ms)
+✔ money remains exact for micro-dollar sums and large sums (2.6587ms)
+✔ all filters change the same population used by aggregate metrics and exports (6.3676ms)
+✔ negative token reductions are retained instead of clamped into savings (1.0816ms)
+✔ unknown and nested sensitive fields reject the whole export with a fixed error (1.9165ms)
+✔ free-text secrets cannot enter allowlisted model, ID, enums, timestamps or money (1.854ms)
+✔ invalid values and inconsistent outcomes fail closed (1.4942ms)
+✔ thousands of writes/exported metadata retain exact monetary arithmetic (443.674ms)
+✔ local static server has a closed file allowlist and no network/content endpoints (334.8184ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1007.3857

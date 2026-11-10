@@ -1,0 +1,51 @@
+[
+  {
+    "pair": "A",
+    "route": "COUNT",
+    "model": "gemini-3.8-flash",
+    "operation": "NON_BILLABLE_TOKEN_COUNT",
+    "request_id": "9036dda2-6b4f-454c-9d9a-8c206f1e51dc",
+    "reserved_usd": "0",
+    "http_status": 200,
+    "body_sha256": "15c8599be9fadaf3b105ec36a83cff9f5adffd1d068c2b7d5451bb3a17a0b25a",
+    "body_bytes": 11607,
+    "attempted": true,
+    "completed": true,
+    "error": null,
+    "provider_request_id": null,
+    "provider_tokens": 3235,
+    "latency_ms": 519.1422000061721
+  },
+  {
+    "pair": "A",
+    "route": "COUNT",
+    "model": "gemini-3.8-flash",
+    "operation": "NON_BILLABLE_TOKEN_COUNT",
+    "request_id": "9036dda2-6b4f-454c-9d9a-8c206f1e51dc",
+    "reserved_usd": "0",
+    "http_status": 200,
+    "body_sha256": "d21d305320b04f2413360bf2a3c33087c1fb3124fe5cffdae40eae83bbb47ad3",
+    "body_bytes": 4173,
+    "attempted": true,
+    "completed": true,
+    "error": null,
+    "provider_request_id": null,
+    "provider_tokens": 988,
+    "latency_ms": 753.8834000006318
+  },
+  {
+    "pair": "A",
+    "route": "DIRECT",
+    "model": "gemini-3.8-flash",
+    "operation": "BILLABLE_GENERATION",
+    "request_id": "9036dda2-6b4f-454c-9d9a-8c206f1e51dc",
+    "reserved_usd": "0.004395",
+    "http_status": 503,
+    "body_sha256": "15c8599be9fadaf3b105ec36a83cff9f5adffd1d068c2b7d5451bb3a17a0b25a",
+    "body_bytes": 11607,
+    "attempted": true,
+    "completed": false,
+    "error": "PROVIDER_HTTP_ERROR",
+    "latency_ms": 9758.141300058924
+  }
+]

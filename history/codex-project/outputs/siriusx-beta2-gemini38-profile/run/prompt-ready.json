@@ -1,0 +1,9 @@
+{
+  "model": "gemini-3.8-flash",
+  "ready": true,
+  "pid": 25308,
+  "maximum_generations": 9,
+  "maximum_provider_operations": 18,
+  "maximum_new_reservation_usd": "0.05392125",
+  "optimization_enabled": false
+}

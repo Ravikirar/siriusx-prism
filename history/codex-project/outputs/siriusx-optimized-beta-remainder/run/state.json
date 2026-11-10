@@ -1,0 +1,187 @@
+{
+  "stage": "BLOCKED",
+  "source": "LIVE",
+  "stop_reason": "PROVIDER_CIRCUIT_OPEN",
+  "rows": [
+    {
+      "pair": "SYN-03",
+      "status": "INCOMPLETE_PROVIDER_FAILURE",
+      "direct": null,
+      "optimized": null,
+      "before_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3252,
+        "body_sha256": "0c8af07659e164476561650555a4f970c1869d3967c3f32b185082b54b40cd11",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "after_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 1005,
+        "body_sha256": "bfd83ede445e79fd48b6103ac8c2e280885221ddc8fe54525cf94b1ce83b279d",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "economics": null,
+      "completed": false
+    },
+    {
+      "pair": "SYN-05",
+      "status": "MATCHED",
+      "direct": {
+        "model": "gemini-3.8-flash",
+        "usage": {
+          "promptTokenCount": 3248,
+          "cachedContentTokenCount": null,
+          "candidatesTokenCount": 49,
+          "thoughtsTokenCount": null,
+          "totalTokenCount": 3297
+        },
+        "quality": "PASS",
+        "http_status": 200,
+        "ttft_ms": 10361.63519998081,
+        "latency_ms": 10376.447400078177,
+        "provider_request_id": null,
+        "streaming": "PASS"
+      },
+      "optimized": {
+        "model": "gemini-3.8-flash",
+        "usage": {
+          "promptTokenCount": 1108,
+          "cachedContentTokenCount": null,
+          "candidatesTokenCount": 49,
+          "thoughtsTokenCount": null,
+          "totalTokenCount": 1157
+        },
+        "quality": "PASS",
+        "http_status": 200,
+        "ttft_ms": 4337.678599869832,
+        "latency_ms": 4354.470599908382,
+        "provider_request_id": null,
+        "streaming": "PASS",
+        "strategy": "DEDUPLICATE",
+        "reason": "DEDUPLICATE_ACCEPTED",
+        "fallback_action": "NONE",
+        "transform_ms": 12.36229995265603,
+        "worker_ms": 64.53530001454055,
+        "capacity_ready": true,
+        "optimization_ms": 177.90650017559528,
+        "economic_quote": {
+          "original_provider_tokens": 3248,
+          "transformed_provider_tokens": 1108,
+          "actual_tokens_removed": 2140,
+          "actual_reduction_percent": "65.88669950738916256157635468",
+          "cache_state": "CACHE_INELIGIBLE",
+          "cache_reason": "BELOW_DOCUMENTED_CACHE_MINIMUM",
+          "provider_measured": true,
+          "quality": "PASS",
+          "strategy": "DEDUPLICATE",
+          "eligible": true,
+          "accepted": true,
+          "reason": "DEDUPLICATE_ACCEPTED",
+          "monetary_thresholds_passed": true,
+          "original_tokens": 3248,
+          "forwarded_tokens": 1108,
+          "removed_tokens": 2140,
+          "baseline_input_usd": "0.00243600",
+          "optimized_input_usd": "0.00083100",
+          "baseline_output_reservation_usd": "0.00192",
+          "optimized_output_reservation_usd": "0.00192",
+          "incremental_output_reservation_usd": "0",
+          "count_tokens_reservation_usd": "0",
+          "execution_usd": "0.0000062",
+          "latency_penalty_usd": "0.00014697950007393956",
+          "other_fixed_reservation_usd": "0",
+          "baseline_total_usd": "0.00435600",
+          "optimized_total_usd": "0.00290417950007393956",
+          "provider_gross_saving_usd": "0.00160500",
+          "modelled_net_usd": "0.00145182049992606044",
+          "modelled_net_percent": "33.32921257865152525252525253"
+        },
+        "integrity_quality": "PASS",
+        "cache_state": "CACHE_INELIGIBLE",
+        "original_provider_tokens": 3248,
+        "transformed_provider_tokens": 1108,
+        "actual_tokens_removed": 2140
+      },
+      "before_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3248,
+        "body_sha256": "a8ef9bc3eae12a9dc4a499408791f631bcc7a184a0e49a8763374a4c6774d2dc",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "after_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 1108,
+        "body_sha256": "ef4dba8dff7f57b6b12884d238f40bb785c308bb3b490896862be739d13eca97",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "economics": {
+        "accepted": true,
+        "reason": "DEDUPLICATE_ACCEPTED",
+        "monetary_thresholds_passed": true,
+        "original_tokens": 3248,
+        "forwarded_tokens": 1108,
+        "removed_tokens": 2140,
+        "baseline_input_usd": "0.00243600",
+        "optimized_input_usd": "0.00083100",
+        "baseline_output_reservation_usd": "0.00192",
+        "optimized_output_reservation_usd": "0.00192",
+        "incremental_output_reservation_usd": "0",
+        "count_tokens_reservation_usd": "0",
+        "execution_usd": "0.0000062",
+        "latency_penalty_usd": "0.00017790650017559528",
+        "other_fixed_reservation_usd": "0",
+        "baseline_total_usd": "0.00435600",
+        "optimized_total_usd": "0.00293510650017559528",
+        "provider_gross_saving_usd": "0.00160500",
+        "modelled_net_usd": "0.00142089349982440472",
+        "modelled_net_percent": "32.61922635042251423324150597",
+        "verified_input_gross_percent": "65.88669950738916256157635468",
+        "output_cost_direct_usd": "0.00018375",
+        "output_cost_optimized_usd": "0.00018375",
+        "cache_economics": "UNVERIFIED_NO_CACHE_SAVING_CLAIM"
+      },
+      "completed": true
+    },
+    {
+      "pair": "SYN-06",
+      "status": "INCOMPLETE_PROVIDER_FAILURE",
+      "direct": {
+        "model": "gemini-3.8-flash",
+        "usage": {
+          "promptTokenCount": 3244,
+          "cachedContentTokenCount": null,
+          "candidatesTokenCount": 49,
+          "thoughtsTokenCount": null,
+          "totalTokenCount": 3293
+        },
+        "quality": "PASS",
+        "http_status": 200,
+        "ttft_ms": 4079.1174001060426,
+        "latency_ms": 4097.495400113985,
+        "provider_request_id": null,
+        "streaming": "PASS"
+      },
+      "optimized": null,
+      "before_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 3244,
+        "body_sha256": "770cde5ec9bcefc57d3e32b49f8a7714beae3ed8b26e9bf17632629678ceb18a",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "after_receipt": {
+        "model": "gemini-3.8-flash",
+        "tokens": 997,
+        "body_sha256": "6bb8175cd1927ca4c0a2c9b3c84ba0f7b0f395020fcb78f74c694d8c47bfb28c",
+        "source": "LIVE_GEMINI_COUNT_TOKENS"
+      },
+      "economics": null,
+      "completed": false
+    }
+  ],
+  "no_ops": 0,
+  "blocked": 0,
+  "quality_fail": 0,
+  "privacy_incidents": 0,
+  "tool_integrity_incidents": 0,
+  "secret_incidents": 0
+}

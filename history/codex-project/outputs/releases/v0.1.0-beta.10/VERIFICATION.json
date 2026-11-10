@@ -1,0 +1,10 @@
+{
+  "beta9_release_unchanged": true,
+  "exe_sha256": "97ec6344b8e9c78c429a506d978e30f66f1662e81b91e22ab94c638f0ddf5970",
+  "files": 1638,
+  "packaged_exe_self_test": "PASS",
+  "provider_calls_during_build": 0,
+  "secret_scan": "PASS",
+  "version": "0.1.0-beta.10",
+  "zip_sha256": "4ea5e0bb0b2d31549293cfcc1351731fe8deeee5fdd3e9b6e650b2c6ca2a2155"
+}

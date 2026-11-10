@@ -1,0 +1,32 @@
+{
+  "transform_only_p95_ms": 32.908700057305396,
+  "process_ipc_overhead_p95_ms": 1024.1093001095578,
+  "integrity_evaluation_p95_ms": 862.4763999832794,
+  "repricing_p95_ms": 27.74890000000596,
+  "total_old_path_p95_ms": 1831.5699000377208,
+  "total_new_path_p95_ms": 1408.5368999512866,
+  "trusted_internal_classification": "YES_CLOSED_OWNED_KERNEL_ONLY",
+  "general_in_process_execution_approved": false,
+  "process_isolation_retained": true,
+  "latency_gate": "FAIL",
+  "cache_accounting_blocker": "OPEN",
+  "optimization_enabled": false,
+  "tranche2_ready": false,
+  "tests": {
+    "total": 1928,
+    "passed": 1928,
+    "failed": 0,
+    "skipped": 0
+  },
+  "rc1_changed": false,
+  "beta2_operational_overlay_changed": false,
+  "gemini_cache_classifier_changed": false,
+  "deployed": false,
+  "live_calls": 0,
+  "retained_lifetime_reserved_usd": "0.30568923",
+  "benchmark_samples_final": 1800,
+  "repeats": 3,
+  "samples_per_cohort_per_path_per_repeat": 100,
+  "percentile_definition": "MEDIAN_AVERAGE_OF_MIDDLE_TWO; P90/P95/P99_NEAREST_RANK",
+  "worst_p95_definition": "MAXIMUM_OF_COHORT_P95_ACROSS_THREE_RUNS_NOT_POOLED"
+}

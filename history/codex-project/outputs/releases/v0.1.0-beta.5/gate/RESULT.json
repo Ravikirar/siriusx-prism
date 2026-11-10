@@ -1,0 +1,19 @@
+{
+  "beta4_unchanged": true,
+  "build": true,
+  "frontend_failed": false,
+  "install": true,
+  "mypy_errors": false,
+  "packaged_gateway": true,
+  "paid_billing": "DISABLED",
+  "passed": true,
+  "provider_calls": 0,
+  "ruff_findings": false,
+  "secret_scan": true,
+  "stage9_live_smoke": "PROVIDER_BLOCKED",
+  "targeted_python": {
+    "failed": 0,
+    "passed": 14
+  },
+  "version": "0.1.0-beta.5"
+}

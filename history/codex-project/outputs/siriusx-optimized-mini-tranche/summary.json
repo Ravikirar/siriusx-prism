@@ -1,0 +1,61 @@
+{
+  "stage": "STOPPED",
+  "success": false,
+  "exact_gate": "PROVIDER_HTTP_ERROR",
+  "generation_calls_attempted": 1,
+  "generation_calls_completed": 0,
+  "pairs_completed": 0,
+  "optimized": 0,
+  "noop": 0,
+  "blocked": 0,
+  "provider_errors": 1,
+  "original_provider_input_tokens": 0,
+  "optimized_provider_input_tokens": 0,
+  "tokens_removed": 0,
+  "weighted_reduction_percent": null,
+  "verified_provider_input_gross_saving_usd": "0",
+  "verified_provider_input_gross_saving_percent": null,
+  "siriusx_execution_usd": "0",
+  "configured_latency_penalty_usd": "0",
+  "modelled_net_saving_usd": "0",
+  "modelled_net_saving_percent": null,
+  "optimization_p50_ms": null,
+  "optimization_p95_ms": null,
+  "optimization_max_ms": null,
+  "quality_pass": 0,
+  "quality_fail": 0,
+  "privacy_incidents": 0,
+  "tool_integrity_incidents": 0,
+  "secret_incidents": 0,
+  "provider_operations": 3,
+  "cache_economics": "UNVERIFIED",
+  "automatic_retries": 0,
+  "rc1_changed": false,
+  "publicly_deployed": false,
+  "global_optimization_enabled": false,
+  "tests_passed": 36,
+  "tests_failed": 0,
+  "preservation_checks_passed": 260,
+  "budget": {
+    "before": {
+      "beta_dispatches": 75,
+      "beta_reserved_usd": "0.13847825",
+      "lifetime_reserved_usd": "0.34762798",
+      "cap_usd": "1.00"
+    },
+    "after": {
+      "beta_dispatches": 78,
+      "beta_reserved_usd": "0.14287325",
+      "lifetime_reserved_usd": "0.35202298",
+      "cap_usd": "1.00"
+    }
+  },
+  "input_saving_verification": "UNVERIFIED_NO_OPTIMIZED_MATCHED_PAIR",
+  "failed_provider_statuses": [
+    {
+      "pair": "A",
+      "route": "DIRECT",
+      "http_status": 503
+    }
+  ]
+}

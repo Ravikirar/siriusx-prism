@@ -1,0 +1,22 @@
+{
+  "direct": {
+    "samples": 2,
+    "minimum": 16,
+    "maximum": 16,
+    "median": 16.0,
+    "absolute_spread": 0,
+    "percentage_spread_of_minimum": "0"
+  },
+  "siriusx": {
+    "samples": 2,
+    "minimum": 16,
+    "maximum": 16,
+    "median": 16.0,
+    "absolute_spread": 0,
+    "percentage_spread_of_minimum": "0"
+  },
+  "siriusx_samples_inside_direct_range": 2,
+  "siriusx_samples_outside_direct_range": 0,
+  "all_siriusx_values_inside_direct_range": true,
+  "limitation": "Observed sample ranges are not confidence intervals or a proven offset; usage is not normalized."
+}

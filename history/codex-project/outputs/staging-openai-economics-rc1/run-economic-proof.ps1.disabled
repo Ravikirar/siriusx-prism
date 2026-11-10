@@ -1,0 +1,13 @@
+$ErrorActionPreference = 'Stop'
+$taskRoot = $PSScriptRoot
+$taskWorkspace = Split-Path (Split-Path $taskRoot -Parent) -Parent
+$taskPython = Join-Path $taskWorkspace 'work\rc1-final-wheel\Scripts\python.exe'
+& $taskPython -B (Join-Path $taskRoot 'economic_proof.py') --prepare
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$taskLinuxRoot = '/mnt/' + $taskRoot.Substring(0,1).ToLowerInvariant() + $taskRoot.Substring(2).Replace('\','/')
+$taskLinuxWorkspace = '/mnt/' + $taskWorkspace.Substring(0,1).ToLowerInvariant() + $taskWorkspace.Substring(2).Replace('\','/')
+try {
+    if ((Invoke-RestMethod 'http://127.0.0.1:8185/health/ready' -TimeoutSec 2).status -ne 'ready') { throw 'GATEWAY_NOT_READY' }
+} catch { throw 'SECOND_PROVIDER_GATEWAY_NOT_READY' }
+& wsl.exe -u root -- docker run --rm -it --network host --read-only --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges --tmpfs '/tmp:rw,noexec,nosuid,size=32m,mode=1777' --memory 512m --cpus 1 --pids-limit 64 --log-driver none -v "${taskLinuxWorkspace}:/workspace:ro" -v "${taskLinuxRoot}:/workspace/outputs/staging-openai-economics-rc1:rw" -w /workspace sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe python -B outputs/staging-openai-economics-rc1/economic_proof.py
+exit $LASTEXITCODE

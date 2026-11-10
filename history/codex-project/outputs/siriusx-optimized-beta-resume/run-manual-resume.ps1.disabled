@@ -1,0 +1,12 @@
+$ErrorActionPreference = 'Stop'
+$taskWorkspace = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$taskPython = Join-Path $taskWorkspace 'work\windows-gate-20260926\.venv\Scripts\python.exe'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$taskPaths = @('work/beta2-crypto-deps', 'outputs/siriusx-optimized-beta-resume',
+  'outputs/siriusx-optimized-beta-preflight', 'outputs/siriusx-optimized-mini-tranche',
+  'outputs/siriusx-beta2-final-preflight', 'outputs/siriusx-beta2-gemini38-economics-correction',
+  'outputs/siriusx-beta2-gemini38-profile', 'outputs/siriusx-beta2-integrity-remediation',
+  'outputs/siriusx', 'outputs/siriusx-beta2', 'outputs/siriusx-beta')
+$env:PYTHONPATH = ($taskPaths | ForEach-Object { Join-Path $taskWorkspace $_ }) -join ';'
+& $taskPython -B (Join-Path $PSScriptRoot 'manual_resume.py') @args
+exit $LASTEXITCODE

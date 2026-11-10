@@ -1,0 +1,455 @@
+* Getting build dependencies for sdist...
+running egg_info
+creating siriusx_optimizer.egg-info
+writing siriusx_optimizer.egg-info\PKG-INFO
+writing dependency_links to siriusx_optimizer.egg-info\dependency_links.txt
+writing entry points to siriusx_optimizer.egg-info\entry_points.txt
+writing requirements to siriusx_optimizer.egg-info\requires.txt
+writing top-level names to siriusx_optimizer.egg-info\top_level.txt
+writing manifest file 'siriusx_optimizer.egg-info\SOURCES.txt'
+reading manifest file 'siriusx_optimizer.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no previously-included files matching '*' found under directory 'dashboard\tests'
+warning: no files found matching '*.sh' under directory 'scripts'
+warning: no previously-included files matching '*' found under directory 'scripts\verification'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '.env' found anywhere in distribution
+no previously-included directories found matching 'tests'
+no previously-included directories found matching 'dist'
+no previously-included directories found matching 'work'
+no previously-included directories found matching '.git'
+no previously-included directories found matching '.pytest_cache'
+no previously-included directories found matching '.ruff_cache'
+writing manifest file 'siriusx_optimizer.egg-info\SOURCES.txt'
+* Building sdist...
+running sdist
+running egg_info
+writing siriusx_optimizer.egg-info\PKG-INFO
+writing dependency_links to siriusx_optimizer.egg-info\dependency_links.txt
+writing entry points to siriusx_optimizer.egg-info\entry_points.txt
+writing requirements to siriusx_optimizer.egg-info\requires.txt
+writing top-level names to siriusx_optimizer.egg-info\top_level.txt
+reading manifest file 'siriusx_optimizer.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no previously-included files matching '*' found under directory 'dashboard\tests'
+warning: no files found matching '*.sh' under directory 'scripts'
+warning: no previously-included files matching '*' found under directory 'scripts\verification'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '.env' found anywhere in distribution
+no previously-included directories found matching 'tests'
+no previously-included directories found matching 'dist'
+no previously-included directories found matching 'work'
+no previously-included directories found matching '.git'
+no previously-included directories found matching '.pytest_cache'
+no previously-included directories found matching '.ruff_cache'
+writing manifest file 'siriusx_optimizer.egg-info\SOURCES.txt'
+running check
+creating siriusx_optimizer-0.1.0rc1
+creating siriusx_optimizer-0.1.0rc1\config
+creating siriusx_optimizer-0.1.0rc1\dashboard
+creating siriusx_optimizer-0.1.0rc1\requirements
+creating siriusx_optimizer-0.1.0rc1\scripts
+creating siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+creating siriusx_optimizer-0.1.0rc1\siriusx_optimizer.egg-info
+creating siriusx_optimizer-0.1.0rc1\siriusx_optimizer\context
+creating siriusx_optimizer-0.1.0rc1\siriusx_optimizer\gateway
+creating siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+creating siriusx_optimizer-0.1.0rc1\siriusx_optimizer\static\dashboard
+creating siriusx_optimizer-0.1.0rc1\siriusx_optimizer\strategies
+copying files to siriusx_optimizer-0.1.0rc1...
+copying .dockerignore -> siriusx_optimizer-0.1.0rc1
+copying .env.example -> siriusx_optimizer-0.1.0rc1
+copying Dockerfile -> siriusx_optimizer-0.1.0rc1
+copying MANIFEST.in -> siriusx_optimizer-0.1.0rc1
+copying PRIVACY.md -> siriusx_optimizer-0.1.0rc1
+copying README.md -> siriusx_optimizer-0.1.0rc1
+copying SECURITY.md -> siriusx_optimizer-0.1.0rc1
+copying docker-compose.telemetry.yml -> siriusx_optimizer-0.1.0rc1
+copying docker-compose.yml -> siriusx_optimizer-0.1.0rc1
+copying pyproject.toml -> siriusx_optimizer-0.1.0rc1
+copying config\example-registry.json -> siriusx_optimizer-0.1.0rc1\config
+copying dashboard\app.mjs -> siriusx_optimizer-0.1.0rc1\dashboard
+copying dashboard\build.mjs -> siriusx_optimizer-0.1.0rc1\dashboard
+copying dashboard\fixtures.mjs -> siriusx_optimizer-0.1.0rc1\dashboard
+copying dashboard\index.html -> siriusx_optimizer-0.1.0rc1\dashboard
+copying dashboard\metrics.mjs -> siriusx_optimizer-0.1.0rc1\dashboard
+copying dashboard\package-lock.json -> siriusx_optimizer-0.1.0rc1\dashboard
+copying dashboard\package.json -> siriusx_optimizer-0.1.0rc1\dashboard
+copying dashboard\styles.css -> siriusx_optimizer-0.1.0rc1\dashboard
+copying requirements\baseline.in -> siriusx_optimizer-0.1.0rc1\requirements
+copying requirements\build-linux.lock -> siriusx_optimizer-0.1.0rc1\requirements
+copying requirements\build-windows.lock -> siriusx_optimizer-0.1.0rc1\requirements
+copying requirements\build.in -> siriusx_optimizer-0.1.0rc1\requirements
+copying requirements\dev-linux.lock -> siriusx_optimizer-0.1.0rc1\requirements
+copying requirements\dev-windows.lock -> siriusx_optimizer-0.1.0rc1\requirements
+copying requirements\dev.in -> siriusx_optimizer-0.1.0rc1\requirements
+copying requirements\runtime-linux.lock -> siriusx_optimizer-0.1.0rc1\requirements
+copying requirements\runtime-windows.lock -> siriusx_optimizer-0.1.0rc1\requirements
+copying requirements\runtime.in -> siriusx_optimizer-0.1.0rc1\requirements
+copying scripts\build_container.py -> siriusx_optimizer-0.1.0rc1\scripts
+copying scripts\build_release.py -> siriusx_optimizer-0.1.0rc1\scripts
+copying scripts\healthcheck.py -> siriusx_optimizer-0.1.0rc1\scripts
+copying siriusx_optimizer\__init__.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\analyzer.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\build_info.json -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\cli.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\config.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\contracts.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\economics.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\enums.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\ephemeral_index.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\evaluation.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\fallback.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\numeric.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\operational_logging.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\planner.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\post_execution.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\pricing.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\provenance.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\provider_registry.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\release.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\runtime.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\runtime_config.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\strategy_estimator.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\structure.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\telemetry.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\telemetry_schema.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\tokenization.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\tool_integrity.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\version.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer
+copying siriusx_optimizer\context\__init__.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\context
+copying siriusx_optimizer\context\active_state.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\context
+copying siriusx_optimizer\context\classifier.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\context
+copying siriusx_optimizer\context\provenance_ledger.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\context
+copying siriusx_optimizer\context\query_rewriter.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\context
+copying siriusx_optimizer\gateway\__init__.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\app.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\async_transport.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\budgets.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\pipeline.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\providers.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\security.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\streaming.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\gateway
+copying siriusx_optimizer\plugins\__init__.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\adapters.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\codec.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\context.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\execution.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\legacy_codec.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\legacy_worker.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\models.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\process_guard.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\registration.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\supervisor.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\worker.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\plugins
+copying siriusx_optimizer\static\dashboard\app.mjs -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\fixtures.mjs -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\index.html -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\metadata.json -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\metrics.mjs -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\styles.css -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\version.json -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\strategies\__init__.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\base.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\cache_align.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\deduplicate.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\model_route.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\native_compaction.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\noop.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\prune.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\semantic_compression.py -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer\strategies
+copying siriusx_optimizer.egg-info\SOURCES.txt -> siriusx_optimizer-0.1.0rc1\siriusx_optimizer.egg-info
+Writing siriusx_optimizer-0.1.0rc1\setup.cfg
+Creating tar archive
+removing 'siriusx_optimizer-0.1.0rc1' (and everything under it)
+* Building wheel from sdist
+* Getting build dependencies for wheel...
+running egg_info
+writing siriusx_optimizer.egg-info\PKG-INFO
+writing dependency_links to siriusx_optimizer.egg-info\dependency_links.txt
+writing entry points to siriusx_optimizer.egg-info\entry_points.txt
+writing requirements to siriusx_optimizer.egg-info\requires.txt
+writing top-level names to siriusx_optimizer.egg-info\top_level.txt
+reading manifest file 'siriusx_optimizer.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no previously-included files matching '*' found under directory 'dashboard\tests'
+warning: no files found matching '*.sh' under directory 'scripts'
+warning: no previously-included files matching '*' found under directory 'scripts\verification'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '.env' found anywhere in distribution
+no previously-included directories found matching 'tests'
+no previously-included directories found matching 'dist'
+no previously-included directories found matching 'work'
+no previously-included directories found matching '.git'
+no previously-included directories found matching '.pytest_cache'
+no previously-included directories found matching '.ruff_cache'
+writing manifest file 'siriusx_optimizer.egg-info\SOURCES.txt'
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build\lib\siriusx_optimizer
+copying siriusx_optimizer\analyzer.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\cli.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\config.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\contracts.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\economics.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\enums.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\ephemeral_index.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\evaluation.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\fallback.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\numeric.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\operational_logging.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\planner.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\post_execution.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\pricing.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\provenance.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\provider_registry.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\release.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\runtime.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\runtime_config.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\strategy_estimator.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\structure.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\telemetry.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\telemetry_schema.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\tokenization.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\tool_integrity.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\version.py -> build\lib\siriusx_optimizer
+copying siriusx_optimizer\__init__.py -> build\lib\siriusx_optimizer
+creating build\lib\siriusx_optimizer\context
+copying siriusx_optimizer\context\active_state.py -> build\lib\siriusx_optimizer\context
+copying siriusx_optimizer\context\classifier.py -> build\lib\siriusx_optimizer\context
+copying siriusx_optimizer\context\provenance_ledger.py -> build\lib\siriusx_optimizer\context
+copying siriusx_optimizer\context\query_rewriter.py -> build\lib\siriusx_optimizer\context
+copying siriusx_optimizer\context\__init__.py -> build\lib\siriusx_optimizer\context
+creating build\lib\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\app.py -> build\lib\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\async_transport.py -> build\lib\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\budgets.py -> build\lib\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\pipeline.py -> build\lib\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\providers.py -> build\lib\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\security.py -> build\lib\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\streaming.py -> build\lib\siriusx_optimizer\gateway
+copying siriusx_optimizer\gateway\__init__.py -> build\lib\siriusx_optimizer\gateway
+creating build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\adapters.py -> build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\codec.py -> build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\context.py -> build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\execution.py -> build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\legacy_codec.py -> build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\legacy_worker.py -> build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\models.py -> build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\process_guard.py -> build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\registration.py -> build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\supervisor.py -> build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\worker.py -> build\lib\siriusx_optimizer\plugins
+copying siriusx_optimizer\plugins\__init__.py -> build\lib\siriusx_optimizer\plugins
+creating build\lib\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\base.py -> build\lib\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\cache_align.py -> build\lib\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\deduplicate.py -> build\lib\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\model_route.py -> build\lib\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\native_compaction.py -> build\lib\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\noop.py -> build\lib\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\prune.py -> build\lib\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\semantic_compression.py -> build\lib\siriusx_optimizer\strategies
+copying siriusx_optimizer\strategies\__init__.py -> build\lib\siriusx_optimizer\strategies
+running egg_info
+writing siriusx_optimizer.egg-info\PKG-INFO
+writing dependency_links to siriusx_optimizer.egg-info\dependency_links.txt
+writing entry points to siriusx_optimizer.egg-info\entry_points.txt
+writing requirements to siriusx_optimizer.egg-info\requires.txt
+writing top-level names to siriusx_optimizer.egg-info\top_level.txt
+reading manifest file 'siriusx_optimizer.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no previously-included files matching '*' found under directory 'dashboard\tests'
+warning: no files found matching '*.sh' under directory 'scripts'
+warning: no previously-included files matching '*' found under directory 'scripts\verification'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '.env' found anywhere in distribution
+no previously-included directories found matching 'tests'
+no previously-included directories found matching 'dist'
+no previously-included directories found matching 'work'
+no previously-included directories found matching '.git'
+no previously-included directories found matching '.pytest_cache'
+no previously-included directories found matching '.ruff_cache'
+writing manifest file 'siriusx_optimizer.egg-info\SOURCES.txt'
+copying siriusx_optimizer\build_info.json -> build\lib\siriusx_optimizer
+creating build\lib\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\app.mjs -> build\lib\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\fixtures.mjs -> build\lib\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\index.html -> build\lib\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\metadata.json -> build\lib\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\metrics.mjs -> build\lib\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\styles.css -> build\lib\siriusx_optimizer\static\dashboard
+copying siriusx_optimizer\static\dashboard\version.json -> build\lib\siriusx_optimizer\static\dashboard
+warning: build_py: byte-compiling is disabled, skipping.
+
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\siriusx_optimizer
+copying build\lib\siriusx_optimizer\analyzer.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\build_info.json -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\cli.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\config.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+creating build\bdist.win-amd64\wheel\siriusx_optimizer\context
+copying build\lib\siriusx_optimizer\context\active_state.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\context
+copying build\lib\siriusx_optimizer\context\classifier.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\context
+copying build\lib\siriusx_optimizer\context\provenance_ledger.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\context
+copying build\lib\siriusx_optimizer\context\query_rewriter.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\context
+copying build\lib\siriusx_optimizer\context\__init__.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\context
+copying build\lib\siriusx_optimizer\contracts.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\economics.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\enums.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\ephemeral_index.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\evaluation.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\fallback.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+creating build\bdist.win-amd64\wheel\siriusx_optimizer\gateway
+copying build\lib\siriusx_optimizer\gateway\app.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\gateway
+copying build\lib\siriusx_optimizer\gateway\async_transport.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\gateway
+copying build\lib\siriusx_optimizer\gateway\budgets.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\gateway
+copying build\lib\siriusx_optimizer\gateway\pipeline.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\gateway
+copying build\lib\siriusx_optimizer\gateway\providers.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\gateway
+copying build\lib\siriusx_optimizer\gateway\security.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\gateway
+copying build\lib\siriusx_optimizer\gateway\streaming.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\gateway
+copying build\lib\siriusx_optimizer\gateway\__init__.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\gateway
+copying build\lib\siriusx_optimizer\numeric.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\operational_logging.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\planner.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+creating build\bdist.win-amd64\wheel\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\adapters.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\codec.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\context.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\execution.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\legacy_codec.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\legacy_worker.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\models.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\process_guard.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\registration.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\supervisor.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\worker.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\plugins\__init__.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\plugins
+copying build\lib\siriusx_optimizer\post_execution.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\pricing.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\provenance.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\provider_registry.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\release.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\runtime.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\runtime_config.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+creating build\bdist.win-amd64\wheel\siriusx_optimizer\static
+creating build\bdist.win-amd64\wheel\siriusx_optimizer\static\dashboard
+copying build\lib\siriusx_optimizer\static\dashboard\app.mjs -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\static\dashboard
+copying build\lib\siriusx_optimizer\static\dashboard\fixtures.mjs -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\static\dashboard
+copying build\lib\siriusx_optimizer\static\dashboard\index.html -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\static\dashboard
+copying build\lib\siriusx_optimizer\static\dashboard\metadata.json -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\static\dashboard
+copying build\lib\siriusx_optimizer\static\dashboard\metrics.mjs -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\static\dashboard
+copying build\lib\siriusx_optimizer\static\dashboard\styles.css -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\static\dashboard
+copying build\lib\siriusx_optimizer\static\dashboard\version.json -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\static\dashboard
+creating build\bdist.win-amd64\wheel\siriusx_optimizer\strategies
+copying build\lib\siriusx_optimizer\strategies\base.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\strategies
+copying build\lib\siriusx_optimizer\strategies\cache_align.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\strategies
+copying build\lib\siriusx_optimizer\strategies\deduplicate.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\strategies
+copying build\lib\siriusx_optimizer\strategies\model_route.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\strategies
+copying build\lib\siriusx_optimizer\strategies\native_compaction.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\strategies
+copying build\lib\siriusx_optimizer\strategies\noop.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\strategies
+copying build\lib\siriusx_optimizer\strategies\prune.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\strategies
+copying build\lib\siriusx_optimizer\strategies\semantic_compression.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\strategies
+copying build\lib\siriusx_optimizer\strategies\__init__.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer\strategies
+copying build\lib\siriusx_optimizer\strategy_estimator.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\structure.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\telemetry.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\telemetry_schema.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\tokenization.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\tool_integrity.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\version.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+copying build\lib\siriusx_optimizer\__init__.py -> build\bdist.win-amd64\wheel\.\siriusx_optimizer
+warning: install_lib: byte-compiling is disabled, skipping.
+
+running install_egg_info
+Copying siriusx_optimizer.egg-info to build\bdist.win-amd64\wheel\.\siriusx_optimizer-0.1.0rc1-py3.12.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\siriusx_optimizer-0.1.0rc1.dist-info\WHEEL
+creating 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\work\\rc1-release-repro-dist\\.tmp-zjxg4mng\\siriusx_optimizer-0.1.0rc1-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'siriusx_optimizer/__init__.py'
+adding 'siriusx_optimizer/analyzer.py'
+adding 'siriusx_optimizer/build_info.json'
+adding 'siriusx_optimizer/cli.py'
+adding 'siriusx_optimizer/config.py'
+adding 'siriusx_optimizer/contracts.py'
+adding 'siriusx_optimizer/economics.py'
+adding 'siriusx_optimizer/enums.py'
+adding 'siriusx_optimizer/ephemeral_index.py'
+adding 'siriusx_optimizer/evaluation.py'
+adding 'siriusx_optimizer/fallback.py'
+adding 'siriusx_optimizer/numeric.py'
+adding 'siriusx_optimizer/operational_logging.py'
+adding 'siriusx_optimizer/planner.py'
+adding 'siriusx_optimizer/post_execution.py'
+adding 'siriusx_optimizer/pricing.py'
+adding 'siriusx_optimizer/provenance.py'
+adding 'siriusx_optimizer/provider_registry.py'
+adding 'siriusx_optimizer/release.py'
+adding 'siriusx_optimizer/runtime.py'
+adding 'siriusx_optimizer/runtime_config.py'
+adding 'siriusx_optimizer/strategy_estimator.py'
+adding 'siriusx_optimizer/structure.py'
+adding 'siriusx_optimizer/telemetry.py'
+adding 'siriusx_optimizer/telemetry_schema.py'
+adding 'siriusx_optimizer/tokenization.py'
+adding 'siriusx_optimizer/tool_integrity.py'
+adding 'siriusx_optimizer/version.py'
+adding 'siriusx_optimizer/context/__init__.py'
+adding 'siriusx_optimizer/context/active_state.py'
+adding 'siriusx_optimizer/context/classifier.py'
+adding 'siriusx_optimizer/context/provenance_ledger.py'
+adding 'siriusx_optimizer/context/query_rewriter.py'
+adding 'siriusx_optimizer/gateway/__init__.py'
+adding 'siriusx_optimizer/gateway/app.py'
+adding 'siriusx_optimizer/gateway/async_transport.py'
+adding 'siriusx_optimizer/gateway/budgets.py'
+adding 'siriusx_optimizer/gateway/pipeline.py'
+adding 'siriusx_optimizer/gateway/providers.py'
+adding 'siriusx_optimizer/gateway/security.py'
+adding 'siriusx_optimizer/gateway/streaming.py'
+adding 'siriusx_optimizer/plugins/__init__.py'
+adding 'siriusx_optimizer/plugins/adapters.py'
+adding 'siriusx_optimizer/plugins/codec.py'
+adding 'siriusx_optimizer/plugins/context.py'
+adding 'siriusx_optimizer/plugins/execution.py'
+adding 'siriusx_optimizer/plugins/legacy_codec.py'
+adding 'siriusx_optimizer/plugins/legacy_worker.py'
+adding 'siriusx_optimizer/plugins/models.py'
+adding 'siriusx_optimizer/plugins/process_guard.py'
+adding 'siriusx_optimizer/plugins/registration.py'
+adding 'siriusx_optimizer/plugins/supervisor.py'
+adding 'siriusx_optimizer/plugins/worker.py'
+adding 'siriusx_optimizer/static/dashboard/app.mjs'
+adding 'siriusx_optimizer/static/dashboard/fixtures.mjs'
+adding 'siriusx_optimizer/static/dashboard/index.html'
+adding 'siriusx_optimizer/static/dashboard/metadata.json'
+adding 'siriusx_optimizer/static/dashboard/metrics.mjs'
+adding 'siriusx_optimizer/static/dashboard/styles.css'
+adding 'siriusx_optimizer/static/dashboard/version.json'
+adding 'siriusx_optimizer/strategies/__init__.py'
+adding 'siriusx_optimizer/strategies/base.py'
+adding 'siriusx_optimizer/strategies/cache_align.py'
+adding 'siriusx_optimizer/strategies/deduplicate.py'
+adding 'siriusx_optimizer/strategies/model_route.py'
+adding 'siriusx_optimizer/strategies/native_compaction.py'
+adding 'siriusx_optimizer/strategies/noop.py'
+adding 'siriusx_optimizer/strategies/prune.py'
+adding 'siriusx_optimizer/strategies/semantic_compression.py'
+adding 'siriusx_optimizer-0.1.0rc1.dist-info/METADATA'
+adding 'siriusx_optimizer-0.1.0rc1.dist-info/WHEEL'
+adding 'siriusx_optimizer-0.1.0rc1.dist-info/entry_points.txt'
+adding 'siriusx_optimizer-0.1.0rc1.dist-info/top_level.txt'
+adding 'siriusx_optimizer-0.1.0rc1.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built siriusx_optimizer-0.1.0rc1.tar.gz and siriusx_optimizer-0.1.0rc1-py3-none-any.whl
+{"artifacts": {"siriusx-dashboard-0.1.0-rc.1.tar.gz": {"sha256": "0c98aadcef1e3c48004bb8d55a67f75462c4ed60967339ccd31c33f5db0fa430", "size_bytes": 14651}, "siriusx_optimizer-0.1.0rc1-py3-none-any.whl": {"sha256": "d79474fe2df42a1da92e462617cbd6e3583fc202343ad287610ca8572027d7df", "size_bytes": 159514}, "siriusx_optimizer-0.1.0rc1.tar.gz": {"sha256": "235825dfbe1225bc04a96b955441a3ec1519569508631da2f6b7b8fc502f3b68", "size_bytes": 204738}}, "build_id": "0.1.0-rc.1+360351831c15.1790427886.dirty"}

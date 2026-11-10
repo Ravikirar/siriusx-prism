@@ -1,0 +1,52 @@
+// Optional real-browser checks. Point PLAYWRIGHT_MODULE at an installed Playwright entry point.
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { createServer } from '../serve.mjs';
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const server = createServer(); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+let browser;
+try {
+  browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
+  const errors = []; const network = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => network.push(request.url()));
+  await page.goto(`http://127.0.0.1:${server.address().port}`);
+  await page.locator('#request-rows tr').first().waitFor();
+  assert.equal(await page.locator('#request-rows tr').count(), 16);
+  assert.match(await page.locator('#metrics').innerText(), /\$1\.5580/);
+  assert.match(await page.locator('#metrics').innerText(), /337,000/);
+  assert.match(await page.locator('.privacy-banner').innerText(), /No prompts, responses, keys, or embeddings/);
+  await page.locator('.request-link').first().click();
+  assert.equal(await page.locator('#request-detail').evaluate(dialog => dialog.open), true);
+  assert.match(await page.locator('#detail-body').innerText(), /Reason code/);
+  assert.match(await page.locator('#detail-body').innerText(), /not added again/);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#request-detail').evaluate(dialog => dialog.open), false);
+  await page.selectOption('#strategy-filter', 'SEMANTIC_COMPRESSION');
+  await page.selectOption('#outcome-filter', 'OPTIMIZED');
+  assert.equal(await page.locator('#request-rows tr').count(), 2);
+  assert.match(await page.locator('#health-metrics').innerText(), /\$0\.0750/);
+  await page.selectOption('#strategy-filter', 'NO_OP');
+  assert.equal(await page.locator('#empty').isVisible(), true);
+  assert.match(await page.locator('#metrics').innerText(), /N\/A/);
+  await page.locator('#reset').click();
+  const downloadPromise = page.waitForEvent('download'); await page.locator('#export').click();
+  const download = await downloadPromise; assert.equal(download.suggestedFilename(), 'siriusx-mock-metadata.json');
+  const stream = await download.createReadStream(); let serialized = ''; for await (const chunk of stream) serialized += chunk;
+  assert.equal(JSON.parse(serialized).records.length, 16); assert.doesNotMatch(serialized, /"prompt"|"messages"|"api_key"|"embedding"|"content"/);
+  const storage = await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length, cookies: document.cookie }));
+  assert.deepEqual(storage, { local: 0, session: 0, cookies: '' });
+  assert.equal(await page.locator('textarea,input[type="password"],iframe').count(), 0);
+  assert.ok(network.every(url => url.startsWith(`http://127.0.0.1:${server.address().port}/`)));
+  if (process.env.DASHBOARD_SCREENSHOT) await page.screenshot({ path: process.env.DASHBOARD_SCREENSHOT, fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  if (process.env.DASHBOARD_MOBILE_SCREENSHOT) await page.screenshot({ path: process.env.DASHBOARD_MOBILE_SCREENSHOT, fullPage: true });
+  assert.deepEqual(errors, []);
+  process.stdout.write('Browser checks passed: render, filters, empty state, details, export, privacy, mobile layout.\n');
+} finally {
+  if (browser) await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}

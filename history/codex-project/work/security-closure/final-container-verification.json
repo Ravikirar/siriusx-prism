@@ -1,0 +1,200 @@
+{
+  "cycles": [
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 774.25,
+      "host_processes_reaped": 7,
+      "cycle": 1,
+      "ready_ms": 5044.25
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 1220.62,
+      "host_processes_reaped": 7,
+      "cycle": 2,
+      "ready_ms": 4462.36
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 868.72,
+      "host_processes_reaped": 7,
+      "cycle": 3,
+      "ready_ms": 5116.1
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 1012.85,
+      "host_processes_reaped": 7,
+      "cycle": 4,
+      "ready_ms": 4667.12
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 827.17,
+      "host_processes_reaped": 7,
+      "cycle": 5,
+      "ready_ms": 4195.27
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 1035.15,
+      "host_processes_reaped": 7,
+      "cycle": 6,
+      "ready_ms": 4310.08
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 956.91,
+      "host_processes_reaped": 7,
+      "cycle": 7,
+      "ready_ms": 5107.67
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 950.09,
+      "host_processes_reaped": 8,
+      "cycle": 8,
+      "ready_ms": 4525.37
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 828.09,
+      "host_processes_reaped": 7,
+      "cycle": 9,
+      "ready_ms": 4913.39
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 840.76,
+      "host_processes_reaped": 7,
+      "cycle": 10,
+      "ready_ms": 4646.01
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 935.65,
+      "host_processes_reaped": 8,
+      "cycle": 11,
+      "ready_ms": 4559.87
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 918.85,
+      "host_processes_reaped": 7,
+      "cycle": 12,
+      "ready_ms": 4321.51
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 765.49,
+      "host_processes_reaped": 7,
+      "cycle": 13,
+      "ready_ms": 4649.86
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 923.04,
+      "host_processes_reaped": 7,
+      "cycle": 14,
+      "ready_ms": 4915.61
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 912.21,
+      "host_processes_reaped": 7,
+      "cycle": 15,
+      "ready_ms": 4442.11
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 1042.02,
+      "host_processes_reaped": 7,
+      "cycle": 16,
+      "ready_ms": 5262.91
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 738.15,
+      "host_processes_reaped": 7,
+      "cycle": 17,
+      "ready_ms": 4759.91
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 1131.49,
+      "host_processes_reaped": 7,
+      "cycle": 18,
+      "ready_ms": 4598.78
+    },
+    {
+      "signal": "SIGTERM",
+      "shutdown_ms": 790.84,
+      "host_processes_reaped": 7,
+      "cycle": 19,
+      "ready_ms": 5852.79
+    },
+    {
+      "signal": "SIGINT",
+      "shutdown_ms": 1088.98,
+      "host_processes_reaped": 7,
+      "cycle": 20,
+      "ready_ms": 4605.08
+    }
+  ],
+  "signals": {
+    "SIGTERM": {
+      "signal": "SIGTERM",
+      "shutdown_ms": 3395.79,
+      "host_processes_reaped": 5
+    },
+    "SIGINT": {
+      "signal": "SIGINT",
+      "shutdown_ms": 3346.23,
+      "host_processes_reaped": 5
+    }
+  },
+  "resources": {
+    "constrained": {
+      "cpus": 0.5,
+      "memory_mib": 256,
+      "status": "passed"
+    },
+    "insufficient_memory": {
+      "memory_mib": 64,
+      "oom_killed": true,
+      "exit_code": 0,
+      "privacy_stop_responses": 1,
+      "oom_kill_events": 1,
+      "pressure_started": true
+    }
+  },
+  "artifact_runs": [
+    {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "runtime": "3.12.14",
+      "memory": "512m",
+      "cpus": "1"
+    },
+    {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "runtime": "3.12.14",
+      "memory": "256m",
+      "cpus": "0.5"
+    }
+  ],
+  "image_tag": "siriusx-optimizer:rc1-security-minimal",
+  "image_digest": "sha256:08ec96dae5e18e03722d23f4df570f79f4055f3d3f701bafb38802700fb2a0fe",
+  "production_ready_ms": 4157.32,
+  "production_shutdown": {
+    "signal": "SIGTERM",
+    "shutdown_ms": 802.38,
+    "host_processes_reaped": 8
+  },
+  "tests": 8,
+  "passed": 8,
+  "failed": 0
+}

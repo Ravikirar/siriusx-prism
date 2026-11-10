@@ -1,0 +1,1466 @@
+{
+  "CVE-2023-45853": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+    "retrieved_at": "2026-09-26T15:11:00.022309+00:00",
+    "page_sha256": "a097c052654594d2ea930b53ee1928aac6dab6f9242a7fee79c2883095276a13",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "minizip (PTS)",
+          "bookworm",
+          "1.1-8+deb12u1",
+          "fixed"
+        ],
+        [
+          "zlib (PTS)",
+          "bookworm",
+          "1:1.2.13.dfsg-1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "1:1.3.dfsg+really1.3.1-1",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "1:1.3.dfsg+really1.3.2-3",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "minizip",
+          "source",
+          "buster",
+          "1.1-8+deb10u1",
+          "",
+          "DLA-3670-1",
+          ""
+        ],
+        [
+          "minizip",
+          "source",
+          "bullseye",
+          "1.1-8+deb11u1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "minizip",
+          "source",
+          "bookworm",
+          "1.1-8+deb12u1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "minizip",
+          "source",
+          "(unstable)",
+          "(unfixed)",
+          "",
+          "",
+          "1056718"
+        ],
+        [
+          "zlib",
+          "source",
+          "(unstable)",
+          "1:1.3.dfsg-2",
+          "",
+          "",
+          "1054290"
+        ]
+      ]
+    ]
+  },
+  "CVE-2025-69720": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2025-69720",
+    "retrieved_at": "2026-09-26T15:10:59.964944+00:00",
+    "page_sha256": "3542be519daaef8f60a0fd662f4a6129a238f59ef9b86155869d49cfd2b3af78",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "ncurses (PTS)",
+          "bookworm",
+          "6.4-4",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "6.5+20250216-2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "forky, sid",
+          "6.6+20260608-2",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "ncurses",
+          "source",
+          "(unstable)",
+          "6.6+20251231-1",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ]
+  },
+  "CVE-2025-7458": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2025-7458",
+    "retrieved_at": "2026-09-26T15:11:00.031003+00:00",
+    "page_sha256": "3bd4370ccbf3ac473945013bfd2c1258653f86d379ee2f2c6e2c391c36776383",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "sqlite3 (PTS)",
+          "bookworm",
+          "3.40.1-2+deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "3.46.1-7+deb13u2",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "3.53.4-2",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "sqlite3",
+          "source",
+          "bullseye",
+          "(not affected)",
+          "",
+          "",
+          ""
+        ],
+        [
+          "sqlite3",
+          "source",
+          "(unstable)",
+          "3.42.0-1",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-11822": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-11822",
+    "retrieved_at": "2026-09-26T15:11:00.112397+00:00",
+    "page_sha256": "edcd6ac74c1e02da328854acd4b978e2573d8f42efdd388eb87e13f01fc8273a",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "sqlite3 (PTS)",
+          "bookworm",
+          "3.40.1-2+deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "3.46.1-7+deb13u2",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "3.53.4-2",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "sqlite3",
+          "source",
+          "trixie",
+          "3.46.1-7+deb13u2",
+          "",
+          "",
+          ""
+        ],
+        [
+          "sqlite3",
+          "source",
+          "(unstable)",
+          "3.53.2-1",
+          "",
+          "",
+          "1139960"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-11824": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-11824",
+    "retrieved_at": "2026-09-26T15:11:00.057294+00:00",
+    "page_sha256": "1406679140a1916d3a17df6389f4c068a6939bcd5cbee4b459ff89c72a07b4ab",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "sqlite3 (PTS)",
+          "bookworm",
+          "3.40.1-2+deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "3.46.1-7+deb13u2",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "3.53.4-2",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "sqlite3",
+          "source",
+          "trixie",
+          "3.46.1-7+deb13u2",
+          "",
+          "",
+          ""
+        ],
+        [
+          "sqlite3",
+          "source",
+          "(unstable)",
+          "3.53.2-1",
+          "",
+          "",
+          "1139960"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-13221": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-13221",
+    "retrieved_at": "2026-09-26T15:11:00.028856+00:00",
+    "page_sha256": "8780b5dd3189ed5a228e1ee2fd25bbdc9e7791471f5ae2ca71aebd7694054d89",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "perl (PTS)",
+          "bookworm",
+          "5.36.0-7+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "5.36.0-7+deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "5.42.3-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "perl",
+          "source",
+          "experimental",
+          "5.44.0-1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "(unstable)",
+          "5.42.3-1",
+          "",
+          "",
+          "1142037"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-16742": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-16742",
+    "retrieved_at": "2026-09-26T15:11:00.582157+00:00",
+    "page_sha256": "41ac2730b79dfe6d5c36a5f95f7f46a37a4da74cc1548229c19da3d3c23972d9",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "systemd (PTS)",
+          "bookworm",
+          "252.39-1~deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "252.38-1~deb12u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "257.13-1~deb13u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "forky",
+          "261.2-1",
+          "fixed"
+        ],
+        [
+          "",
+          "sid",
+          "262-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "systemd",
+          "source",
+          "(unstable)",
+          "261.2-1",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-41992": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-41992",
+    "retrieved_at": "2026-09-26T15:11:01.476865+00:00",
+    "page_sha256": "23c64845212bf6eafcc398c596b4cbeed977de4ce5acfbb0afa6bbae07016132",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "gzip (PTS)",
+          "bookworm",
+          "1.12-1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "1.13-1+deb13u1",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "1.14-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "gzip",
+          "source",
+          "trixie",
+          "1.13-1+deb13u1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "gzip",
+          "source",
+          "(unstable)",
+          "1.14-1",
+          "",
+          "",
+          "1141443"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-42496": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-42496",
+    "retrieved_at": "2026-09-26T15:11:01.438924+00:00",
+    "page_sha256": "5d3e1e026c88098168434628eb1579f7843805acaa69637588d40dcb2acab0da",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "perl (PTS)",
+          "bookworm",
+          "5.36.0-7+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "5.36.0-7+deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "5.42.3-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "perl",
+          "source",
+          "experimental",
+          "5.44.0-1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "(unstable)",
+          "5.42.3-1",
+          "",
+          "",
+          "1138860"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-42497": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-42497",
+    "retrieved_at": "2026-09-26T15:11:01.432812+00:00",
+    "page_sha256": "fd9d314890735a0e70ac63c672c5512553e0e481d58b7ab17fd5fc11b1847e5c",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "perl (PTS)",
+          "bookworm",
+          "5.36.0-7+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "5.36.0-7+deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "5.42.3-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "perl",
+          "source",
+          "experimental",
+          "5.44.0-1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "(unstable)",
+          "5.42.3-1",
+          "",
+          "",
+          "1138859"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-48962": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-48962",
+    "retrieved_at": "2026-09-26T15:11:01.620652+00:00",
+    "page_sha256": "9ece1ac5a7841598c3b05009b5e40ba982920164c67e5a19fe7f4dc1cdf9dfb2",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "libio-compress-perl (PTS)",
+          "bookworm",
+          "2.204-1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "2.213-1+deb13u1",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "2.223-1",
+          "fixed"
+        ],
+        [
+          "perl (PTS)",
+          "bookworm",
+          "5.36.0-7+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "5.36.0-7+deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "5.42.3-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "libio-compress-perl",
+          "source",
+          "trixie",
+          "2.213-1+deb13u1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "libio-compress-perl",
+          "source",
+          "(unstable)",
+          "2.220-1",
+          "",
+          "",
+          "1138055"
+        ],
+        [
+          "perl",
+          "source",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "(unstable)",
+          "5.40.1-8",
+          "",
+          "",
+          "1138854"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-53613": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-53613",
+    "retrieved_at": "2026-09-26T15:11:01.482995+00:00",
+    "page_sha256": "ec773f755c1ed61e4d047dee875840bb55c405ed9d9e93055789d2f9ca771f71",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "util-linux (PTS)",
+          "bookworm",
+          "2.38.1-5+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "2.38.1-5+deb12u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie, trixie (security)",
+          "2.41.5-0+deb13u1",
+          "fixed"
+        ],
+        [
+          "",
+          "forky",
+          "2.42.3-1",
+          "fixed"
+        ],
+        [
+          "",
+          "sid",
+          "2.42.4-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "util-linux",
+          "source",
+          "trixie",
+          "2.41.5-0+deb13u1",
+          "",
+          "DSA-6442-1",
+          ""
+        ],
+        [
+          "util-linux",
+          "source",
+          "(unstable)",
+          "2.42.2-1",
+          "",
+          "",
+          "1140195"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-54369": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-54369",
+    "retrieved_at": "2026-09-26T15:11:01.168899+00:00",
+    "page_sha256": "4677cdb2b848eca7bc76f57dd54e5d01e309f438bba58d892550db432fbde5ca",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "acl (PTS)",
+          "bookworm",
+          "2.3.1-3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "2.3.2-2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "forky, sid",
+          "2.4.0-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "acl",
+          "source",
+          "(unstable)",
+          "2.4.0-1",
+          "",
+          "",
+          "1141110"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-57432": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-57432",
+    "retrieved_at": "2026-09-26T15:11:02.266136+00:00",
+    "page_sha256": "8c9527cadcb7d4e9f0c2f2a5a1320acb9e334be1deaa5b8281d269d480b20127",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "perl (PTS)",
+          "bookworm",
+          "5.36.0-7+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "5.36.0-7+deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "5.42.3-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "perl",
+          "source",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "(unstable)",
+          "5.40.1-8",
+          "",
+          "",
+          "1138905, 1142036"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-57433": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-57433",
+    "retrieved_at": "2026-09-26T15:11:01.953940+00:00",
+    "page_sha256": "1a8ca4de30c9aac7e2a2e5fa8a9132a0c38ced2041456a9d9cae7c6f6a72d134",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "perl (PTS)",
+          "bookworm",
+          "5.36.0-7+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "5.36.0-7+deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "5.42.3-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "libstorable-perl",
+          "source",
+          "(unstable)",
+          "(unfixed)",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "(unstable)",
+          "5.40.1-8",
+          "",
+          "",
+          "1138906, 1142035"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-76642": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-76642",
+    "retrieved_at": "2026-09-26T15:11:01.968377+00:00",
+    "page_sha256": "4e0dc0f8852999e67d6c89dab95cfb35f24da2a0094fc540662ecb8df0f358df",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "util-linux (PTS)",
+          "bookworm",
+          "2.38.1-5+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "2.38.1-5+deb12u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie, trixie (security)",
+          "2.41.5-0+deb13u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "forky",
+          "2.42.3-1",
+          "fixed"
+        ],
+        [
+          "",
+          "sid",
+          "2.42.4-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "util-linux",
+          "source",
+          "(unstable)",
+          "2.42.3-1",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-78408": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-78408",
+    "retrieved_at": "2026-09-26T15:11:01.979262+00:00",
+    "page_sha256": "47763db7412100c4e0d7bd24c75a3a15c848089a97c0ad3836ba047cc20a430e",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "util-linux (PTS)",
+          "bookworm",
+          "2.38.1-5+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "2.38.1-5+deb12u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie, trixie (security)",
+          "2.41.5-0+deb13u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "forky",
+          "2.42.3-1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "sid",
+          "2.42.4-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "util-linux",
+          "source",
+          "(unstable)",
+          "2.42.4-1",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-78409": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-78409",
+    "retrieved_at": "2026-09-26T15:11:01.982958+00:00",
+    "page_sha256": "db4da5b507258f4fb2808fb596c6b9f7ef24f732934be469edb40b5e1205d706",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "util-linux (PTS)",
+          "bookworm",
+          "2.38.1-5+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "2.38.1-5+deb12u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie, trixie (security)",
+          "2.41.5-0+deb13u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "forky",
+          "2.42.3-1",
+          "fixed"
+        ],
+        [
+          "",
+          "sid",
+          "2.42.4-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "util-linux",
+          "source",
+          "(unstable)",
+          "2.42.3-1",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-78410": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-78410",
+    "retrieved_at": "2026-09-26T15:11:02.702949+00:00",
+    "page_sha256": "22782bed6b1f136dc8c5767bcfbcb3dd6fbd392ec46726498d7a82f07b6f17b5",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "util-linux (PTS)",
+          "bookworm",
+          "2.38.1-5+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "2.38.1-5+deb12u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie, trixie (security)",
+          "2.41.5-0+deb13u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "forky",
+          "2.42.3-1",
+          "fixed"
+        ],
+        [
+          "",
+          "sid",
+          "2.42.4-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "util-linux",
+          "source",
+          "(unstable)",
+          "2.42.3-1",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-8376": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-8376",
+    "retrieved_at": "2026-09-26T15:11:02.487607+00:00",
+    "page_sha256": "2f463007b0d0b0522958fe977a8f00b05cac33fefa6d8c32d2b56cb3e4ee867a",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "perl (PTS)",
+          "bookworm",
+          "5.36.0-7+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "5.36.0-7+deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "fixed"
+        ],
+        [
+          "",
+          "forky, sid",
+          "5.42.3-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "perl",
+          "source",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "(unstable)",
+          "5.40.1-8",
+          "",
+          "",
+          "1137345"
+        ]
+      ]
+    ]
+  },
+  "CVE-2026-9538": {
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-9538",
+    "retrieved_at": "2026-09-26T15:11:03.030353+00:00",
+    "page_sha256": "3af61be9cd073433d2c4d6e6b1b074769f18d3529a9f5531e5e5c72eeaddf48a",
+    "package_status_tables": [
+      [
+        [
+          "Source Package",
+          "Release",
+          "Version",
+          "Status"
+        ],
+        [
+          "perl (PTS)",
+          "bookworm",
+          "5.36.0-7+deb12u3",
+          "vulnerable"
+        ],
+        [
+          "",
+          "bookworm (security)",
+          "5.36.0-7+deb12u2",
+          "vulnerable"
+        ],
+        [
+          "",
+          "trixie",
+          "5.40.1-6+deb13u1",
+          "vulnerable"
+        ],
+        [
+          "",
+          "forky, sid",
+          "5.42.3-1",
+          "fixed"
+        ]
+      ],
+      [
+        [
+          "Package",
+          "Type",
+          "Release",
+          "Fixed Version",
+          "Urgency",
+          "Origin",
+          "Debian Bugs"
+        ],
+        [
+          "perl",
+          "source",
+          "experimental",
+          "5.44.0-1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "perl",
+          "source",
+          "(unstable)",
+          "5.42.3-1",
+          "",
+          "",
+          "1138861"
+        ]
+      ]
+    ]
+  }
+}

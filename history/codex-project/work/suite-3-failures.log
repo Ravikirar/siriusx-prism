@@ -1,0 +1,45 @@
+tests/test_fallback.py::test_unknown_warn_or_low_confidence_withholds_optimization[UNKNOWN-None-INCONCLUSIVE]
+tests\test_fallback.py:71: in test_unknown_warn_or_low_confidence_withholds_optimization
+    assert outcome.reason_code is ReasonCode.QUALITY_BELOW_FLOOR
+E   AssertionError: assert <ReasonCode.EVALUATOR_FAILED: 'EVALUATOR_FAILED'> is <ReasonCode.QUALITY_BELOW_FLOOR: 'QUALITY_BELOW_FLOOR'>
+E    +  where <ReasonCode.EVALUATOR_FAILED: 'EVALUATOR_FAILED'> = EvaluationGateResult(use_optimized=False, fallback_action=<FallbackAction.RAW_FORWARD: 'RAW_FORWARD'>, reason_code=<Re...=None, minimum_quality_confidence=0.99, decision_version='1.0', target_provider='TEST', cost_estimates_available=True)).reason_code
+E    +  and   <ReasonCode.QUALITY_BELOW_FLOOR: 'QUALITY_BELOW_FLOOR'> = ReasonCode.QUALITY_BELOW_FLOOR
+
+tests/test_fallback.py::test_unknown_warn_or_low_confidence_withholds_optimization[WARN-0.99-INCONCLUSIVE]
+tests\test_fallback.py:71: in test_unknown_warn_or_low_confidence_withholds_optimization
+    assert outcome.reason_code is ReasonCode.QUALITY_BELOW_FLOOR
+E   AssertionError: assert <ReasonCode.EVALUATOR_FAILED: 'EVALUATOR_FAILED'> is <ReasonCode.QUALITY_BELOW_FLOOR: 'QUALITY_BELOW_FLOOR'>
+E    +  where <ReasonCode.EVALUATOR_FAILED: 'EVALUATOR_FAILED'> = EvaluationGateResult(use_optimized=False, fallback_action=<FallbackAction.RAW_FORWARD: 'RAW_FORWARD'>, reason_code=<Re...=None, minimum_quality_confidence=0.99, decision_version='1.0', target_provider='TEST', cost_estimates_available=True)).reason_code
+E    +  and   <ReasonCode.QUALITY_BELOW_FLOOR: 'QUALITY_BELOW_FLOOR'> = ReasonCode.QUALITY_BELOW_FLOOR
+
+tests/test_fallback.py::test_unknown_warn_or_low_confidence_withholds_optimization[PASS-0.1-VERIFIED]
+tests\test_fallback.py:71: in test_unknown_warn_or_low_confidence_withholds_optimization
+    assert outcome.reason_code is ReasonCode.QUALITY_BELOW_FLOOR
+E   AssertionError: assert <ReasonCode.EVALUATOR_FAILED: 'EVALUATOR_FAILED'> is <ReasonCode.QUALITY_BELOW_FLOOR: 'QUALITY_BELOW_FLOOR'>
+E    +  where <ReasonCode.EVALUATOR_FAILED: 'EVALUATOR_FAILED'> = EvaluationGateResult(use_optimized=False, fallback_action=<FallbackAction.RAW_FORWARD: 'RAW_FORWARD'>, reason_code=<Re...=None, minimum_quality_confidence=0.99, decision_version='1.0', target_provider='TEST', cost_estimates_available=True)).reason_code
+E    +  and   <ReasonCode.QUALITY_BELOW_FLOOR: 'QUALITY_BELOW_FLOOR'> = ReasonCode.QUALITY_BELOW_FLOOR
+
+tests/test_security.py::test_explicit_privacy_exception_never_triggers_generic_raw_fallback[optimizer]
+tests\test_security.py:86: in test_explicit_privacy_exception_never_triggers_generic_raw_fallback
+    assert response.status_code == 403 and not observed
+E   assert (200 == 403)
+E    +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_security.py::test_explicit_privacy_exception_never_triggers_generic_raw_fallback[executor]
+tests\test_security.py:86: in test_explicit_privacy_exception_never_triggers_generic_raw_fallback
+    assert response.status_code == 403 and not observed
+E   assert (200 == 403)
+E    +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_security.py::test_explicit_privacy_exception_never_triggers_generic_raw_fallback[evaluator]
+tests\test_security.py:86: in test_explicit_privacy_exception_never_triggers_generic_raw_fallback
+    assert response.status_code == 403 and not observed
+E   assert (200 == 403)
+E    +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_security.py::test_cross_provider_auth_forwarding_is_separately_opt_in
+tests\test_security.py:157: in test_cross_provider_auth_forwarding_is_separately_opt_in
+    assert response.status_code == 403 and not observed
+E   assert (200 == 403)
+E    +  where 200 = <Response [200 OK]>.status_code
+

@@ -1,0 +1,38 @@
+{
+  "cache_state": null,
+  "count_operations": 1,
+  "cross_user_isolation": "STAGE11_TESTED",
+  "dashboard_updated": false,
+  "estimated_saving_usd": null,
+  "forwarded_tokens": null,
+  "generation_operations": 1,
+  "http_status": 504,
+  "model": "gemini-3.8-flash",
+  "optimization_latency_ms": null,
+  "original_tokens": null,
+  "owner_live_smoke": "PROVIDER_BLOCKED",
+  "paid_billing": "DISABLED",
+  "privacy": "PASS",
+  "provider": "GEMINI",
+  "provider_cost_usd": null,
+  "provider_http_status": null,
+  "provider_latency_ms": null,
+  "quality_integrity": null,
+  "reason": "UPSTREAM_TIMEOUT",
+  "retries": 0,
+  "secret_scan": "PASS",
+  "spend_after": {
+    "beta_dispatches": 2,
+    "beta_reserved_usd": "0.00192975",
+    "cap_usd": "1.00",
+    "lifetime_reserved_usd": "0.21107948"
+  },
+  "spend_before": {
+    "beta_dispatches": 0,
+    "beta_reserved_usd": "0",
+    "cap_usd": "1.00",
+    "lifetime_reserved_usd": "0.20914973"
+  },
+  "strategy": null,
+  "total_latency_ms": 34188.5
+}

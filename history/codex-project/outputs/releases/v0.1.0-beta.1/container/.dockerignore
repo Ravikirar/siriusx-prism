@@ -1,0 +1,7 @@
+**
+!Dockerfile.beta
+!PARENT_LEDGER_PIN.json
+!siriusx_beta/
+!siriusx_beta/*.py
+!beta_dashboard/
+!beta_dashboard/*

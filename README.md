@@ -46,9 +46,13 @@ To review the interface in a browser, open `src/siriusx_prism/ui/index.html?demo
 
 ## Layout
 
+AI agents and new developers: start with [AGENTS.md](AGENTS.md).
+
+
 - `src/siriusx_prism/`: the app (engine, ledger, provider clients, settings, key vault, UI).
 - `vendor/siriusx_optimizer/`: the SiriusX Context Optimizer core (planner, transform verification, supervised workers). Its gateway server isn't used or packaged.
 - `packaging/`: PyInstaller spec, installer script, build script and icon.
-- `docs/OWNER-SETUP.md`: the owner's migration from the beta and the release live check.
+- `docs/`: status, architecture, decisions, history, and the owner's migration and live-check guide (`OWNER-SETUP.md`).
+- `history/`: a read-only archive of the beta-era project, kept as evidence.
 
 Copyright © 2026 Avinash Kumar (SiriusXAI). See [LICENSE.txt](LICENSE.txt).

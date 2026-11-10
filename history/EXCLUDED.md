@@ -1,0 +1,156 @@
+# Left out of history/
+
+The originals are in the owner's migration archive on his PC: `D:\Data transferred\Windows_App_Migration_2026-10-02\Windows_App_Migration_2026-10-02\data\siriusx_prism\project`.
+
+- **Spend ledgers (`*.sqlite3`)** and **auth verifier files (`auth-verifiers.json`)**. These are the owner's private records. The authoritative beta ledger is `outputs/siriusx-beta/run/spend.sqlite3`. The owner-app ledger also exists at `%LOCALAPPDATA%\SiriusXPrism\state\` on the owner's PC.
+- **Request metadata journals (`*.jsonl`).** Their counts and outcomes are summarised in the reports.
+- **Binaries and packages:** `.exe`, `.zip`, `.whl`, `.tar.gz`, `.pyd`, `.dll`, the bundled `_internal/` folders, installed package copies, virtual environments and dependency folders.
+- **Caches and temporary test folders:** mypy, pytest, ruff, `*-temp*`, smoke and test state directories.
+- **Raw sample dumps and large test logs over 200 KB** (listed below). Their results are summarised in the reports beside them.
+- **Screenshots** from the prior transfer.
+
+## Large files left out
+
+- `outputs/releases/v0.1.0-beta.1/verification/windows-full-regression.xml`
+- `outputs/releases/v0.1.0-beta.3/gate/siriusx.xml`
+- `outputs/releases/v0.1.0-beta.4/gate/siriusx.xml`
+- `outputs/releases/v0.1.0-rc.1/dist/IMAGE_DEPENDENCY_AUDIT.json`
+- `outputs/releases/v0.1.0-rc.1/dist/RUNTIME_PACKAGE_CHANGES.json`
+- `outputs/siriusx/dist/IMAGE_DEPENDENCY_AUDIT.json`
+- `outputs/siriusx/dist/RUNTIME_PACKAGE_CHANGES.json`
+- `outputs/siriusx-beta/dist/IMAGE_DEPENDENCY_AUDIT.json`
+- `outputs/siriusx-beta/dist/RUNTIME_PACKAGE_CHANGES.json`
+- `outputs/siriusx-beta-remediation/full-regression.xml`
+- `outputs/siriusx-beta-remediation/offline-latency-samples-beta2.json`
+- `outputs/siriusx-beta-remediation/offline-latency-samples.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final1-LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final1-LARGE-trusted-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final1-MEDIUM-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final1-MEDIUM-trusted-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final1-VERY_LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final1-VERY_LARGE-trusted-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final2-LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final2-LARGE-trusted-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final2-MEDIUM-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final2-MEDIUM-trusted-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final2-VERY_LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final2-VERY_LARGE-trusted-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final3-LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final3-LARGE-trusted-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final3-MEDIUM-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final3-MEDIUM-trusted-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final3-VERY_LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/final3-VERY_LARGE-trusted-checkpoint.json`
+- `outputs/siriusx-beta2-dedupe-investigation/full-regression.xml`
+- `outputs/siriusx-beta2-final-preflight/full-regression.xml`
+- `outputs/siriusx-beta2-integrity-remediation/fast-fixed1-completed-cohorts.json`
+- `outputs/siriusx-beta2-integrity-remediation/fast-fixed1-LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/fast-fixed1-MEDIUM-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/fast-fixed1-samples.json`
+- `outputs/siriusx-beta2-integrity-remediation/fast-fixed1-VERY_LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/fast-full-regression.xml`
+- `outputs/siriusx-beta2-integrity-remediation/fast-preload1-completed-cohorts.json`
+- `outputs/siriusx-beta2-integrity-remediation/fast-preload1-LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/fast-preload1-MEDIUM-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/fast-preload1-samples.json`
+- `outputs/siriusx-beta2-integrity-remediation/fast-preload1-VERY_LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/final1-completed-cohorts.json`
+- `outputs/siriusx-beta2-integrity-remediation/final1-LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/final1-MEDIUM-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/final1-samples.json`
+- `outputs/siriusx-beta2-integrity-remediation/final1-VERY_LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/final2-completed-cohorts.json`
+- `outputs/siriusx-beta2-integrity-remediation/final2-LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/final2-MEDIUM-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/final2-samples.json`
+- `outputs/siriusx-beta2-integrity-remediation/final2-VERY_LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/final3-completed-cohorts.json`
+- `outputs/siriusx-beta2-integrity-remediation/final3-LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/final3-MEDIUM-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/final3-samples.json`
+- `outputs/siriusx-beta2-integrity-remediation/final3-VERY_LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/full-regression.xml`
+- `outputs/siriusx-beta2-integrity-remediation/guarded1-completed-cohorts.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded1-LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded1-MEDIUM-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded1-samples.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded1-VERY_LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded2-completed-cohorts.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded2-LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded2-MEDIUM-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded2-samples.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded2-VERY_LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded3-completed-cohorts.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded3-LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded3-MEDIUM-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded3-samples.json`
+- `outputs/siriusx-beta2-integrity-remediation/guarded3-VERY_LARGE-isolated-checkpoint.json`
+- `outputs/siriusx-beta2-remediation/after-1-samples.json`
+- `outputs/siriusx-beta2-remediation/after-2-samples.json`
+- `outputs/siriusx-beta2-remediation/after-3-samples.json`
+- `outputs/siriusx-beta2-remediation/before-valid-samples.json`
+- `outputs/siriusx-beta2-remediation/full-regression.xml`
+- `outputs/siriusx-beta2-remediation/invalid-before-samples.json`
+- `outputs/siriusx-beta2-remediation/qualify-1-samples.json`
+- `outputs/siriusx-beta2-remediation/qualify-2-samples.json`
+- `outputs/siriusx-beta2-remediation/qualify-3-samples.json`
+- `outputs/stage8-release/beta-current-tests.xml`
+- `outputs/stage8-release/core-tests-host.xml`
+- `outputs/stage8-release/core-tests.xml`
+- `outputs/stage8-release/final-gate-20260928/siriusx-beta.xml`
+- `outputs/stage8-release/final-gate-20260928/siriusx.xml`
+- `outputs/stage8-release/final-gate-20260928-final/siriusx.xml`
+- `outputs/stage8-release/final-gate-20260928-release-fix/siriusx.xml`
+- `outputs/stage8-release/final-gate-20260928-rerun/siriusx.xml`
+- `outputs/stage8-release/final-gate-20260928-verification/siriusx.xml`
+- `outputs/stage8-release/final-gate-20260929-final/siriusx.xml`
+- `work/beta-full-suite.xml`
+- `work/beta-host-final-suite.xml`
+- `work/rc1-source-windows-final.log`
+- `work/security-closure/candidate-package-changes.json`
+- `work/security-closure/candidate-scan.json`
+- `work/security-closure/final-package-changes.json`
+- `work/security-closure/final-scan.json`
+
+## Launchers renamed `*.disabled`
+
+These made live, billable provider calls in the beta. They're kept for reference only.
+
+- `codex-project/outputs/siriusx-beta-tranche1/Run tranche 1.ps1.disabled`
+- `codex-project/outputs/siriusx-beta/beta.ps1.disabled`
+- `codex-project/outputs/siriusx-beta2-final-preflight/Run count-only preflight.cmd.disabled`
+- `codex-project/outputs/siriusx-beta2-final-preflight/run-counts.ps1.disabled`
+- `codex-project/outputs/siriusx-beta2-gemini38-profile/Run Gemini 3.8 calibration.cmd.disabled`
+- `codex-project/outputs/siriusx-beta2-gemini38-profile/run-calibration.ps1.disabled`
+- `codex-project/outputs/siriusx-optimized-beta-preflight/Run Gemini count-only qualification.cmd.disabled`
+- `codex-project/outputs/siriusx-optimized-beta-preflight/Run six-workload live beta.cmd.disabled`
+- `codex-project/outputs/siriusx-optimized-beta-preflight/run-live-beta.ps1.disabled`
+- `codex-project/outputs/siriusx-optimized-beta-preflight/run-qualification.ps1.disabled`
+- `codex-project/outputs/siriusx-optimized-beta-resume/run-manual-resume.ps1.disabled`
+- `codex-project/outputs/siriusx-optimized-mini-tranche-resume/Run manual mini-tranche continuation.cmd.disabled`
+- `codex-project/outputs/siriusx-optimized-mini-tranche-resume/run-resume.ps1.disabled`
+- `codex-project/outputs/siriusx-optimized-mini-tranche/Run optimized mini-tranche.cmd.disabled`
+- `codex-project/outputs/siriusx-optimized-mini-tranche/run-mini.ps1.disabled`
+- `codex-project/outputs/staging-gemini-dedup-rc1/Run deduplication study.cmd.disabled`
+- `codex-project/outputs/staging-gemini-dedup-rc1/run-experiment.ps1.disabled`
+- `codex-project/outputs/staging-gemini-economics-rc1/Run Gemini calibration.cmd.disabled`
+- `codex-project/outputs/staging-gemini-economics-rc1/Run Gemini dedup proof.cmd.disabled`
+- `codex-project/outputs/staging-gemini-economics-rc1/run-gemini.ps1.disabled`
+- `codex-project/outputs/staging-inception-rc1/Run F checkpoint investigation.cmd.disabled`
+- `codex-project/outputs/staging-inception-rc1/Run calibration checks.cmd.disabled`
+- `codex-project/outputs/staging-inception-rc1/Run parity diagnostic.cmd.disabled`
+- `codex-project/outputs/staging-inception-rc1/Run remaining streams manually.cmd.disabled`
+- `codex-project/outputs/staging-inception-rc1/Run staging.cmd.disabled`
+- `codex-project/outputs/staging-inception-rc1/run-calibration.ps1.disabled`
+- `codex-project/outputs/staging-inception-rc1/run-checkpoint-investigation.ps1.disabled`
+- `codex-project/outputs/staging-inception-rc1/run-parity-diagnostic.ps1.disabled`
+- `codex-project/outputs/staging-inception-rc1/run-remaining-streams.ps1.disabled`
+- `codex-project/outputs/staging-inception-rc1/run-staging.ps1.disabled`
+- `codex-project/outputs/staging-inception-rc1/start-services.ps1.disabled`
+- `codex-project/outputs/staging-openai-economics-rc1/Run accounting.cmd.disabled`
+- `codex-project/outputs/staging-openai-economics-rc1/Run economic proof.cmd.disabled`
+- `codex-project/outputs/staging-openai-economics-rc1/run-accounting.ps1.disabled`
+- `codex-project/outputs/staging-openai-economics-rc1/run-economic-proof.ps1.disabled`
+- `codex-project/outputs/staging-rc1/Run staging.cmd.disabled`
+- `codex-project/outputs/staging-rc1/run-staging.ps1.disabled`
+- `codex-project/outputs/staging-rc1/start-services.ps1.disabled`

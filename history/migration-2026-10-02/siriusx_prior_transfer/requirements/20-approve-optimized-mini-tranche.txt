@@ -1,0 +1,368 @@
+APPROVE OPTIMIZED MINI-TRANCHE — LIVE GEMINI TEST
+
+Continue SiriusX Prism Beta.2 in PRIVATE staging only.
+
+DO NOT modify frozen RC1.
+DO NOT deploy publicly.
+DO NOT enable semantic compression.
+DO NOT enable model routing.
+DO NOT enable lossy pruning.
+DO NOT weaken any policy threshold.
+DO NOT automatically retry provider failures.
+
+CURRENT VERIFIED STATE
+
+P1 LATENCY: PASSED
+
+P2 CACHE ELIGIBILITY: PASSED
+
+P2 ECONOMICS: PASSED
+
+Qualified synthetic cases:
+- original Gemini tokens: 3,235
+- actual duplicate tokens removed: 2,140–2,247
+- modelled net saving:
+  $0.00150170–$0.00158195 / request
+
+Targeted tests:
+176 passed
+
+Full suite:
+2,066 passed
+2 failures
+Both failures passed unchanged focused reruns.
+Original failures remain documented.
+
+RC1 unchanged.
+
+MISSION
+
+Run the FIRST LIVE OPTIMIZED SiriusX Prism mini-tranche.
+
+Maximum:
+6 billable Gemini generation calls total.
+
+Use 3 matched pairs:
+
+PAIR A — ~65% exact duplication
+1 DIRECT baseline
+1 SIRIUSX DEDUPLICATE
+
+PAIR B — ~70% exact duplication
+1 DIRECT baseline
+1 SIRIUSX DEDUPLICATE
+
+PAIR C — ~75% exact duplication
+1 DIRECT baseline
+1 SIRIUSX DEDUPLICATE
+
+No additional generation calls without approval.
+
+==================================================
+1. BEFORE EVERY PAIR
+==================================================
+
+Use Gemini countTokens on the exact ORIGINAL payload.
+
+Require:
+
+original_provider_tokens <= 3,300
+
+AND
+
+original_provider_tokens < 4,096
+
+AND
+
+no explicit cached-content reference
+
+AND
+
+actual expected duplicate removal >= 2,000 tokens
+
+If any check fails:
+
+DO NOT GENERATE THAT PAIR.
+
+Record the rejection.
+
+==================================================
+2. LIVE OPTIMIZATION ADMISSION
+==================================================
+
+For the SiriusX request require:
+
+privacy = PASS
+cache = CACHE_INELIGIBLE
+worker capacity = READY
+quality/integrity eligibility = PASS
+expected latency <= 500 ms
+expected economics positive
+
+If no READY optimization worker exists:
+
+NO_OP.
+
+Do NOT wait for worker startup.
+
+Do not force optimization merely to finish the experiment.
+
+==================================================
+3. DIRECT BASELINE
+==================================================
+
+For each DIRECT request record:
+
+- model
+- native input token usage
+- native output token usage
+- total token usage
+- TTFT
+- total latency
+- HTTP status
+- provider request ID if available
+
+Use the existing synthetic request only.
+
+No sensitive content.
+
+==================================================
+4. SIRIUSX OPTIMIZED REQUEST
+==================================================
+
+For each optimized request record:
+
+- original native token count
+- transformed native token count
+- actual tokens removed
+- reduction %
+- strategy
+- reason code
+- cache classification
+- provider input tokens
+- provider output tokens
+- TTFT
+- total latency
+- SiriusX transform latency
+- complete SiriusX optimization latency
+- quality/integrity result
+- fallback action
+- provider status
+
+==================================================
+5. ECONOMIC MEASUREMENT
+==================================================
+
+For each pair calculate:
+
+BASELINE INPUT COST
+
+OPTIMIZED INPUT COST
+
+VERIFIED PROVIDER INPUT GROSS SAVING
+
+VERIFIED PROVIDER INPUT GROSS SAVING %
+
+SiriusX execution cost
+
+configured latency penalty
+
+MODELLED NET SAVING
+
+MODELLED NET SAVING %
+
+Do not claim provider cache saving.
+
+Cache economics remain:
+
+UNVERIFIED
+
+Do not use output-token variation to fabricate input savings.
+
+Report output cost separately where appropriate.
+
+==================================================
+6. QUALITY
+==================================================
+
+Every optimized case must retain:
+
+- numbers
+- dates
+- negations
+- constraints
+- unique facts
+- structured-output requirements
+- tool integrity where applicable
+- provenance/protected anchors
+
+Require:
+
+QUALITY / INTEGRITY = PASS
+
+If an optimized request fails integrity before provider dispatch:
+
+do not send transformed request.
+
+==================================================
+7. LIVE LATENCY GATE
+==================================================
+
+For each accepted optimization record the actual SiriusX pre-provider
+optimization latency.
+
+Require:
+
+<= 500 ms
+
+If >500 ms:
+
+record LATENCY_GATE_FAIL.
+
+Do not increase the threshold.
+
+Do not repeat the request automatically.
+
+==================================================
+8. STOP CONDITIONS
+==================================================
+
+STOP the mini-tranche immediately on:
+
+- privacy violation
+- secret leakage
+- tool integrity failure
+- transformed semantic corruption
+- incorrect cache classification
+- optimized request sent despite failing a hard gate
+- spend circuit-breaker failure
+- provider credential leakage
+- P0/P1 defect
+
+A single ordinary provider HTTP error:
+
+STOP the current run.
+
+Do not retry automatically.
+
+Preserve evidence.
+
+==================================================
+9. BUDGET
+==================================================
+
+Use the existing shared ledger.
+
+Current lifetime reservation is below the $1 staging ceiling.
+
+Reserve each generation before dispatch.
+
+CountTokens remains classified according to the corrected non-billable
+Gemini accounting.
+
+Do not increase the $1 cap.
+
+==================================================
+10. AFTER SIX CALLS OR EARLIER STOP
+==================================================
+
+STOP.
+
+Do not continue into the larger Tranche 2 automatically.
+
+Update:
+
+PRIVATE_BETA_REPORT_0.1.0-beta.1.md
+
+and create:
+
+OPTIMIZED_MINI_TRANCHE_REPORT.md
+
+Report:
+
+Generation calls attempted:
+Generation calls completed:
+
+Pairs completed:
+
+Optimized:
+NO_OP:
+Blocked:
+Provider errors:
+
+Original provider input tokens:
+Optimized provider input tokens:
+Tokens removed:
+Weighted reduction %:
+
+Verified provider input gross saving:
+Verified provider input gross saving %:
+
+SiriusX execution cost:
+Modelled net saving:
+Modelled net saving %:
+
+Optimization latency:
+P50:
+P95/max for this tiny sample:
+
+Quality PASS:
+Quality FAIL:
+
+Privacy incidents:
+Tool-integrity incidents:
+Secret incidents:
+
+Spend used:
+
+==================================================
+11. PAIR-BY-PAIR RESULTS
+==================================================
+
+PAIR A
+Duplicate density:
+Direct tokens:
+Optimized tokens:
+Reduction:
+Gross saving:
+SiriusX overhead:
+Modelled net:
+Optimization latency:
+Quality:
+
+PAIR B
+...
+
+PAIR C
+...
+
+==================================================
+12. SUCCESS CONDITION
+==================================================
+
+If at least the planned optimized requests execute and:
+
+- actual provider input tokens decrease
+- integrity PASSes
+- live optimization latency <=500 ms
+- provider gross saving is positive
+- modelled net saving is positive
+- no privacy/security/tool incident occurs
+
+print exactly:
+
+SIRIUSX PRISM
+FIRST LIVE OPTIMIZATION: PASSED
+VERIFIED LIVE PROVIDER SAVING: <amount> (<percentage>)
+MODELLED LIVE NET SAVING: <amount> (<percentage>)
+
+Then STOP.
+
+Do NOT run additional beta requests.
+Do NOT deploy publicly.
+
+If it fails:
+
+FIRST LIVE OPTIMIZATION: BLOCKED
+
+and identify the exact gate.

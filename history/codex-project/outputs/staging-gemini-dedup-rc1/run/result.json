@@ -1,0 +1,16 @@
+{
+  "status": "COMPLETE",
+  "stop_reason": "NONE",
+  "passing_pairs": 9,
+  "planned_pairs": 9,
+  "new_attempts": 36,
+  "cumulative_attempts": 145,
+  "cumulative_charged_or_reserved_usd": "0.20914973",
+  "spend_cap_usd": "1.00",
+  "attempt_limit": 145,
+  "cache_economics": "UNVERIFIED",
+  "production_optimization_enabled": false,
+  "semantic_compression_enabled": false,
+  "model_routing_enabled": false,
+  "automatic_retries": 0
+}

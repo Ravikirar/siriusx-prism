@@ -1,0 +1,14 @@
+{
+  "model": "gemini-3.8-flash",
+  "candidate_manifest_sha256": "29153152417c75b0e857e0c505b0319dd47078e0096290bf269ea093958ddb15",
+  "initial": [1, 2, 3, 4, 5, 6],
+  "fallback_in_order": [7, 8, 9, 10, 11, 12],
+  "initial_duplicate_unit_densities": [18, 20, 21, 18, 20, 21],
+  "initial_styles": ["plain", "unicode_hindi", "numerical", "negation", "structured_tool", "plain"],
+  "maximum_checked_candidates": 12,
+  "target_qualified": 6,
+  "maximum_concurrent_count_requests": 4,
+  "maximum_count_requests_per_rolling_minute": 4,
+  "automatic_retries": 0,
+  "generation_calls_authorized": 0
+}

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiriusX Prism — Owner beta metrics</title><link rel="stylesheet" href="/beta-static/styles.css"></head>
+<body><main><h1>SiriusX Prism <small>Owner panel</small></h1>
+<p class="banner">Private beta — free testing. Provider spend is estimated for internal monitoring; nobody is charged. Only derived metadata is displayed.</p>
+<form id="auth"><label>Owner admin token <input id="token" type="password" autocomplete="off" required></label><button>View cohort metrics</button></form>
+<p id="status" role="status">Enter the owner token.</p><section id="metrics" hidden><h2>Cohort</h2><dl id="totals"></dl><h2>User limits</h2><table><thead><tr><th>User ID</th><th>Requests today</th><th>Reserved today</th><th>Daily cap</th></tr></thead><tbody id="rows"></tbody></table></section>
+</main><script type="module" src="/beta-static/admin.mjs"></script></body></html>

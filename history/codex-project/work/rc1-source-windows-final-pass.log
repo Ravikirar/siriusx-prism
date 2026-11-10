@@ -1,0 +1,63 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+............F........................................................... [ 19%]
+........................................................................ [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 88%]
+........................................................................ [ 93%]
+........................................................................ [ 98%]
+......................                                                   [100%]
+================================== FAILURES ===================================
+____________ test_generated_worker_command_line_contains_no_input _____________
+
+    def test_generated_worker_command_line_contains_no_input():
+        secret = 'TEST_ONLY_COMMAND_\u79d8\u5bc6_\u0917\u0941\u092a\u094d\u0924'
+        with PluginSupervisor(PluginLimits(plugin_execution_timeout_ms=10000)) as supervisor:
+            cancel = Event()
+            with ThreadPoolExecutor(max_workers=1) as caller:
+                task = caller.submit(supervisor.call, spec('sleep_forever'), {'value': secret}, cancelled=cancel)
+                wait_for(lambda: supervisor.stats()['started'] == 1)
+                pid = supervisor.stats()['live_worker_pids'][0]
+                try:
+                    if os.name == 'nt':
+                        command = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-Command', f"(Get-CimInstance Win32_Process -Filter 'ProcessId = {pid}').CommandLine"], capture_output=True, text=True, timeout=8, check=True).stdout
+                    else:
+                        # GNU ps truncates args to the display width unless -ww is
+                        # used. Inspect the full argv so both marker and secret
+                        # assertions cover the complete worker command line.
+                        command = subprocess.run(['ps', '-ww', '-p', str(pid), '-o', 'args='], capture_output=True, text=True, timeout=3, check=True).stdout
+>                   assert command.strip() and secret not in command and ('sleep_forever' not in command)
+E                   AssertionError: assert ('')
+E                    +  where '' = <built-in method strip of str object at 0x00007FFB90C32CA0>()
+E                    +    where <built-in method strip of str object at 0x00007FFB90C32CA0> = ''.strip
+
+tests\adversarial\test_plugin_gateway.py:165: AssertionError
+============================== warnings summary ===============================
+..\..\work\windows-gate-20260926\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\windows-gate-20260926\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+..\..\work\windows-gate-20260926\.venv\Lib\site-packages\_pytest\cacheprovider.py:469
+  C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\windows-gate-20260926\.venv\Lib\site-packages\_pytest\cacheprovider.py:469: PytestCacheWarning: could not create cache path C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\.pytest_cache\v\cache\nodeids: [WinError 5] Access is denied: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+..\..\work\windows-gate-20260926\.venv\Lib\site-packages\_pytest\cacheprovider.py:423
+  C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\work\windows-gate-20260926\.venv\Lib\site-packages\_pytest\cacheprovider.py:423: PytestCacheWarning: could not create cache path C:\Users\Admin\Documents\Codex\2026-09-26\https-chatgpt-com-share-6ab730e7-0e6c\outputs\siriusx\.pytest_cache\v\cache\lastfailed: [WinError 5] Access is denied: 'C:\\Users\\Admin\\Documents\\Codex\\2026-09-26\\https-chatgpt-com-share-6ab730e7-0e6c\\outputs\\siriusx\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/lastfailed", self.lastfailed)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/adversarial/test_plugin_gateway.py::test_generated_worker_command_line_contains_no_input
+1 failed, 1461 passed, 3 warnings in 449.57s (0:07:29)
