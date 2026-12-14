@@ -1,4 +1,4 @@
-# SiriusX Prism 1.0.0 — first public release
+# SiriusX Prism 1.0.0 — release candidate
 
 A private, bring-your-own-key Windows app for Google Gemini and Inception Mercury.
 
